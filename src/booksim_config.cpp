@@ -314,6 +314,7 @@ BookSimConfig::BookSimConfig( )
 
   //==================Network file===========================
   AddStrField("network_file","");
+  AddStrField("chiplet_route_file", "");
 }
 
 

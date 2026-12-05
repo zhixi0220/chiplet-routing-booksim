@@ -105,7 +105,7 @@ Network * Network::New(const Configuration & config, const string & name)
   } else if ( topo == "flatfly" ) {
     FlatFlyOnChip::RegisterRoutingFunctions() ;
     n = new FlatFlyOnChip( config, name );
-  } else if ( topo == "anynet"){
+  } else if ( topo == "anynet" || topo == "chiplet"){
     AnyNet::RegisterRoutingFunctions() ;
     n = new AnyNet(config, name);
   } else if ( topo == "dragonflynew"){

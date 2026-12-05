@@ -45,11 +45,13 @@ class AnyNet : public Network {
   //stores minimal routing information from every router to every node
   //[router][dest_node]=port
   vector<map<int, int> > routing_table;
+  vector<map<pair<int, int>, int> > chiplet_routes;
 
   void _ComputeSize( const Configuration &config );
   void _BuildNet( const Configuration &config );
   void readFile();
   void buildRoutingTable();
+  void buildChipletRoutes(const Configuration &config);
   void route(int r_start);
 
 public:

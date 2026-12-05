@@ -57,6 +57,8 @@
 #include <algorithm>
 //this is a hack, I can't easily get the routing talbe out of the network
 map<int, int>* global_routing_table;
+static const vector<map<pair<int, int>, int> > *chiplet_routing_table;
+static void chiplet_route(const Router *, const Flit *, int, OutputSet *, bool);
 
 AnyNet::AnyNet( const Configuration &config, const string & name )
   :  Network( config, name ){
@@ -202,24 +204,57 @@ void AnyNet::_BuildNet( const Configuration &config ){
     }
   }
 
-  buildRoutingTable();
+  free(outport);
+  if (config.GetStr("topology") == "chiplet")
+    buildChipletRoutes(config);
+  else
+    buildRoutingTable();
 
 }
 
 
 void AnyNet::RegisterRoutingFunctions() {
   gRoutingFunctionMap["min_anynet"] = &min_anynet;
+  gRoutingFunctionMap["dor_chiplet"] = &chiplet_route;
+  gRoutingFunctionMap["lbdr_chiplet"] = &chiplet_route;
 }
 
-void min_anynet( const Router *r, const Flit *f, int in_channel, 
-		 OutputSet *outputs, bool inject ){
-  int out_port=-1;
-  if(!inject){
-    assert(global_routing_table[r->GetID()].count(f->dest)!=0);
-    out_port=global_routing_table[r->GetID()][f->dest];
+void AnyNet::buildChipletRoutes(const Configuration &config) {
+  if (config.GetInt("subnets") != 1)
+    Error("Chiplet routing requires a single subnet.");
+  ifstream input(config.GetStr("chiplet_route_file").c_str());
+  string policy;
+  if (!(input >> policy) || policy != config.GetStr("routing_function"))
+    Error("Cannot read chiplet route file for the selected routing function.");
+  chiplet_routes.resize(_size);
+  for (int count = 0; count < _nodes * _nodes; ++count) {
+    int source, destination, length;
+    if (!(input >> source >> destination >> length)
+        || !node_list.count(source) || !node_list.count(destination)
+        || length < 1 || length > _size)
+      Error("Invalid chiplet route record.");
+    int router;
+    if (!(input >> router) || router != node_list.at(source))
+      Error("Chiplet route starts at the wrong router.");
+    const pair<int, int> flow(source, destination);
+    for (int hop = 1; hop < length; ++hop) {
+      int next;
+      if (!(input >> next) || !router_list[1].at(router).count(next)
+          || chiplet_routes.at(router).count(flow))
+        Error("Invalid or repeated chiplet route hop.");
+      chiplet_routes.at(router)[flow] = router_list[1].at(router).at(next).first;
+      router = next;
+    }
+    if (router != node_list.at(destination) || chiplet_routes.at(router).count(flow))
+      Error("Chiplet route ends at the wrong router or repeats a flow.");
+    chiplet_routes.at(router)[flow] = router_list[0].at(router).at(destination).first;
   }
- 
+  if (input >> policy)
+    Error("Unexpected data after chiplet routes.");
+  chiplet_routing_table = &chiplet_routes;
+}
 
+static void add_route(const Flit *f, OutputSet *outputs, int out_port) {
   int vcBegin = 0, vcEnd = gNumVCs-1;
   if ( f->type == Flit::READ_REQUEST ) {
     vcBegin = gReadReqBeginVC;
@@ -238,6 +273,22 @@ void min_anynet( const Router *r, const Flit *f, int in_channel,
   outputs->Clear( );
 
   outputs->AddRange( out_port , vcBegin, vcEnd );
+}
+
+void min_anynet(const Router *r, const Flit *f, int, OutputSet *outputs, bool inject) {
+  add_route(f, outputs, inject ? -1 : global_routing_table[r->GetID()].at(f->dest));
+}
+
+static void chiplet_route(const Router *r, const Flit *f, int, OutputSet *outputs, bool inject) {
+  int port = -1;
+  if (!inject) {
+    const auto &routes = chiplet_routing_table->at(r->GetID());
+    const auto route = routes.find(make_pair(f->src, f->dest));
+    if (route == routes.end())
+      r->Error("No chiplet route for packet.");
+    port = route->second;
+  }
+  add_route(f, outputs, port);
 }
 
 void AnyNet::buildRoutingTable(){

@@ -1,0 +1,11 @@
+topology = chiplet;
+routing_function = dor;
+router = iq;
+num_vcs = 4;
+vc_buf_size = 4;
+traffic = uniform;
+packet_size = 4;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 5000;
+max_samples = 20;

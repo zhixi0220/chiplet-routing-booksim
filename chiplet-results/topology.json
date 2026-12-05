@@ -1,0 +1,89 @@
+{
+  "boundaries": [
+    1,
+    3,
+    4
+  ],
+  "binding": [
+    3,
+    1,
+    4,
+    4,
+    1,
+    1,
+    3,
+    4,
+    3
+  ],
+  "prohibited_turns": [
+    [
+      [
+        9,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      [
+        9,
+        1
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    [
+      [
+        9,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    [
+      [
+        9,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        9,
+        4
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  ],
+  "dor_gateway": 4,
+  "routers": 72,
+  "endpoints": 36,
+  "dor": {
+    "routes": 1296,
+    "cdg_edges": 180,
+    "outbound_flows_per_boundary": {
+      "4": 972
+    }
+  },
+  "lbdr": {
+    "routes": 1296,
+    "cdg_edges": 288,
+    "outbound_flows_per_boundary": {
+      "1": 324,
+      "3": 324,
+      "4": 324
+    }
+  }
+}
