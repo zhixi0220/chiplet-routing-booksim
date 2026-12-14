@@ -1,0 +1,76 @@
+traffic,algo_key,algo_name,injection_rate,flit_injection_rate,status,pkt_latency,net_latency,accepted_flit_rate,hops
+uniform,naive_xy,Naive-XY (1VCx8),0.002,0.016,OK,62.9285,62.8776,0.0157594,10.0779
+uniform,naive_xy,Naive-XY (1VCx8),0.004,0.032,OK,64.5643,64.4309,0.0312281,10.0297
+uniform,naive_xy,Naive-XY (1VCx8),0.006,0.048,OK,65.9373,65.7589,0.0458086,9.77248
+uniform,naive_xy,Naive-XY (1VCx8),0.008,0.064,DEADLOCK,30.0,30.0,0.00110937,
+uniform,updown,Up*/Down* (1VCx8),0.002,0.016,OK,45.5167,45.4658,0.0157781,6.7345
+uniform,updown,Up*/Down* (1VCx8),0.004,0.032,OK,46.7323,46.5949,0.0311594,6.74035
+uniform,updown,Up*/Down* (1VCx8),0.006,0.048,OK,48.9006,48.6862,0.0449219,6.67131
+uniform,updown,Up*/Down* (1VCx8),0.008,0.064,OK,57.0699,56.3225,0.0617375,6.77173
+uniform,updown,Up*/Down* (1VCx8),0.01,0.08,SATURATED,270.607,123.173,0.0754353,
+uniform,mtr,MTR SetTurns (1VCx8),0.002,0.016,OK,48.5135,48.4626,0.015775,7.28776
+uniform,mtr,MTR SetTurns (1VCx8),0.004,0.032,OK,49.4035,49.2524,0.0311687,7.31752
+uniform,mtr,MTR SetTurns (1VCx8),0.006,0.048,OK,50.1467,49.9638,0.0448542,7.21913
+uniform,mtr,MTR SetTurns (1VCx8),0.008,0.064,OK,52.499,52.3073,0.0613594,7.33894
+uniform,mtr,MTR SetTurns (1VCx8),0.01,0.08,OK,60.1705,59.5582,0.0789875,7.43359
+uniform,mtr,MTR SetTurns (1VCx8),0.012,0.096,OK,74.561,70.2945,0.0948326,7.36524
+uniform,mtr,MTR SetTurns (1VCx8),0.014,0.112,SATURATED,373.094,131.734,0.102309,
+uniform,presort_mtr,Presort-MTR (1VCx8),0.002,0.016,OK,49.7917,49.7377,0.0157312,7.55485
+uniform,presort_mtr,Presort-MTR (1VCx8),0.004,0.032,OK,50.5732,50.4196,0.0311469,7.53135
+uniform,presort_mtr,Presort-MTR (1VCx8),0.006,0.048,OK,51.5886,51.3978,0.0458633,7.52725
+uniform,presort_mtr,Presort-MTR (1VCx8),0.008,0.064,OK,52.8522,52.6391,0.061418,7.50051
+uniform,presort_mtr,Presort-MTR (1VCx8),0.01,0.08,OK,56.544,56.2037,0.0783594,7.58908
+uniform,presort_mtr,Presort-MTR (1VCx8),0.012,0.096,OK,59.2476,58.5058,0.0940156,7.50317
+uniform,presort_mtr,Presort-MTR (1VCx8),0.014,0.112,OK,67.5895,66.0818,0.109559,7.54317
+uniform,presort_mtr,Presort-MTR (1VCx8),0.016,0.128,OK,247.279,115.113,0.123219,7.58497
+uniform,presort_mtr,Presort-MTR (1VCx8),0.018,0.144,SATURATED,413.952,139.648,0.131527,
+uniform,depth_first,Depth-First (Chiplet-2VC),0.002,0.016,OK,48.5494,48.4156,0.0157,6.80732
+uniform,depth_first,Depth-First (Chiplet-2VC),0.004,0.032,OK,50.0406,49.6613,0.030793,6.64909
+uniform,depth_first,Depth-First (Chiplet-2VC),0.006,0.048,OK,60.2685,58.6067,0.04625,6.77526
+uniform,depth_first,Depth-First (Chiplet-2VC),0.008,0.064,OK,93.9762,75.5083,0.0618844,6.73981
+uniform,depth_first,Depth-First (Chiplet-2VC),0.01,0.08,SATURATED,445.003,141.901,0.0720781,
+uniform,global_2vc,Global-2VC (Full 2VC),0.002,0.016,OK,47.4061,47.2866,0.015675,6.80892
+uniform,global_2vc,Global-2VC (Full 2VC),0.004,0.032,OK,47.0842,46.7951,0.0307656,6.6572
+uniform,global_2vc,Global-2VC (Full 2VC),0.006,0.048,OK,48.2561,47.7956,0.0457422,6.6451
+uniform,global_2vc,Global-2VC (Full 2VC),0.008,0.064,OK,52.0398,51.1534,0.0611719,6.84608
+uniform,global_2vc,Global-2VC (Full 2VC),0.01,0.08,OK,55.6486,54.1885,0.0776719,6.90627
+uniform,global_2vc,Global-2VC (Full 2VC),0.012,0.096,OK,59.9951,57.8949,0.0935156,6.81485
+uniform,global_2vc,Global-2VC (Full 2VC),0.014,0.112,OK,88.4736,69.4923,0.11073,6.79384
+uniform,global_2vc,Global-2VC (Full 2VC),0.016,0.128,OK,377.737,101.688,0.125344,6.78585
+uniform,global_2vc,Global-2VC (Full 2VC),0.018,0.144,SATURATED,455.814,113.049,0.122766,
+bitcomp,naive_xy,Naive-XY (1VCx8),0.001,0.008,OK,77.7894,77.7662,0.00762946,12.8426
+bitcomp,naive_xy,Naive-XY (1VCx8),0.002,0.016,OK,78.3466,78.2957,0.0157781,12.7011
+bitcomp,naive_xy,Naive-XY (1VCx8),0.004,0.032,OK,85.0338,84.8706,0.0311406,12.8505
+bitcomp,naive_xy,Naive-XY (1VCx8),0.006,0.048,OK,129.395,121.223,0.0460875,12.9202
+bitcomp,naive_xy,Naive-XY (1VCx8),0.008,0.064,SATURATED,327.79,237.417,0.0497969,
+bitcomp,updown,Up*/Down* (1VCx8),0.001,0.008,OK,56.9005,56.8773,0.00764286,8.68981
+bitcomp,updown,Up*/Down* (1VCx8),0.002,0.016,OK,59.7965,59.7456,0.0157688,8.73132
+bitcomp,updown,Up*/Down* (1VCx8),0.004,0.032,OK,126.724,115.109,0.0316763,8.70845
+bitcomp,updown,Up*/Down* (1VCx8),0.006,0.048,SATURATED,413.682,323.587,0.03025,
+bitcomp,mtr,MTR SetTurns (1VCx8),0.001,0.008,OK,60.7407,60.7176,0.00762054,9.47222
+bitcomp,mtr,MTR SetTurns (1VCx8),0.002,0.016,OK,62.3831,62.3323,0.0157562,9.59777
+bitcomp,mtr,MTR SetTurns (1VCx8),0.004,0.032,OK,64.6407,64.4405,0.0311719,9.52894
+bitcomp,mtr,MTR SetTurns (1VCx8),0.006,0.048,OK,71.2766,71.0375,0.045832,9.50477
+bitcomp,mtr,MTR SetTurns (1VCx8),0.008,0.064,OK,122.553,109.987,0.0609688,9.57812
+bitcomp,mtr,MTR SetTurns (1VCx8),0.01,0.08,SATURATED,325.943,177.145,0.0715469,
+bitcomp,presort_mtr,Presort-MTR (1VCx8),0.001,0.008,OK,63.2477,63.2245,0.00765402,9.93519
+bitcomp,presort_mtr,Presort-MTR (1VCx8),0.002,0.016,OK,64.1049,64.0509,0.0156625,9.94277
+bitcomp,presort_mtr,Presort-MTR (1VCx8),0.004,0.032,OK,66.7347,66.5723,0.0311094,10.0177
+bitcomp,presort_mtr,Presort-MTR (1VCx8),0.006,0.048,OK,71.2386,70.9536,0.0451458,10.0037
+bitcomp,presort_mtr,Presort-MTR (1VCx8),0.008,0.064,OK,76.4511,76.0632,0.0614453,9.94292
+bitcomp,presort_mtr,Presort-MTR (1VCx8),0.01,0.08,OK,100.772,97.1168,0.0781914,10.0144
+bitcomp,presort_mtr,Presort-MTR (1VCx8),0.012,0.096,OK,193.008,146.962,0.0946146,10.0115
+bitcomp,presort_mtr,Presort-MTR (1VCx8),0.014,0.112,SATURATED,410.809,182.365,0.0995937,
+bitcomp,depth_first,Depth-First (Chiplet-2VC),0.001,0.008,OK,61.1991,61.1065,0.00764286,8.95833
+bitcomp,depth_first,Depth-First (Chiplet-2VC),0.002,0.016,OK,64.9968,64.7803,0.0157469,8.96497
+bitcomp,depth_first,Depth-First (Chiplet-2VC),0.004,0.032,OK,84.8956,82.6687,0.0308828,9.04053
+bitcomp,depth_first,Depth-First (Chiplet-2VC),0.006,0.048,OK,192.777,134.943,0.04545,9.01295
+bitcomp,depth_first,Depth-First (Chiplet-2VC),0.008,0.064,SATURATED,477.481,181.659,0.0553125,
+bitcomp,global_2vc,Global-2VC (Full 2VC),0.001,0.008,OK,59.3912,59.3056,0.00764286,8.94907
+bitcomp,global_2vc,Global-2VC (Full 2VC),0.002,0.016,OK,60.4904,60.3519,0.0157125,8.97452
+bitcomp,global_2vc,Global-2VC (Full 2VC),0.004,0.032,OK,62.8769,62.4956,0.0311188,9.03862
+bitcomp,global_2vc,Global-2VC (Full 2VC),0.006,0.048,OK,65.3624,64.7193,0.0458359,8.93733
+bitcomp,global_2vc,Global-2VC (Full 2VC),0.008,0.064,OK,70.5365,69.3763,0.0613477,8.96226
+bitcomp,global_2vc,Global-2VC (Full 2VC),0.01,0.08,OK,88.3862,82.6811,0.0783555,8.98645
+bitcomp,global_2vc,Global-2VC (Full 2VC),0.012,0.096,OK,179.509,108.327,0.09405,8.93977
+bitcomp,global_2vc,Global-2VC (Full 2VC),0.014,0.112,SATURATED,452.588,126.373,0.105663,

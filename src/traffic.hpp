@@ -171,4 +171,17 @@ public:
   virtual int dest(int source);
 };
 
+// Chiplet-aware local/remote traffic pattern: with probability _local_prob,
+// picks a random destination in the same chiplet (as defined by gTrafficChipletRanges);
+// otherwise picks uniformly from all other chiplets.
+extern vector<pair<int, int> > gTrafficChipletRanges;
+
+class ChipletLocalTrafficPattern : public TrafficPattern {
+private:
+  double _local_prob;
+public:
+  ChipletLocalTrafficPattern(int nodes, double local_prob);
+  virtual int dest(int source);
+};
+
 #endif

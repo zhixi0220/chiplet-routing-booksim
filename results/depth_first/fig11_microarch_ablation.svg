@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="666" viewBox="0 0 920 666" style="background:#fff;font-family:sans-serif">
+<text x="460.0" y="26" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#111">Fig. 11(a) Microarchitecture Ablation: Pipeline Depth x VC Buffer Depth (pkt=8, Uniform)</text>
+<text x="249.0" y="72" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#222">4-Stage, buf=4 (BookSim Default)</text>
+<rect x="58" y="84" width="382" height="218" fill="#fafafa" stroke="#ccc"/>
+<line x1="58" y1="302.0" x2="440" y2="302.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="52" y="305.5" text-anchor="end" font-size="9.5" fill="#555">0</text>
+<line x1="58" y1="247.5" x2="440" y2="247.5" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="52" y="251.0" text-anchor="end" font-size="9.5" fill="#555">55</text>
+<line x1="58" y1="193.0" x2="440" y2="193.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="52" y="196.5" text-anchor="end" font-size="9.5" fill="#555">110</text>
+<line x1="58" y1="138.5" x2="440" y2="138.5" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="52" y="142.0" text-anchor="end" font-size="9.5" fill="#555">165</text>
+<line x1="58" y1="84.0" x2="440" y2="84.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="52" y="87.5" text-anchor="end" font-size="9.5" fill="#555">220</text>
+<line x1="58.0" y1="84" x2="58.0" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="58.0" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.000</text>
+<line x1="134.4" y1="84" x2="134.4" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="134.4" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.005</text>
+<line x1="210.8" y1="84" x2="210.8" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="210.8" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.010</text>
+<line x1="287.2" y1="84" x2="287.2" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="287.2" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.015</text>
+<line x1="363.6" y1="84" x2="363.6" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="363.6" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.020</text>
+<line x1="440.0" y1="84" x2="440.0" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="440.0" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.025</text>
+<text x="249.0" y="334" text-anchor="middle" font-size="10.5" fill="#333">Packet Injection Rate (PIR)</text>
+<text x="15" y="193.0" text-anchor="middle" font-size="10.5" fill="#333" transform="rotate(-90 15 193.0)">Avg Latency (cycles)</text>
+<path d="M88.6,257.0 L119.1,255.8 L149.7,252.9 L180.2,238.8 L210.8,155.6 L241.4,84.0" fill="none" stroke="#1f77b4" stroke-width="2.2"/>
+<circle cx="88.6" cy="257.0" r="3.0" fill="#1f77b4"/>
+<circle cx="119.1" cy="255.8" r="3.0" fill="#1f77b4"/>
+<circle cx="149.7" cy="252.9" r="3.0" fill="#1f77b4"/>
+<circle cx="180.2" cy="238.8" r="3.0" fill="#1f77b4"/>
+<circle cx="210.8" cy="155.6" r="3.0" fill="#1f77b4"/>
+<circle cx="241.4" cy="84.0" r="3.0" fill="#1f77b4"/>
+<line x1="66" y1="98" x2="82" y2="98" stroke="#1f77b4" stroke-width="2.2"/>
+<text x="86" y="101.5" font-size="10" fill="#222">Depth-First (2VC/1VC)</text>
+<path d="M88.6,257.6 L119.1,257.1 L149.7,255.9 L180.2,254.1 L210.8,251.3 L241.4,246.8 L271.9,237.2 L302.5,174.3 L333.0,84.0" fill="none" stroke="#ff7f0e" stroke-width="2.2"/>
+<circle cx="88.6" cy="257.6" r="3.0" fill="#ff7f0e"/>
+<circle cx="119.1" cy="257.1" r="3.0" fill="#ff7f0e"/>
+<circle cx="149.7" cy="255.9" r="3.0" fill="#ff7f0e"/>
+<circle cx="180.2" cy="254.1" r="3.0" fill="#ff7f0e"/>
+<circle cx="210.8" cy="251.3" r="3.0" fill="#ff7f0e"/>
+<circle cx="241.4" cy="246.8" r="3.0" fill="#ff7f0e"/>
+<circle cx="271.9" cy="237.2" r="3.0" fill="#ff7f0e"/>
+<circle cx="302.5" cy="174.3" r="3.0" fill="#ff7f0e"/>
+<circle cx="333.0" cy="84.0" r="3.0" fill="#ff7f0e"/>
+<line x1="66" y1="113" x2="82" y2="113" stroke="#ff7f0e" stroke-width="2.2"/>
+<text x="86" y="116.5" font-size="10" fill="#222">DeFT (2VC/2VC)</text>
+<path d="M88.6,257.5 L119.1,257.1 L149.7,255.9 L180.2,253.4 L210.8,251.4 L241.4,246.1 L271.9,236.7 L302.5,149.3 L333.0,84.0" fill="none" stroke="#2ca02c" stroke-width="2.2"/>
+<circle cx="88.6" cy="257.5" r="3.0" fill="#2ca02c"/>
+<circle cx="119.1" cy="257.1" r="3.0" fill="#2ca02c"/>
+<circle cx="149.7" cy="255.9" r="3.0" fill="#2ca02c"/>
+<circle cx="180.2" cy="253.4" r="3.0" fill="#2ca02c"/>
+<circle cx="210.8" cy="251.4" r="3.0" fill="#2ca02c"/>
+<circle cx="241.4" cy="246.1" r="3.0" fill="#2ca02c"/>
+<circle cx="271.9" cy="236.7" r="3.0" fill="#2ca02c"/>
+<circle cx="302.5" cy="149.3" r="3.0" fill="#2ca02c"/>
+<circle cx="333.0" cy="84.0" r="3.0" fill="#2ca02c"/>
+<line x1="66" y1="128" x2="82" y2="128" stroke="#2ca02c" stroke-width="2.2"/>
+<text x="86" y="131.5" font-size="10" fill="#222">VDA (2VC/2VC)</text>
+<text x="709.0" y="72" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#222">2-Stage, buf=4 (Noxim-like Pipe)</text>
+<rect x="518" y="84" width="382" height="218" fill="#fafafa" stroke="#ccc"/>
+<line x1="518" y1="302.0" x2="900" y2="302.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="512" y="305.5" text-anchor="end" font-size="9.5" fill="#555">0</text>
+<line x1="518" y1="247.5" x2="900" y2="247.5" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="512" y="251.0" text-anchor="end" font-size="9.5" fill="#555">55</text>
+<line x1="518" y1="193.0" x2="900" y2="193.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="512" y="196.5" text-anchor="end" font-size="9.5" fill="#555">110</text>
+<line x1="518" y1="138.5" x2="900" y2="138.5" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="512" y="142.0" text-anchor="end" font-size="9.5" fill="#555">165</text>
+<line x1="518" y1="84.0" x2="900" y2="84.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="512" y="87.5" text-anchor="end" font-size="9.5" fill="#555">220</text>
+<line x1="518.0" y1="84" x2="518.0" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="518.0" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.000</text>
+<line x1="594.4" y1="84" x2="594.4" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="594.4" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.005</text>
+<line x1="670.8" y1="84" x2="670.8" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="670.8" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.010</text>
+<line x1="747.2" y1="84" x2="747.2" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="747.2" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.015</text>
+<line x1="823.6" y1="84" x2="823.6" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="823.6" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.020</text>
+<line x1="900.0" y1="84" x2="900.0" y2="302" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="900.0" y="316" text-anchor="middle" font-size="9.5" fill="#555">0.025</text>
+<text x="709.0" y="334" text-anchor="middle" font-size="10.5" fill="#333">Packet Injection Rate (PIR)</text>
+<path d="M548.6,271.3 L579.1,269.9 L609.7,269.2 L640.2,266.6 L670.8,263.5 L701.4,249.4 L731.9,215.2 L762.5,84.0" fill="none" stroke="#1f77b4" stroke-width="2.2"/>
+<circle cx="548.6" cy="271.3" r="3.0" fill="#1f77b4"/>
+<circle cx="579.1" cy="269.9" r="3.0" fill="#1f77b4"/>
+<circle cx="609.7" cy="269.2" r="3.0" fill="#1f77b4"/>
+<circle cx="640.2" cy="266.6" r="3.0" fill="#1f77b4"/>
+<circle cx="670.8" cy="263.5" r="3.0" fill="#1f77b4"/>
+<circle cx="701.4" cy="249.4" r="3.0" fill="#1f77b4"/>
+<circle cx="731.9" cy="215.2" r="3.0" fill="#1f77b4"/>
+<circle cx="762.5" cy="84.0" r="3.0" fill="#1f77b4"/>
+<line x1="526" y1="98" x2="542" y2="98" stroke="#1f77b4" stroke-width="2.2"/>
+<text x="546" y="101.5" font-size="10" fill="#222">Depth-First (2VC/1VC)</text>
+<path d="M548.6,271.1 L579.1,269.6 L609.7,268.7 L640.2,267.3 L670.8,264.8 L701.4,262.5 L731.9,258.8 L762.5,254.3 L793.0,205.7 L823.6,84.0" fill="none" stroke="#ff7f0e" stroke-width="2.2"/>
+<circle cx="548.6" cy="271.1" r="3.0" fill="#ff7f0e"/>
+<circle cx="579.1" cy="269.6" r="3.0" fill="#ff7f0e"/>
+<circle cx="609.7" cy="268.7" r="3.0" fill="#ff7f0e"/>
+<circle cx="640.2" cy="267.3" r="3.0" fill="#ff7f0e"/>
+<circle cx="670.8" cy="264.8" r="3.0" fill="#ff7f0e"/>
+<circle cx="701.4" cy="262.5" r="3.0" fill="#ff7f0e"/>
+<circle cx="731.9" cy="258.8" r="3.0" fill="#ff7f0e"/>
+<circle cx="762.5" cy="254.3" r="3.0" fill="#ff7f0e"/>
+<circle cx="793.0" cy="205.7" r="3.0" fill="#ff7f0e"/>
+<circle cx="823.6" cy="84.0" r="3.0" fill="#ff7f0e"/>
+<line x1="526" y1="113" x2="542" y2="113" stroke="#ff7f0e" stroke-width="2.2"/>
+<text x="546" y="116.5" font-size="10" fill="#222">DeFT (2VC/2VC)</text>
+<path d="M548.6,271.1 L579.1,269.6 L609.7,268.5 L640.2,267.2 L670.8,265.2 L701.4,263.3 L731.9,259.7 L762.5,251.7 L793.0,231.7 L823.6,84.0" fill="none" stroke="#2ca02c" stroke-width="2.2"/>
+<circle cx="548.6" cy="271.1" r="3.0" fill="#2ca02c"/>
+<circle cx="579.1" cy="269.6" r="3.0" fill="#2ca02c"/>
+<circle cx="609.7" cy="268.5" r="3.0" fill="#2ca02c"/>
+<circle cx="640.2" cy="267.2" r="3.0" fill="#2ca02c"/>
+<circle cx="670.8" cy="265.2" r="3.0" fill="#2ca02c"/>
+<circle cx="701.4" cy="263.3" r="3.0" fill="#2ca02c"/>
+<circle cx="731.9" cy="259.7" r="3.0" fill="#2ca02c"/>
+<circle cx="762.5" cy="251.7" r="3.0" fill="#2ca02c"/>
+<circle cx="793.0" cy="231.7" r="3.0" fill="#2ca02c"/>
+<circle cx="823.6" cy="84.0" r="3.0" fill="#2ca02c"/>
+<line x1="526" y1="128" x2="542" y2="128" stroke="#2ca02c" stroke-width="2.2"/>
+<text x="546" y="131.5" font-size="10" fill="#222">VDA (2VC/2VC)</text>
+<text x="249.0" y="382" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#222">4-Stage, buf=8 (Full-Pkt Buf)</text>
+<rect x="58" y="394" width="382" height="218" fill="#fafafa" stroke="#ccc"/>
+<line x1="58" y1="612.0" x2="440" y2="612.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="52" y="615.5" text-anchor="end" font-size="9.5" fill="#555">0</text>
+<line x1="58" y1="557.5" x2="440" y2="557.5" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="52" y="561.0" text-anchor="end" font-size="9.5" fill="#555">55</text>
+<line x1="58" y1="503.0" x2="440" y2="503.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="52" y="506.5" text-anchor="end" font-size="9.5" fill="#555">110</text>
+<line x1="58" y1="448.5" x2="440" y2="448.5" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="52" y="452.0" text-anchor="end" font-size="9.5" fill="#555">165</text>
+<line x1="58" y1="394.0" x2="440" y2="394.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="52" y="397.5" text-anchor="end" font-size="9.5" fill="#555">220</text>
+<line x1="58.0" y1="394" x2="58.0" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="58.0" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.000</text>
+<line x1="134.4" y1="394" x2="134.4" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="134.4" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.005</text>
+<line x1="210.8" y1="394" x2="210.8" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="210.8" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.010</text>
+<line x1="287.2" y1="394" x2="287.2" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="287.2" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.015</text>
+<line x1="363.6" y1="394" x2="363.6" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="363.6" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.020</text>
+<line x1="440.0" y1="394" x2="440.0" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="440.0" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.025</text>
+<text x="249.0" y="644" text-anchor="middle" font-size="10.5" fill="#333">Packet Injection Rate (PIR)</text>
+<text x="15" y="503.0" text-anchor="middle" font-size="10.5" fill="#333" transform="rotate(-90 15 503.0)">Avg Latency (cycles)</text>
+<path d="M88.6,568.9 L119.1,567.7 L149.7,567.0 L180.2,565.5 L210.8,562.9 L241.4,558.7 L271.9,554.8 L302.5,526.4 L333.0,394.0" fill="none" stroke="#1f77b4" stroke-width="2.2"/>
+<circle cx="88.6" cy="568.9" r="3.0" fill="#1f77b4"/>
+<circle cx="119.1" cy="567.7" r="3.0" fill="#1f77b4"/>
+<circle cx="149.7" cy="567.0" r="3.0" fill="#1f77b4"/>
+<circle cx="180.2" cy="565.5" r="3.0" fill="#1f77b4"/>
+<circle cx="210.8" cy="562.9" r="3.0" fill="#1f77b4"/>
+<circle cx="241.4" cy="558.7" r="3.0" fill="#1f77b4"/>
+<circle cx="271.9" cy="554.8" r="3.0" fill="#1f77b4"/>
+<circle cx="302.5" cy="526.4" r="3.0" fill="#1f77b4"/>
+<circle cx="333.0" cy="394.0" r="3.0" fill="#1f77b4"/>
+<line x1="66" y1="408" x2="82" y2="408" stroke="#1f77b4" stroke-width="2.2"/>
+<text x="86" y="411.5" font-size="10" fill="#222">Depth-First (2VC/1VC)</text>
+<path d="M88.6,569.1 L119.1,568.1 L149.7,567.7 L180.2,566.9 L210.8,565.3 L241.4,564.1 L271.9,561.7 L302.5,559.1 L333.0,553.7 L363.6,527.9 L394.2,422.6 L424.7,394.0" fill="none" stroke="#ff7f0e" stroke-width="2.2"/>
+<circle cx="88.6" cy="569.1" r="3.0" fill="#ff7f0e"/>
+<circle cx="119.1" cy="568.1" r="3.0" fill="#ff7f0e"/>
+<circle cx="149.7" cy="567.7" r="3.0" fill="#ff7f0e"/>
+<circle cx="180.2" cy="566.9" r="3.0" fill="#ff7f0e"/>
+<circle cx="210.8" cy="565.3" r="3.0" fill="#ff7f0e"/>
+<circle cx="241.4" cy="564.1" r="3.0" fill="#ff7f0e"/>
+<circle cx="271.9" cy="561.7" r="3.0" fill="#ff7f0e"/>
+<circle cx="302.5" cy="559.1" r="3.0" fill="#ff7f0e"/>
+<circle cx="333.0" cy="553.7" r="3.0" fill="#ff7f0e"/>
+<circle cx="363.6" cy="527.9" r="3.0" fill="#ff7f0e"/>
+<circle cx="394.2" cy="422.6" r="3.0" fill="#ff7f0e"/>
+<circle cx="424.7" cy="394.0" r="3.0" fill="#ff7f0e"/>
+<line x1="66" y1="423" x2="82" y2="423" stroke="#ff7f0e" stroke-width="2.2"/>
+<text x="86" y="426.5" font-size="10" fill="#222">DeFT (2VC/2VC)</text>
+<path d="M88.6,569.1 L119.1,568.2 L149.7,567.7 L180.2,566.7 L210.8,565.3 L241.4,563.9 L271.9,562.1 L302.5,559.5 L333.0,552.7 L363.6,531.3 L394.2,394.0" fill="none" stroke="#2ca02c" stroke-width="2.2"/>
+<circle cx="88.6" cy="569.1" r="3.0" fill="#2ca02c"/>
+<circle cx="119.1" cy="568.2" r="3.0" fill="#2ca02c"/>
+<circle cx="149.7" cy="567.7" r="3.0" fill="#2ca02c"/>
+<circle cx="180.2" cy="566.7" r="3.0" fill="#2ca02c"/>
+<circle cx="210.8" cy="565.3" r="3.0" fill="#2ca02c"/>
+<circle cx="241.4" cy="563.9" r="3.0" fill="#2ca02c"/>
+<circle cx="271.9" cy="562.1" r="3.0" fill="#2ca02c"/>
+<circle cx="302.5" cy="559.5" r="3.0" fill="#2ca02c"/>
+<circle cx="333.0" cy="552.7" r="3.0" fill="#2ca02c"/>
+<circle cx="363.6" cy="531.3" r="3.0" fill="#2ca02c"/>
+<circle cx="394.2" cy="394.0" r="3.0" fill="#2ca02c"/>
+<line x1="66" y1="438" x2="82" y2="438" stroke="#2ca02c" stroke-width="2.2"/>
+<text x="86" y="441.5" font-size="10" fill="#222">VDA (2VC/2VC)</text>
+<text x="709.0" y="382" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#222">2-Stage, buf=8 (Shallow+FullBuf)</text>
+<rect x="518" y="394" width="382" height="218" fill="#fafafa" stroke="#ccc"/>
+<line x1="518" y1="612.0" x2="900" y2="612.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="512" y="615.5" text-anchor="end" font-size="9.5" fill="#555">0</text>
+<line x1="518" y1="557.5" x2="900" y2="557.5" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="512" y="561.0" text-anchor="end" font-size="9.5" fill="#555">55</text>
+<line x1="518" y1="503.0" x2="900" y2="503.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="512" y="506.5" text-anchor="end" font-size="9.5" fill="#555">110</text>
+<line x1="518" y1="448.5" x2="900" y2="448.5" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="512" y="452.0" text-anchor="end" font-size="9.5" fill="#555">165</text>
+<line x1="518" y1="394.0" x2="900" y2="394.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="512" y="397.5" text-anchor="end" font-size="9.5" fill="#555">220</text>
+<line x1="518.0" y1="394" x2="518.0" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="518.0" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.000</text>
+<line x1="594.4" y1="394" x2="594.4" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="594.4" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.005</text>
+<line x1="670.8" y1="394" x2="670.8" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="670.8" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.010</text>
+<line x1="747.2" y1="394" x2="747.2" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="747.2" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.015</text>
+<line x1="823.6" y1="394" x2="823.6" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="823.6" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.020</text>
+<line x1="900.0" y1="394" x2="900.0" y2="612" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="900.0" y="626" text-anchor="middle" font-size="9.5" fill="#555">0.025</text>
+<text x="709.0" y="644" text-anchor="middle" font-size="10.5" fill="#333">Packet Injection Rate (PIR)</text>
+<path d="M548.6,582.5 L579.1,581.6 L609.7,581.1 L640.2,580.1 L670.8,578.9 L701.4,577.5 L731.9,575.8 L762.5,570.6 L793.0,563.6 L823.6,447.9 L854.2,394.0" fill="none" stroke="#1f77b4" stroke-width="2.2"/>
+<circle cx="548.6" cy="582.5" r="3.0" fill="#1f77b4"/>
+<circle cx="579.1" cy="581.6" r="3.0" fill="#1f77b4"/>
+<circle cx="609.7" cy="581.1" r="3.0" fill="#1f77b4"/>
+<circle cx="640.2" cy="580.1" r="3.0" fill="#1f77b4"/>
+<circle cx="670.8" cy="578.9" r="3.0" fill="#1f77b4"/>
+<circle cx="701.4" cy="577.5" r="3.0" fill="#1f77b4"/>
+<circle cx="731.9" cy="575.8" r="3.0" fill="#1f77b4"/>
+<circle cx="762.5" cy="570.6" r="3.0" fill="#1f77b4"/>
+<circle cx="793.0" cy="563.6" r="3.0" fill="#1f77b4"/>
+<circle cx="823.6" cy="447.9" r="3.0" fill="#1f77b4"/>
+<circle cx="854.2" cy="394.0" r="3.0" fill="#1f77b4"/>
+<line x1="526" y1="408" x2="542" y2="408" stroke="#1f77b4" stroke-width="2.2"/>
+<text x="546" y="411.5" font-size="10" fill="#222">Depth-First (2VC/1VC)</text>
+<path d="M548.6,582.2 L579.1,580.8 L609.7,580.0 L640.2,578.9 L670.8,577.2 L701.4,575.6 L731.9,573.9 L762.5,571.1 L793.0,566.9 L823.6,562.1 L854.2,497.3 L884.7,394.0" fill="none" stroke="#ff7f0e" stroke-width="2.2"/>
+<circle cx="548.6" cy="582.2" r="3.0" fill="#ff7f0e"/>
+<circle cx="579.1" cy="580.8" r="3.0" fill="#ff7f0e"/>
+<circle cx="609.7" cy="580.0" r="3.0" fill="#ff7f0e"/>
+<circle cx="640.2" cy="578.9" r="3.0" fill="#ff7f0e"/>
+<circle cx="670.8" cy="577.2" r="3.0" fill="#ff7f0e"/>
+<circle cx="701.4" cy="575.6" r="3.0" fill="#ff7f0e"/>
+<circle cx="731.9" cy="573.9" r="3.0" fill="#ff7f0e"/>
+<circle cx="762.5" cy="571.1" r="3.0" fill="#ff7f0e"/>
+<circle cx="793.0" cy="566.9" r="3.0" fill="#ff7f0e"/>
+<circle cx="823.6" cy="562.1" r="3.0" fill="#ff7f0e"/>
+<circle cx="854.2" cy="497.3" r="3.0" fill="#ff7f0e"/>
+<circle cx="884.7" cy="394.0" r="3.0" fill="#ff7f0e"/>
+<line x1="526" y1="423" x2="542" y2="423" stroke="#ff7f0e" stroke-width="2.2"/>
+<text x="546" y="426.5" font-size="10" fill="#222">DeFT (2VC/2VC)</text>
+<path d="M548.6,582.2 L579.1,580.7 L609.7,580.0 L640.2,578.8 L670.8,577.2 L701.4,575.7 L731.9,574.0 L762.5,571.2 L793.0,568.0 L823.6,560.5 L854.2,532.1 L884.7,394.0" fill="none" stroke="#2ca02c" stroke-width="2.2"/>
+<circle cx="548.6" cy="582.2" r="3.0" fill="#2ca02c"/>
+<circle cx="579.1" cy="580.7" r="3.0" fill="#2ca02c"/>
+<circle cx="609.7" cy="580.0" r="3.0" fill="#2ca02c"/>
+<circle cx="640.2" cy="578.8" r="3.0" fill="#2ca02c"/>
+<circle cx="670.8" cy="577.2" r="3.0" fill="#2ca02c"/>
+<circle cx="701.4" cy="575.7" r="3.0" fill="#2ca02c"/>
+<circle cx="731.9" cy="574.0" r="3.0" fill="#2ca02c"/>
+<circle cx="762.5" cy="571.2" r="3.0" fill="#2ca02c"/>
+<circle cx="793.0" cy="568.0" r="3.0" fill="#2ca02c"/>
+<circle cx="823.6" cy="560.5" r="3.0" fill="#2ca02c"/>
+<circle cx="854.2" cy="532.1" r="3.0" fill="#2ca02c"/>
+<circle cx="884.7" cy="394.0" r="3.0" fill="#2ca02c"/>
+<line x1="526" y1="438" x2="542" y2="438" stroke="#2ca02c" stroke-width="2.2"/>
+<text x="546" y="441.5" font-size="10" fill="#222">VDA (2VC/2VC)</text>
+</svg>

@@ -3,3 +3,7 @@
 ._*
 .Apple*
 .DS_Store
+__pycache__/
+*.pyc
+*:Zone.Identifier
+papers/

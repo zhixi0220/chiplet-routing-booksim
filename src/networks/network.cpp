@@ -48,6 +48,8 @@
 #include "anynet.hpp"
 #include "dragonfly.hpp"
 #include "hier_chiplet.hpp"
+#include "chiplet_mesh.hpp"
+#include "chiplet_35d.hpp"
 
 
 Network::Network( const Configuration &config, const string & name ) :
@@ -115,6 +117,12 @@ Network * Network::New(const Configuration & config, const string & name)
   } else if ( topo == "hier_chiplet"){
     HierChiplet::RegisterRoutingFunctions() ;
     n = new HierChiplet(config, name);
+  } else if ( topo == "chiplet_mesh"){
+    ChipletMesh::RegisterRoutingFunctions() ;
+    n = new ChipletMesh(config, name);
+  } else if ( topo == "chiplet_35d"){
+    Chiplet35D::RegisterRoutingFunctions() ;
+    n = new Chiplet35D(config, name);
   } else {
     cerr << "Unknown topology: " << topo << endl;
   }

@@ -93,6 +93,12 @@ TrafficPattern * TrafficPattern::New(string const & pattern, int nodes,
     result = new RandomPermutationTrafficPattern(nodes, perm_seed);
   } else if(pattern_name == "uniform") {
     result = new UniformRandomTrafficPattern(nodes);
+  } else if(pattern_name == "chiplet_local") {
+    double lp = 0.5;
+    if(!params.empty()) {
+      lp = atof(params[0].c_str());
+    }
+    result = new ChipletLocalTrafficPattern(nodes, lp);
   } else if(pattern_name == "background") {
     vector<int> excludes = tokenize_int(params[0]);
     result = new UniformBackgroundTrafficPattern(nodes, excludes);
@@ -523,4 +529,43 @@ int HotSpotTrafficPattern::dest(int source)
   }
   assert(_rates.back() > pct);
   return _hotspots.back();
+}
+
+vector<pair<int, int> > gTrafficChipletRanges;
+
+ChipletLocalTrafficPattern::ChipletLocalTrafficPattern(int nodes, double local_prob)
+  : TrafficPattern(nodes), _local_prob(local_prob)
+{
+  assert(local_prob >= 0.0 && local_prob <= 1.0);
+}
+
+int ChipletLocalTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  if(gTrafficChipletRanges.empty()) {
+    return RandomInt(_nodes - 1);
+  }
+
+  int lo = 0, hi = _nodes - 1;
+  for(size_t i = 0; i < gTrafficChipletRanges.size(); ++i) {
+    if(source >= gTrafficChipletRanges[i].first && source <= gTrafficChipletRanges[i].second) {
+      lo = gTrafficChipletRanges[i].first;
+      hi = gTrafficChipletRanges[i].second;
+      break;
+    }
+  }
+  int local_size = hi - lo + 1;
+  if(local_size == _nodes) {
+    return RandomInt(_nodes - 1);
+  }
+
+  if(RandomFloat() < _local_prob) {
+    return lo + RandomInt(local_size - 1);
+  }
+  int remote_count = _nodes - local_size;
+  int r = RandomInt(remote_count - 1);
+  if(r >= lo) {
+    r += local_size;
+  }
+  return r;
 }

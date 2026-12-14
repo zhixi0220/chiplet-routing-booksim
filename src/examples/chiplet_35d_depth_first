@@ -1,0 +1,24 @@
+// Depth-First 3.5D Packaged Architecture (Million et al., IEEE JETCAS Dec 2025)
+// Table I Configuration: packet_size = 8 flits, buffer size = 4 flits/VC, warmup = 2000 cycles.
+
+topology = chiplet_35d;
+num_iods = 3;
+iod_vl_remove_pct = 0;
+chiplet_vl_remove_pct = 0;
+interposer_latency = 1;
+vl_selection = nearest;
+
+routing_function = depth_first;
+num_vcs = 2;
+vc_buf_size = 4;
+
+traffic = uniform;
+use_read_write = 0;
+packet_size = 8;
+injection_rate = 0.005;
+
+deadlock_warn_timeout = 256;
+sim_type = latency;
+sample_period = 1000;
+warmup_periods = 2;
+max_samples = 10;

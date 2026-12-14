@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" style="background:#ffffff;font-family:sans-serif">
+<text x="420.0" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">MTR Faithful Comparison (ISCA'18, 4x4x4 ChipletMesh, packet_size=8, Iso-Buffer=8)</text>
+<line x1="50" y1="44" x2="74" y2="44" stroke="#d62728" stroke-width="2.5" stroke-dasharray="5,3"/>
+<circle cx="62" cy="44" r="3.2" fill="#d62728"/>
+<text x="80" y="48" font-size="11.5" fill="#222">Naive-XY (1VCx8)</text>
+<line x1="315" y1="44" x2="339" y2="44" stroke="#8c564b" stroke-width="2.5"/>
+<circle cx="327" cy="44" r="3.2" fill="#8c564b"/>
+<text x="345" y="48" font-size="11.5" fill="#222">Up*/Down* (1VCx8)</text>
+<line x1="580" y1="44" x2="604" y2="44" stroke="#ff7f0e" stroke-width="2.5"/>
+<circle cx="592" cy="44" r="3.2" fill="#ff7f0e"/>
+<text x="610" y="48" font-size="11.5" fill="#222">MTR SetTurns (1VCx8)</text>
+<line x1="50" y1="62" x2="74" y2="62" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="62" cy="62" r="3.2" fill="#2ca02c"/>
+<text x="80" y="66" font-size="11.5" fill="#222">Presort-MTR (1VCx8)</text>
+<line x1="315" y1="62" x2="339" y2="62" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="327" cy="62" r="3.2" fill="#1f77b4"/>
+<text x="345" y="66" font-size="11.5" fill="#222">Depth-First (Chiplet-2VC)</text>
+<line x1="580" y1="62" x2="604" y2="62" stroke="#9467bd" stroke-width="2.5"/>
+<circle cx="592" cy="62" r="3.2" fill="#9467bd"/>
+<text x="610" y="66" font-size="11.5" fill="#222">Global-2VC (Full 2VC)</text>
+<text x="229.0" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Traffic: Uniform</text>
+<rect x="58" y="110" width="342" height="220" fill="#fafafa" stroke="#ccc"/>
+<line x1="58" y1="330.0" x2="400" y2="330.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="50" y="334.0" text-anchor="end" font-size="10" fill="#555">0</text>
+<line x1="58" y1="286.0" x2="400" y2="286.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="50" y="290.0" text-anchor="end" font-size="10" fill="#555">60</text>
+<line x1="58" y1="242.0" x2="400" y2="242.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="50" y="246.0" text-anchor="end" font-size="10" fill="#555">120</text>
+<line x1="58" y1="198.0" x2="400" y2="198.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="50" y="202.0" text-anchor="end" font-size="10" fill="#555">180</text>
+<line x1="58" y1="154.0" x2="400" y2="154.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="50" y="158.0" text-anchor="end" font-size="10" fill="#555">240</text>
+<line x1="58" y1="110.0" x2="400" y2="110.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="50" y="114.0" text-anchor="end" font-size="10" fill="#555">300</text>
+<line x1="58.0" y1="110" x2="58.0" y2="330" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="58.0" y="346" text-anchor="middle" font-size="10" fill="#555">0.000</text>
+<line x1="143.5" y1="110" x2="143.5" y2="330" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="143.5" y="346" text-anchor="middle" font-size="10" fill="#555">0.038</text>
+<line x1="229.0" y1="110" x2="229.0" y2="330" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="229.0" y="346" text-anchor="middle" font-size="10" fill="#555">0.076</text>
+<line x1="314.5" y1="110" x2="314.5" y2="330" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="314.5" y="346" text-anchor="middle" font-size="10" fill="#555">0.113</text>
+<line x1="400.0" y1="110" x2="400.0" y2="330" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="400.0" y="346" text-anchor="middle" font-size="10" fill="#555">0.151</text>
+<text x="229.0" y="366" text-anchor="middle" font-size="11" fill="#333">Offered Load (flits/node/cycle)</text>
+<text x="16" y="220.0" text-anchor="middle" font-size="11" fill="#333" transform="rotate(-90 16 220.0)">Avg Packet Latency (cycles)</text>
+<path d="M94.2,283.9 L130.4,282.7 L166.6,281.6" fill="none" stroke="#d62728" stroke-width="2.2" stroke-dasharray="5,3"/>
+<circle cx="94.2" cy="283.9" r="3.2" fill="#d62728"/>
+<circle cx="130.4" cy="282.7" r="3.2" fill="#d62728"/>
+<circle cx="166.6" cy="281.6" r="3.2" fill="#d62728"/>
+<line x1="202.8" y1="110" x2="202.8" y2="330" stroke="#d62728" stroke-width="1.5" stroke-dasharray="2,2"/>
+<text x="206.8" y="128" font-size="10" font-weight="bold" fill="#d62728">DEADLOCK</text>
+<path d="M94.2,296.6 L130.4,295.7 L166.6,294.1 L202.8,288.1" fill="none" stroke="#8c564b" stroke-width="2.2"/>
+<circle cx="94.2" cy="296.6" r="3.2" fill="#8c564b"/>
+<circle cx="130.4" cy="295.7" r="3.2" fill="#8c564b"/>
+<circle cx="166.6" cy="294.1" r="3.2" fill="#8c564b"/>
+<circle cx="202.8" cy="288.1" r="3.2" fill="#8c564b"/>
+<path d="M94.2,294.4 L130.4,293.8 L166.6,293.2 L202.8,291.5 L239.0,285.9 L275.1,275.3" fill="none" stroke="#ff7f0e" stroke-width="2.2"/>
+<circle cx="94.2" cy="294.4" r="3.2" fill="#ff7f0e"/>
+<circle cx="130.4" cy="293.8" r="3.2" fill="#ff7f0e"/>
+<circle cx="166.6" cy="293.2" r="3.2" fill="#ff7f0e"/>
+<circle cx="202.8" cy="291.5" r="3.2" fill="#ff7f0e"/>
+<circle cx="239.0" cy="285.9" r="3.2" fill="#ff7f0e"/>
+<circle cx="275.1" cy="275.3" r="3.2" fill="#ff7f0e"/>
+<path d="M94.2,293.5 L130.4,292.9 L166.6,292.2 L202.8,291.2 L239.0,288.5 L275.1,286.6 L311.3,280.4 L347.5,148.7" fill="none" stroke="#2ca02c" stroke-width="2.2"/>
+<circle cx="94.2" cy="293.5" r="3.2" fill="#2ca02c"/>
+<circle cx="130.4" cy="292.9" r="3.2" fill="#2ca02c"/>
+<circle cx="166.6" cy="292.2" r="3.2" fill="#2ca02c"/>
+<circle cx="202.8" cy="291.2" r="3.2" fill="#2ca02c"/>
+<circle cx="239.0" cy="288.5" r="3.2" fill="#2ca02c"/>
+<circle cx="275.1" cy="286.6" r="3.2" fill="#2ca02c"/>
+<circle cx="311.3" cy="280.4" r="3.2" fill="#2ca02c"/>
+<circle cx="347.5" cy="148.7" r="3.2" fill="#2ca02c"/>
+<path d="M94.2,294.4 L130.4,293.3 L166.6,285.8 L202.8,261.1" fill="none" stroke="#1f77b4" stroke-width="2.2"/>
+<circle cx="94.2" cy="294.4" r="3.2" fill="#1f77b4"/>
+<circle cx="130.4" cy="293.3" r="3.2" fill="#1f77b4"/>
+<circle cx="166.6" cy="285.8" r="3.2" fill="#1f77b4"/>
+<circle cx="202.8" cy="261.1" r="3.2" fill="#1f77b4"/>
+<path d="M94.2,295.2 L130.4,295.5 L166.6,294.6 L202.8,291.8 L239.0,289.2 L275.1,286.0 L311.3,265.1 L347.5,110.0" fill="none" stroke="#9467bd" stroke-width="2.2"/>
+<circle cx="94.2" cy="295.2" r="3.2" fill="#9467bd"/>
+<circle cx="130.4" cy="295.5" r="3.2" fill="#9467bd"/>
+<circle cx="166.6" cy="294.6" r="3.2" fill="#9467bd"/>
+<circle cx="202.8" cy="291.8" r="3.2" fill="#9467bd"/>
+<circle cx="239.0" cy="289.2" r="3.2" fill="#9467bd"/>
+<circle cx="275.1" cy="286.0" r="3.2" fill="#9467bd"/>
+<circle cx="311.3" cy="265.1" r="3.2" fill="#9467bd"/>
+<circle cx="347.5" cy="110.0" r="3.2" fill="#9467bd"/>
+<text x="649.0" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Traffic: Bitcomp</text>
+<rect x="478" y="110" width="342" height="220" fill="#fafafa" stroke="#ccc"/>
+<line x1="478" y1="330.0" x2="820" y2="330.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="470" y="334.0" text-anchor="end" font-size="10" fill="#555">0</text>
+<line x1="478" y1="286.0" x2="820" y2="286.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="470" y="290.0" text-anchor="end" font-size="10" fill="#555">60</text>
+<line x1="478" y1="242.0" x2="820" y2="242.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="470" y="246.0" text-anchor="end" font-size="10" fill="#555">120</text>
+<line x1="478" y1="198.0" x2="820" y2="198.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="470" y="202.0" text-anchor="end" font-size="10" fill="#555">180</text>
+<line x1="478" y1="154.0" x2="820" y2="154.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="470" y="158.0" text-anchor="end" font-size="10" fill="#555">240</text>
+<line x1="478" y1="110.0" x2="820" y2="110.0" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="470" y="114.0" text-anchor="end" font-size="10" fill="#555">300</text>
+<line x1="478.0" y1="110" x2="478.0" y2="330" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="478.0" y="346" text-anchor="middle" font-size="10" fill="#555">0.000</text>
+<line x1="563.5" y1="110" x2="563.5" y2="330" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="563.5" y="346" text-anchor="middle" font-size="10" fill="#555">0.029</text>
+<line x1="649.0" y1="110" x2="649.0" y2="330" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="649.0" y="346" text-anchor="middle" font-size="10" fill="#555">0.059</text>
+<line x1="734.5" y1="110" x2="734.5" y2="330" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="734.5" y="346" text-anchor="middle" font-size="10" fill="#555">0.088</text>
+<line x1="820.0" y1="110" x2="820.0" y2="330" stroke="#e5e5e5" stroke-dasharray="3,3"/>
+<text x="820.0" y="346" text-anchor="middle" font-size="10" fill="#555">0.118</text>
+<text x="649.0" y="366" text-anchor="middle" font-size="11" fill="#333">Offered Load (flits/node/cycle)</text>
+<path d="M501.3,273.0 L524.5,272.5 L571.1,267.6 L617.6,235.1" fill="none" stroke="#d62728" stroke-width="2.2" stroke-dasharray="5,3"/>
+<circle cx="501.3" cy="273.0" r="3.2" fill="#d62728"/>
+<circle cx="524.5" cy="272.5" r="3.2" fill="#d62728"/>
+<circle cx="571.1" cy="267.6" r="3.2" fill="#d62728"/>
+<circle cx="617.6" cy="235.1" r="3.2" fill="#d62728"/>
+<path d="M501.3,288.3 L524.5,286.1 L571.1,237.1" fill="none" stroke="#8c564b" stroke-width="2.2"/>
+<circle cx="501.3" cy="288.3" r="3.2" fill="#8c564b"/>
+<circle cx="524.5" cy="286.1" r="3.2" fill="#8c564b"/>
+<circle cx="571.1" cy="237.1" r="3.2" fill="#8c564b"/>
+<path d="M501.3,285.5 L524.5,284.3 L571.1,282.6 L617.6,277.7 L664.1,240.1" fill="none" stroke="#ff7f0e" stroke-width="2.2"/>
+<circle cx="501.3" cy="285.5" r="3.2" fill="#ff7f0e"/>
+<circle cx="524.5" cy="284.3" r="3.2" fill="#ff7f0e"/>
+<circle cx="571.1" cy="282.6" r="3.2" fill="#ff7f0e"/>
+<circle cx="617.6" cy="277.7" r="3.2" fill="#ff7f0e"/>
+<circle cx="664.1" cy="240.1" r="3.2" fill="#ff7f0e"/>
+<path d="M501.3,283.6 L524.5,283.0 L571.1,281.1 L617.6,277.8 L664.1,273.9 L710.7,256.1 L757.2,188.5" fill="none" stroke="#2ca02c" stroke-width="2.2"/>
+<circle cx="501.3" cy="283.6" r="3.2" fill="#2ca02c"/>
+<circle cx="524.5" cy="283.0" r="3.2" fill="#2ca02c"/>
+<circle cx="571.1" cy="281.1" r="3.2" fill="#2ca02c"/>
+<circle cx="617.6" cy="277.8" r="3.2" fill="#2ca02c"/>
+<circle cx="664.1" cy="273.9" r="3.2" fill="#2ca02c"/>
+<circle cx="710.7" cy="256.1" r="3.2" fill="#2ca02c"/>
+<circle cx="757.2" cy="188.5" r="3.2" fill="#2ca02c"/>
+<path d="M501.3,285.1 L524.5,282.3 L571.1,267.7 L617.6,188.6" fill="none" stroke="#1f77b4" stroke-width="2.2"/>
+<circle cx="501.3" cy="285.1" r="3.2" fill="#1f77b4"/>
+<circle cx="524.5" cy="282.3" r="3.2" fill="#1f77b4"/>
+<circle cx="571.1" cy="267.7" r="3.2" fill="#1f77b4"/>
+<circle cx="617.6" cy="188.6" r="3.2" fill="#1f77b4"/>
+<path d="M501.3,286.4 L524.5,285.6 L571.1,283.9 L617.6,282.1 L664.1,278.3 L710.7,265.2 L757.2,198.4" fill="none" stroke="#9467bd" stroke-width="2.2"/>
+<circle cx="501.3" cy="286.4" r="3.2" fill="#9467bd"/>
+<circle cx="524.5" cy="285.6" r="3.2" fill="#9467bd"/>
+<circle cx="571.1" cy="283.9" r="3.2" fill="#9467bd"/>
+<circle cx="617.6" cy="282.1" r="3.2" fill="#9467bd"/>
+<circle cx="664.1" cy="278.3" r="3.2" fill="#9467bd"/>
+<circle cx="710.7" cy="265.2" r="3.2" fill="#9467bd"/>
+<circle cx="757.2" cy="198.4" r="3.2" fill="#9467bd"/>
+</svg>

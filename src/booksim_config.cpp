@@ -80,6 +80,14 @@ BookSimConfig::BookSimConfig( )
   _int_map["interposer_latency"] = 1;      // interposer link latency
   _int_map["chiplet_routers"] = 2;         // routers in each chiplet NoC
   _int_map["interposer_routers"] = 0;      // 0 means one per chiplet
+  _int_map["chiplet_k"] = 4;               // chiplet mesh radix
+  _int_map["boundary_routers"] = 4;       // vertical links per chiplet
+  _int_map["interposer_k"] = 4;            // interposer mesh radix
+  _str_map["boundary_placement"] = "corners"; // corners | top_edge
+  _int_map["num_iods"] = 3;                // 3.5D stacked assemblies (IODs)
+  _int_map["iod_vl_remove_pct"] = 0;       // % of interposer-IOD VLs removed
+  _int_map["chiplet_vl_remove_pct"] = 0;   // % of IOD-chiplet VLs removed
+  _str_map["vl_selection"] = "nearest";    // nearest | optimized
 
   //========================================================
   // Router options

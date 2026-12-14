@@ -1,0 +1,6 @@
+case,k,boundaries,num_candidate_turns,max_turns,tra_avg_iters,tra_avg_ms,presort_iters,presort_total_ms,iter_reduction_pct,tra_opt_phi,presort_opt_phi
+3x3_3BR_edge_L3 (Fig.4a),3,"[0, 1, 2]",14,3,469.0,35.32,469,34.62,0.0,inf,inf
+3x3_3BR_corners_L4,3,"[0, 2, 6]",12,4,781.3,58.1,770,58.88,1.45,inf,inf
+3x3_3BR_mixed_L4,3,"[0, 2, 7]",14,4,1436.7,107.79,1370,104.13,4.64,1.25,1.25
+4x4_3BR_top_L4,4,"[0, 1, 2]",16,4,1027.7,140.14,75,12.69,92.7,1.909091,1.909091
+4x4_4BR_top_L6,4,"[0, 1, 2, 3]",20,6,16723.7,2804.3,304,56.18,98.18,1.655172,1.655172
