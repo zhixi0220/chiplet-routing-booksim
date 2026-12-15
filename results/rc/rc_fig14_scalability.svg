@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620">
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#1f2937;}</style>
+<rect width="960" height="620" fill="#ffffff"/>
+<text x="480.00" y="22.00" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2937">RC Fig. 14 Reproduction: System Scalability across Chiplet Sizes &amp; Boundary Counts (with ZLL Insets)</text>
+<line x1="270.00" y1="42.00" x2="288.00" y2="42.00" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="279.00" cy="42.00" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<text x="294.00" y="45.50" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">MTR</text>
+<line x1="380.00" y1="42.00" x2="398.00" y2="42.00" stroke="#16a34a" stroke-width="2.2"/>
+<rect x="385.80" y="38.80" width="6.40" height="6.40" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<text x="404.00" y="45.50" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">ITB</text>
+<line x1="490.00" y1="42.00" x2="508.00" y2="42.00" stroke="#ea580c" stroke-width="2.2"/>
+<polygon points="499.00,38.20 495.80,45.20 502.20,45.20" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<text x="514.00" y="45.50" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">VC-SEP</text>
+<line x1="600.00" y1="42.00" x2="618.00" y2="42.00" stroke="#111827" stroke-width="2.2"/>
+<polygon points="609.00,38.30 612.70,42.00 609.00,45.70 605.30,42.00" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<text x="624.00" y="45.50" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">RC</text>
+<rect x="70.00" y="75.00" width="390.00" height="210.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="70.00" y1="285.00" x2="460.00" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="288.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">20</text>
+<line x1="70.00" y1="232.50" x2="460.00" y2="232.50" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="236.00" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">60</text>
+<line x1="70.00" y1="180.00" x2="460.00" y2="180.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="183.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">100</text>
+<line x1="70.00" y1="127.50" x2="460.00" y2="127.50" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="131.00" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">140</text>
+<line x1="70.00" y1="75.00" x2="460.00" y2="75.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="78.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">180</text>
+<line x1="70.00" y1="75.00" x2="70.00" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="70.00" y="299.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.000</text>
+<line x1="167.50" y1="75.00" x2="167.50" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="167.50" y="299.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.003</text>
+<line x1="265.00" y1="75.00" x2="265.00" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="265.00" y="299.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.006</text>
+<line x1="362.50" y1="75.00" x2="362.50" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="362.50" y="299.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.009</text>
+<line x1="460.00" y1="75.00" x2="460.00" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="460.00" y="299.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.013</text>
+<text x="265.00" y="67.00" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f2937">(a) 8x(4x4 GPU) + 1x(2x2 CPU), 4B (132 nodes)</text>
+<text x="32.00" y="180.00" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151" transform="rotate(-90 32.00 180.00)">Avg Packet Latency (cyc)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.0" points="131.90,235.82 193.81,233.37 255.71,227.49 317.62,98.50 379.52,139.46"/>
+<circle cx="131.90" cy="235.82" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="193.81" cy="233.37" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="255.71" cy="227.49" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="317.62" cy="98.50" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="379.52" cy="139.46" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.0" points="131.90,234.82 193.81,233.73 255.71,231.21 317.62,226.56 379.52,208.42 441.43,85.73"/>
+<rect x="129.10" y="232.02" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="191.01" y="230.93" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="252.91" y="228.41" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="314.82" y="223.76" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="376.72" y="205.62" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="438.63" y="82.93" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.0" points="131.90,237.31 193.81,225.23 255.71,75.00"/>
+<polygon points="131.90,233.91 129.10,240.11 134.70,240.11" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="193.81,221.83 191.01,228.03 196.61,228.03" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="255.71,71.60 252.91,77.80 258.51,77.80" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#111827" stroke-width="2.0" points="131.90,239.37 193.81,237.87 255.71,234.96 317.62,230.36 379.52,215.18 441.43,75.00"/>
+<polygon points="131.90,236.07 135.20,239.37 131.90,242.67 128.60,239.37" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="193.81,234.57 197.11,237.87 193.81,241.17 190.51,237.87" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="255.71,231.66 259.01,234.96 255.71,238.26 252.41,234.96" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="317.62,227.06 320.92,230.36 317.62,233.66 314.32,230.36" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="379.52,211.88 382.82,215.18 379.52,218.48 376.22,215.18" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="441.43,71.70 444.73,75.00 441.43,78.30 438.13,75.00" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="325.00" y="197.00" width="126.00" height="78.00" fill="#ffffff" stroke="#6b7280" stroke-width="0.8"/>
+<text x="388.00" y="208.00" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1f2937">ZLL (cycles)</text>
+<rect x="335.00" y="220.66" width="20.00" height="46.34" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="345.00" y="218.66" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">57</text>
+<rect x="363.00" y="220.04" width="20.00" height="46.96" fill="#16a34a" stroke="none" stroke-width="1"/>
+<text x="373.00" y="218.04" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">58</text>
+<rect x="391.00" y="221.57" width="20.00" height="45.43" fill="#ea580c" stroke="none" stroke-width="1"/>
+<text x="401.00" y="219.57" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">56</text>
+<rect x="419.00" y="222.84" width="20.00" height="44.16" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="429.00" y="220.84" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">55</text>
+<rect x="535.00" y="75.00" width="390.00" height="210.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="535.00" y1="285.00" x2="925.00" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="529.00" y="288.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">20</text>
+<line x1="535.00" y1="232.50" x2="925.00" y2="232.50" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="529.00" y="236.00" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">60</text>
+<line x1="535.00" y1="180.00" x2="925.00" y2="180.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="529.00" y="183.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">100</text>
+<line x1="535.00" y1="127.50" x2="925.00" y2="127.50" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="529.00" y="131.00" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">140</text>
+<line x1="535.00" y1="75.00" x2="925.00" y2="75.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="529.00" y="78.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">180</text>
+<line x1="535.00" y1="75.00" x2="535.00" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="535.00" y="299.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.000</text>
+<line x1="632.50" y1="75.00" x2="632.50" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="632.50" y="299.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.002</text>
+<line x1="730.00" y1="75.00" x2="730.00" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="730.00" y="299.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.004</text>
+<line x1="827.50" y1="75.00" x2="827.50" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="827.50" y="299.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.006</text>
+<line x1="925.00" y1="75.00" x2="925.00" y2="285.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="925.00" y="299.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.007</text>
+<text x="730.00" y="67.00" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f2937">(b) 2x(8x8 GPU) + 1x(2x2 CPU), 4B (132 nodes)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.0" points="588.06,233.15 667.65,229.88 747.24,185.20 826.84,121.66"/>
+<circle cx="588.06" cy="233.15" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="667.65" cy="229.88" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="747.24" cy="185.20" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="826.84" cy="121.66" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.0" points="588.06,239.81 667.65,238.36 747.24,236.25 826.84,231.70 906.43,125.85"/>
+<rect x="585.26" y="237.01" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="664.85" y="235.56" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="744.44" y="233.45" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="824.04" y="228.90" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="903.63" y="123.05" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.0" points="588.06,241.85 667.65,232.86 747.24,120.90"/>
+<polygon points="588.06,238.45 585.26,244.65 590.86,244.65" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="667.65,229.46 664.85,235.66 670.45,235.66" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="747.24,117.50 744.44,123.70 750.04,123.70" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#111827" stroke-width="2.0" points="588.06,241.36 667.65,239.61 747.24,237.65 826.84,232.19 906.43,129.78"/>
+<polygon points="588.06,238.06 591.36,241.36 588.06,244.66 584.76,241.36" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="667.65,236.31 670.95,239.61 667.65,242.91 664.35,239.61" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="747.24,234.35 750.54,237.65 747.24,240.95 743.94,237.65" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="826.84,228.89 830.14,232.19 826.84,235.49 823.54,232.19" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="906.43,126.48 909.73,129.78 906.43,133.08 903.13,129.78" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="790.00" y="197.00" width="126.00" height="78.00" fill="#ffffff" stroke="#6b7280" stroke-width="0.8"/>
+<text x="853.00" y="208.00" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1f2937">ZLL (cycles)</text>
+<rect x="800.00" y="220.04" width="20.00" height="46.96" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="810.00" y="218.04" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">60</text>
+<rect x="828.00" y="224.05" width="20.00" height="42.95" fill="#16a34a" stroke="none" stroke-width="1"/>
+<text x="838.00" y="222.05" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">54</text>
+<rect x="856.00" y="225.27" width="20.00" height="41.73" fill="#ea580c" stroke="none" stroke-width="1"/>
+<text x="866.00" y="223.27" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">53</text>
+<rect x="884.00" y="224.98" width="20.00" height="42.02" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="894.00" y="222.98" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">53</text>
+<rect x="70.00" y="345.00" width="390.00" height="210.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="70.00" y1="555.00" x2="460.00" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="558.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">20</text>
+<line x1="70.00" y1="502.50" x2="460.00" y2="502.50" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="506.00" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">60</text>
+<line x1="70.00" y1="450.00" x2="460.00" y2="450.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="453.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">100</text>
+<line x1="70.00" y1="397.50" x2="460.00" y2="397.50" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="401.00" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">140</text>
+<line x1="70.00" y1="345.00" x2="460.00" y2="345.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="348.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">180</text>
+<line x1="70.00" y1="345.00" x2="70.00" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="70.00" y="569.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.000</text>
+<line x1="167.50" y1="345.00" x2="167.50" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="167.50" y="569.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.001</text>
+<line x1="265.00" y1="345.00" x2="265.00" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="265.00" y="569.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.003</text>
+<line x1="362.50" y1="345.00" x2="362.50" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="362.50" y="569.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.004</text>
+<line x1="460.00" y1="345.00" x2="460.00" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="460.00" y="569.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.005</text>
+<text x="265.00" y="337.00" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f2937">(c) 4x(8x8 GPU) + 1x(4x4 CPU), 4B (272 nodes)</text>
+<text x="265.00" y="585.00" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151">Injection Rate (pkts/node/cyc)</text>
+<text x="32.00" y="450.00" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151" transform="rotate(-90 32.00 450.00)">Avg Packet Latency (cyc)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.0" points="144.29,489.69 218.57,484.12 292.86,415.12 367.14,369.37"/>
+<circle cx="144.29" cy="489.69" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="218.57" cy="484.12" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="292.86" cy="415.12" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="367.14" cy="369.37" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.0" points="144.29,499.16 218.57,496.50 292.86,494.04 367.14,483.55 441.43,345.00"/>
+<rect x="141.49" y="496.36" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="215.77" y="493.70" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="290.06" y="491.24" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="364.34" y="480.75" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="438.63" y="342.20" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.0" points="144.29,499.89 218.57,469.44 292.86,371.08"/>
+<polygon points="144.29,496.49 141.49,502.69 147.09,502.69" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="218.57,466.04 215.77,472.24 221.37,472.24" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="292.86,367.68 290.06,373.88 295.66,373.88" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#111827" stroke-width="2.0" points="144.29,501.26 218.57,498.87 292.86,495.77 367.14,486.67 441.43,367.15"/>
+<polygon points="144.29,497.96 147.59,501.26 144.29,504.56 140.99,501.26" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="218.57,495.57 221.87,498.87 218.57,502.17 215.27,498.87" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="292.86,492.47 296.16,495.77 292.86,499.07 289.56,495.77" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="367.14,483.37 370.44,486.67 367.14,489.97 363.84,486.67" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="441.43,363.85 444.73,367.15 441.43,370.45 438.13,367.15" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="325.00" y="467.00" width="126.00" height="78.00" fill="#ffffff" stroke="#6b7280" stroke-width="0.8"/>
+<text x="388.00" y="478.00" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1f2937">ZLL (cycles)</text>
+<rect x="335.00" y="490.04" width="20.00" height="46.96" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="345.00" y="488.04" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">70</text>
+<rect x="363.00" y="494.90" width="20.00" height="42.10" fill="#16a34a" stroke="none" stroke-width="1"/>
+<text x="373.00" y="492.90" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">63</text>
+<rect x="391.00" y="495.27" width="20.00" height="41.73" fill="#ea580c" stroke="none" stroke-width="1"/>
+<text x="401.00" y="493.27" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">62</text>
+<rect x="419.00" y="495.98" width="20.00" height="41.02" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="429.00" y="493.98" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">61</text>
+<rect x="535.00" y="345.00" width="390.00" height="210.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="535.00" y1="555.00" x2="925.00" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="529.00" y="558.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">20</text>
+<line x1="535.00" y1="502.50" x2="925.00" y2="502.50" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="529.00" y="506.00" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">60</text>
+<line x1="535.00" y1="450.00" x2="925.00" y2="450.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="529.00" y="453.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">100</text>
+<line x1="535.00" y1="397.50" x2="925.00" y2="397.50" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="529.00" y="401.00" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">140</text>
+<line x1="535.00" y1="345.00" x2="925.00" y2="345.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="529.00" y="348.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">180</text>
+<line x1="535.00" y1="345.00" x2="535.00" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="535.00" y="569.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.000</text>
+<line x1="632.50" y1="345.00" x2="632.50" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="632.50" y="569.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.002</text>
+<line x1="730.00" y1="345.00" x2="730.00" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="730.00" y="569.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.004</text>
+<line x1="827.50" y1="345.00" x2="827.50" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="827.50" y="569.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.006</text>
+<line x1="925.00" y1="345.00" x2="925.00" y2="555.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="925.00" y="569.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#4b5563">0.007</text>
+<text x="730.00" y="337.00" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f2937">(d) 4x(8x8 GPU) + 1x(4x4 CPU), 8B (272 nodes)</text>
+<text x="730.00" y="585.00" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151">Injection Rate (pkts/node/cyc)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.0" points="588.06,495.04 667.65,489.41 747.24,446.44"/>
+<circle cx="588.06" cy="495.04" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="667.65" cy="489.41" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="747.24" cy="446.44" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.0" points="588.06,500.19 667.65,497.69 747.24,492.53 826.84,409.88 906.43,387.12"/>
+<rect x="585.26" y="497.39" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="664.85" y="494.89" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="744.44" y="489.73" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="824.04" y="407.08" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="903.63" y="384.32" width="5.60" height="5.60" fill="#16a34a" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.0" points="588.06,501.80 667.65,458.70 747.24,345.00"/>
+<polygon points="588.06,498.40 585.26,504.60 590.86,504.60" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="667.65,455.30 664.85,461.50 670.45,461.50" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="747.24,341.60 744.44,347.80 750.04,347.80" fill="#ea580c" stroke="#ffffff" stroke-width="0.6"/>
+<polyline fill="none" stroke="#111827" stroke-width="2.0" points="588.06,502.94 667.65,500.74 747.24,494.14 826.84,418.31 906.43,366.02"/>
+<polygon points="588.06,499.64 591.36,502.94 588.06,506.24 584.76,502.94" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="667.65,497.44 670.95,500.74 667.65,504.04 664.35,500.74" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="747.24,490.84 750.54,494.14 747.24,497.44 743.94,494.14" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="826.84,415.01 830.14,418.31 826.84,421.61 823.54,418.31" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<polygon points="906.43,362.72 909.73,366.02 906.43,369.32 903.13,366.02" fill="#111827" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="790.00" y="467.00" width="126.00" height="78.00" fill="#ffffff" stroke="#6b7280" stroke-width="0.8"/>
+<text x="853.00" y="478.00" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1f2937">ZLL (cycles)</text>
+<rect x="800.00" y="490.04" width="20.00" height="46.96" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="810.00" y="488.04" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">66</text>
+<rect x="828.00" y="492.85" width="20.00" height="44.15" fill="#16a34a" stroke="none" stroke-width="1"/>
+<text x="838.00" y="490.85" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">62</text>
+<rect x="856.00" y="493.73" width="20.00" height="43.27" fill="#ea580c" stroke="none" stroke-width="1"/>
+<text x="866.00" y="491.73" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">61</text>
+<rect x="884.00" y="494.34" width="20.00" height="42.66" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="894.00" y="492.34" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#1f2937">60</text>
+</svg>

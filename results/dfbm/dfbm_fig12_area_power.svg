@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320">
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#1f2937;}</style>
+<rect width="820" height="320" fill="#ffffff"/>
+<text x="410.00" y="22.00" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">DFBM Fig. 12 Reproduction: Comparative Normalized Area &amp; Power Overhead (OpenSMART + BookSim Activity)</text>
+<rect x="70.00" y="58.00" width="320.00" height="200.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="70.00" y1="258.00" x2="390.00" y2="258.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="261.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="70.00" y1="208.00" x2="390.00" y2="208.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="211.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">1.01</text>
+<line x1="70.00" y1="158.00" x2="390.00" y2="158.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="161.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">1.23</text>
+<line x1="70.00" y1="108.00" x2="390.00" y2="108.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="111.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">1.44</text>
+<line x1="70.00" y1="58.00" x2="390.00" y2="58.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="61.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">1.65</text>
+<text x="230.00" y="50.00" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f2937">(a) Normalized Area (vs MTR)</text>
+<text x="32.00" y="158.00" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151" transform="rotate(-90 32.00 158.00)">Normalized Area</text>
+<rect x="88.00" y="210.94" width="42.00" height="47.06" fill="#dc2626" stroke="none" stroke-width="1"/>
+<text x="109.00" y="205.94" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1f2937">1.000</text>
+<text x="109.00" y="274.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">MTR</text>
+<rect x="148.00" y="98.00" width="42.00" height="160.00" fill="#16a34a" stroke="none" stroke-width="1"/>
+<text x="169.00" y="93.00" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1f2937">1.480</text>
+<text x="169.00" y="274.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">DeFT</text>
+<rect x="208.00" y="206.47" width="42.00" height="51.53" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="229.00" y="201.47" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1f2937">1.019</text>
+<text x="229.00" y="274.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">RC</text>
+<rect x="268.00" y="199.18" width="42.00" height="58.82" fill="#7c3aed" stroke="none" stroke-width="1"/>
+<text x="289.00" y="194.18" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1f2937">1.050</text>
+<text x="289.00" y="274.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">DFBM</text>
+<rect x="328.00" y="205.06" width="42.00" height="52.94" fill="#0891b2" stroke="none" stroke-width="1"/>
+<text x="349.00" y="200.06" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1f2937">1.025</text>
+<text x="349.00" y="274.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">CVN-DB</text>
+<rect x="460.00" y="58.00" width="320.00" height="200.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="460.00" y1="258.00" x2="780.00" y2="258.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="454.00" y="261.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="460.00" y1="208.00" x2="780.00" y2="208.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="454.00" y="211.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">1.01</text>
+<line x1="460.00" y1="158.00" x2="780.00" y2="158.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="454.00" y="161.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">1.23</text>
+<line x1="460.00" y1="108.00" x2="780.00" y2="108.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="454.00" y="111.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">1.44</text>
+<line x1="460.00" y1="58.00" x2="780.00" y2="58.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="454.00" y="61.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">1.65</text>
+<text x="620.00" y="50.00" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f2937">(b) Normalized Power (vs MTR)</text>
+<text x="422.00" y="158.00" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151" transform="rotate(-90 422.00 158.00)">Normalized Power</text>
+<rect x="478.00" y="210.94" width="42.00" height="47.06" fill="#dc2626" stroke="none" stroke-width="1"/>
+<text x="499.00" y="205.94" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1f2937">1.000</text>
+<text x="499.00" y="274.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">MTR</text>
+<rect x="538.00" y="151.20" width="42.00" height="106.80" fill="#16a34a" stroke="none" stroke-width="1"/>
+<text x="559.00" y="146.20" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1f2937">1.254</text>
+<text x="559.00" y="274.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">DeFT</text>
+<rect x="598.00" y="210.16" width="42.00" height="47.84" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="619.00" y="205.16" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1f2937">1.003</text>
+<text x="619.00" y="274.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">RC</text>
+<rect x="658.00" y="206.95" width="42.00" height="51.05" fill="#7c3aed" stroke="none" stroke-width="1"/>
+<text x="679.00" y="201.95" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1f2937">1.017</text>
+<text x="679.00" y="274.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">DFBM</text>
+<rect x="718.00" y="210.19" width="42.00" height="47.81" fill="#0891b2" stroke="none" stroke-width="1"/>
+<text x="739.00" y="205.19" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1f2937">1.003</text>
+<text x="739.00" y="274.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">CVN-DB</text>
+</svg>

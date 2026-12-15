@@ -30,6 +30,7 @@
 
 #include <string>
 #include <vector>
+#include <map>
 
 #include "timed_module.hpp"
 #include "flit.hpp"
@@ -197,6 +198,14 @@ public:
 
   inline int NumInputs() const {return _inputs;}
   inline int NumOutputs() const {return _outputs;}
+
+  // Day 3: Bridge / RC / DFBM hooks and telemetry
+  virtual int GetFreeCreditForPort(int o) const { return 0; }
+  virtual void ConfigureBridge(int mode, int vport, int cap, int num_vns, bool shared, int cong_thresh) {}
+  virtual void SetInterposerUpPorts(const map<int, int> &port_to_b) {}
+  virtual double GetAvgResidencyLatency() const { return 0.0; }
+  virtual long long GetResidencyCount() const { return 0; }
+  virtual void ResetResidencyStats() {}
 };
 
 #endif

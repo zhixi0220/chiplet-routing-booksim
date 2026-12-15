@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320">
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#1f2937;}</style>
+<rect width="820" height="320" fill="#ffffff"/>
+<text x="410.00" y="22.00" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">DFBM Fig. 17 Proxy: Percentage of Localized Dummy Packets across 11 PARSEC Coherence Profiles</text>
+<rect x="65.00" y="52.00" width="720.00" height="195.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="65.00" y1="247.00" x2="785.00" y2="247.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="59.00" y="250.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.00%</text>
+<line x1="65.00" y1="198.25" x2="785.00" y2="198.25" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="59.00" y="201.75" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.12%</text>
+<line x1="65.00" y1="149.50" x2="785.00" y2="149.50" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="59.00" y="153.00" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.25%</text>
+<line x1="65.00" y1="100.75" x2="785.00" y2="100.75" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="59.00" y="104.25" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.38%</text>
+<line x1="65.00" y1="52.00" x2="785.00" y2="52.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="59.00" y="55.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.50%</text>
+<text x="27.00" y="149.50" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151" transform="rotate(-90 27.00 149.50)">Dummy Packet Percentage (%)</text>
+<text x="97.73" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 97.73 263.00)">blackscholes</text>
+<text x="163.18" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 163.18 263.00)">bodytrack</text>
+<text x="228.64" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 228.64 263.00)">ferret</text>
+<text x="294.09" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 294.09 263.00)">freqmine</text>
+<text x="359.55" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 359.55 263.00)">canneal</text>
+<text x="425.00" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 425.00 263.00)">raytrace</text>
+<text x="490.45" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 490.45 263.00)">vips</text>
+<text x="555.91" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 555.91 263.00)">dedup</text>
+<text x="621.36" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 621.36 263.00)">facesim</text>
+<text x="686.82" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 686.82 263.00)">fluidanimate</text>
+<text x="752.27" y="263.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-25 752.27 263.00)">streamcluster</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="97.73,175.05 163.18,180.47 228.64,205.89 294.09,225.43 359.55,218.61 425.00,228.32 490.45,199.62 555.91,221.22 621.36,212.95 686.82,221.88 752.27,213.89"/>
+<circle cx="97.73" cy="175.05" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="163.18" cy="180.47" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="228.64" cy="205.89" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="294.09" cy="225.43" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="359.55" cy="218.61" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="425.00" cy="228.32" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="490.45" cy="199.62" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="555.91" cy="221.22" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="621.36" cy="212.95" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="686.82" cy="221.88" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="752.27" cy="213.89" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+</svg>

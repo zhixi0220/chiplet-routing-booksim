@@ -1,0 +1,6 @@
+scheme,norm_area,norm_power,overhead_location,dyn_activity_ratio
+MTR,1.0,1.0,Chiplet+Interposer,1.0
+DeFT,1.48,1.2538808660009475,Chiplet+Interposer,0.9775130355576608
+RC,1.019,1.0033258087613186,Chiplet,0.9841684639140413
+DFBM,1.05,1.016956764297586,Interposer-only,0.9765705873279685
+CVN-DB,1.025,1.0032067642975857,Interposer-only,0.9765705873279685

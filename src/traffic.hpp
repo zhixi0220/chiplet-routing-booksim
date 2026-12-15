@@ -171,4 +171,63 @@ public:
   virtual int dest(int source);
 };
 
+// Day 3: Chiplet-safe generalized traffic patterns (RC 68/132/272 nodes & DFBM 64 nodes)
+class BitRotTrafficPattern : public TrafficPattern {
+  int _p2;
+  int _bits;
+public:
+  BitRotTrafficPattern(int nodes);
+  virtual int dest(int source);
+};
+
+class BitCompModTrafficPattern : public TrafficPattern {
+public:
+  BitCompModTrafficPattern(int nodes);
+  virtual int dest(int source);
+};
+
+class ShuffleModTrafficPattern : public TrafficPattern {
+  int _p2;
+public:
+  ShuffleModTrafficPattern(int nodes);
+  virtual int dest(int source);
+};
+
+class TransposeModTrafficPattern : public TrafficPattern {
+  int _p2;
+  int _shift;
+public:
+  TransposeModTrafficPattern(int nodes);
+  virtual int dest(int source);
+};
+
+class TornadoModTrafficPattern : public TrafficPattern {
+  int _k;
+public:
+  TornadoModTrafficPattern(int nodes, int k);
+  virtual int dest(int source);
+};
+
+class BadPermYarcModTrafficPattern : public TrafficPattern {
+  int _k;
+public:
+  BadPermYarcModTrafficPattern(int nodes, int k);
+  virtual int dest(int source);
+};
+
+class ApuAsacTrafficPattern : public TrafficPattern {
+  int _gpu_nodes;
+public:
+  ApuAsacTrafficPattern(int nodes, int gpu_nodes);
+  virtual int dest(int source);
+};
+
+class ChipletLocalTrafficPattern : public TrafficPattern {
+  int _npc;
+  int _local_pct;
+public:
+  ChipletLocalTrafficPattern(int nodes, int npc, int local_pct);
+  virtual int dest(int source);
+};
+
 #endif

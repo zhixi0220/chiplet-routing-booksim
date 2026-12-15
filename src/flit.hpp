@@ -77,6 +77,18 @@ public:
   // phase in multi-phase algorithms
   mutable int ph;
 
+  // Chiplet bridge / flow-control metadata (Day 3: RC & DFBM)
+  mutable int vn;               // virtual network (0=Req, 1=Fwd-Req, 2=Rsp)
+  mutable int inter_b;          // assigned outbound boundary router ID
+  mutable int dst_b;            // assigned destination boundary router ID
+  mutable int bridge_slot;      // >=0: target bridge FIFO slot; -2: ITB drop; -1: normal
+  mutable int req_time;         // cycle packet reached NI head & requested OPIC/CM
+  mutable int enter_router_time;// cycle head flit entered current router
+  mutable int coh_type;         // 0=Req, 1=Fwd-Req, 2=Rsp, 3=Inv
+  mutable int orig_src;         // original requester node (for 3-hop coherence Req->Fwd->Rsp)
+  mutable bool is_outbound;     // source and destination in different chiplets
+  mutable bool cm_reserved;     // whether DFBM CM reserved passive credits on inbound entry
+
   // Fields for arbitrary data
   void* data ;
 

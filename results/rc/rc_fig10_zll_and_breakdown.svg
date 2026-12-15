@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#1f2937;}</style>
+<rect width="900" height="340" fill="#ffffff"/>
+<text x="450.00" y="22.00" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1f2937">RC Fig. 10 Reproduction: (a) UR Zero-Load Latency &amp; (b) RC Latency Breakdown across Injection Rates</text>
+<rect x="70.00" y="56.00" width="300.00" height="220.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="70.00" y1="276.00" x2="370.00" y2="276.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="279.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">35</text>
+<line x1="70.00" y1="221.00" x2="370.00" y2="221.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="224.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">40</text>
+<line x1="70.00" y1="166.00" x2="370.00" y2="166.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="169.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">45</text>
+<line x1="70.00" y1="111.00" x2="370.00" y2="111.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="114.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">50</text>
+<line x1="70.00" y1="56.00" x2="370.00" y2="56.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="64.00" y="59.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">55</text>
+<text x="220.00" y="48.00" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f2937">(a) Zero-Load Latency (UR)</text>
+<text x="32.00" y="166.00" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151" transform="rotate(-90 32.00 166.00)">Avg Packet Latency (cycles)</text>
+<rect x="92.00" y="151.33" width="44.00" height="124.67" fill="#2563eb" stroke="#111827" stroke-width="0.7"/>
+<text x="114.00" y="146.33" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">46.3</text>
+<text x="114.00" y="292.00" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">MTR</text>
+<rect x="162.00" y="135.72" width="44.00" height="140.28" fill="#16a34a" stroke="#111827" stroke-width="0.7"/>
+<text x="184.00" y="130.72" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">47.8</text>
+<text x="184.00" y="292.00" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">ITB</text>
+<rect x="232.00" y="173.29" width="44.00" height="102.71" fill="#ea580c" stroke="#111827" stroke-width="0.7"/>
+<text x="254.00" y="168.29" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">44.3</text>
+<text x="254.00" y="292.00" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">VC-SEP</text>
+<rect x="302.00" y="170.00" width="44.00" height="106.00" fill="#111827" stroke="#111827" stroke-width="0.7"/>
+<text x="324.00" y="165.00" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1f2937">44.6</text>
+<text x="324.00" y="292.00" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">RC</text>
+<rect x="460.00" y="56.00" width="390.00" height="220.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="460.00" y1="276.00" x2="850.00" y2="276.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="454.00" y="279.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0%</text>
+<line x1="460.00" y1="221.00" x2="850.00" y2="221.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="454.00" y="224.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">25%</text>
+<line x1="460.00" y1="166.00" x2="850.00" y2="166.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="454.00" y="169.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">50%</text>
+<line x1="460.00" y1="111.00" x2="850.00" y2="111.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="454.00" y="114.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">75%</text>
+<line x1="460.00" y1="56.00" x2="850.00" y2="56.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="454.00" y="59.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">100%</text>
+<text x="655.00" y="48.00" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f2937">(b) RC Latency Breakdown (UR)</text>
+<text x="422.00" y="166.00" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151" transform="rotate(-90 422.00 166.00)">Latency Breakdown (%)</text>
+<rect x="472.50" y="62.30" width="40.00" height="213.70" fill="#2563eb" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="472.50" y="61.22" width="40.00" height="1.08" fill="#ea580c" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="472.50" y="56.00" width="40.00" height="5.22" fill="#6b7280" stroke="#ffffff" stroke-width="0.5"/>
+<text x="492.50" y="291.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937">0.004</text>
+<rect x="537.50" y="63.96" width="40.00" height="212.04" fill="#2563eb" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="537.50" y="60.91" width="40.00" height="3.06" fill="#ea580c" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="537.50" y="56.00" width="40.00" height="4.91" fill="#6b7280" stroke="#ffffff" stroke-width="0.5"/>
+<text x="557.50" y="291.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937">0.010</text>
+<rect x="602.50" y="71.68" width="40.00" height="204.32" fill="#2563eb" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="602.50" y="63.66" width="40.00" height="8.02" fill="#ea580c" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="602.50" y="56.00" width="40.00" height="7.66" fill="#6b7280" stroke="#ffffff" stroke-width="0.5"/>
+<text x="622.50" y="291.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937">0.016</text>
+<rect x="667.50" y="120.28" width="40.00" height="155.72" fill="#2563eb" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="667.50" y="71.19" width="40.00" height="49.09" fill="#ea580c" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="667.50" y="56.00" width="40.00" height="15.19" fill="#6b7280" stroke="#ffffff" stroke-width="0.5"/>
+<text x="687.50" y="291.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937">0.018</text>
+<rect x="732.50" y="166.14" width="40.00" height="109.86" fill="#2563eb" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="732.50" y="74.51" width="40.00" height="91.63" fill="#ea580c" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="732.50" y="56.00" width="40.00" height="18.51" fill="#6b7280" stroke="#ffffff" stroke-width="0.5"/>
+<text x="752.50" y="291.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937">0.019</text>
+<rect x="797.50" y="215.16" width="40.00" height="60.84" fill="#2563eb" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="797.50" y="69.53" width="40.00" height="145.63" fill="#ea580c" stroke="#ffffff" stroke-width="0.5"/>
+<rect x="797.50" y="56.00" width="40.00" height="13.53" fill="#6b7280" stroke="#ffffff" stroke-width="0.5"/>
+<text x="817.50" y="291.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937">0.020</text>
+<rect x="495.00" y="308.00" width="12.00" height="10.00" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="511.00" y="317.00" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Net Delay</text>
+<rect x="610.00" y="308.00" width="12.00" height="10.00" fill="#ea580c" stroke="none" stroke-width="1"/>
+<text x="626.00" y="317.00" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Q Delay</text>
+<rect x="725.00" y="308.00" width="12.00" height="10.00" fill="#6b7280" stroke="none" stroke-width="1"/>
+<text x="741.00" y="317.00" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1f2937">Grant (OPIC)</text>
+</svg>

@@ -137,6 +137,35 @@ protected:
   vector<list<PacketReplyInfo*> > _repliesPending;
   vector<int> _requestsOutstanding;
 
+  // ============ Day 3: Coherence 3-VN Proxy & RC/DFBM Telemetry ============
+  struct CohPendingMsg {
+    int dest;
+    int orig_src;
+    int size;
+    int coh_type; // 0=Req, 1=Fwd-Req, 2=Rsp, 3=Inv
+    int time;
+    bool record;
+  };
+  bool _coherence_mode;
+  double _coh_fwd_prob;
+  double _coh_inv_prob;
+  double _coh_inv_both_prob;
+  double _coh_local_prob;
+  vector<vector<deque<CohPendingMsg> > > _coh_pending; // [node][cl]
+
+  bool _report_rc_breakdown;
+  long long _rc_q_sum;
+  long long _rc_grant_sum;
+  long long _rc_net_sum;
+  long long _rc_pkt_cnt;
+
+  bool _report_vn_trace;
+  int _vn_trace_window;
+  int _vn_trace_samples;
+  vector<vector<int> > _vn_trace; // [sample][vn]
+
+  void _EnqueueCohPacket(int source, int cl, const CohPendingMsg &msg);
+
   // ============ Statistics ============
 
   vector<Stats *> _plat_stats;     

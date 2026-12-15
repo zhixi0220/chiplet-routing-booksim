@@ -79,6 +79,16 @@ void Flit::Reset()
   pri = 0;
   intm =-1;
   ph = -1;
+  vn = 0;
+  inter_b = -1;
+  dst_b = -1;
+  bridge_slot = -1;
+  req_time = -1;
+  enter_router_time = -1;
+  coh_type = 0;
+  orig_src = -1;
+  is_outbound = false;
+  cm_reserved = false;
   data = 0;
 }  
 

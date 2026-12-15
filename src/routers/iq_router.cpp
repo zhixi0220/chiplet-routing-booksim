@@ -46,6 +46,7 @@
 #include "allocator.hpp"
 #include "switch_monitor.hpp"
 #include "buffer_monitor.hpp"
+#include "chiplet_bridge.hpp"
 
 IQRouter::IQRouter( Configuration const & config, Module *parent, 
 		    string const & name, int id, int inputs, int outputs )
@@ -171,6 +172,21 @@ IQRouter::IQRouter( Configuration const & config, Module *parent,
   _bufferMonitor = new BufferMonitor(inputs, _classes);
   _switchMonitor = new SwitchMonitor(inputs, outputs, _classes);
 
+  _bridge_mode = BRIDGE_NONE;
+  _bridge_vport = -1;
+  _bridge_cap = 0;
+  _bridge_num_vns = 1;
+  _bridge_shared = true;
+  _bridge_cong_thresh = 1;
+  _vc_to_bridge_slot.resize(_inputs, vector<int>(_vcs, -1));
+  _va_block_cycles.resize(_inputs, vector<int>(_vcs, 0));
+  _bridge_used_total = 0;
+  _bridge_used_vn.resize(1, 0);
+  _bridge_rr_va = 0;
+  _bridge_rr_tx = 0;
+  _residency_sum = 0;
+  _residency_cnt = 0;
+
 #ifdef TRACK_FLOWS
   for(int c = 0; c < _classes; ++c) {
     _stored_flits[c].resize(_inputs, 0);
@@ -232,6 +248,12 @@ void IQRouter::_InternalStep( )
   _InputQueuing( );
   bool activity = !_proc_credits.empty();
 
+  // Day 3: Drain waiting bridge buffer (RCB / ITB / CVN-DB) BEFORE new VA so buffered packets are never starved by bypass
+  if(_bridge_mode != BRIDGE_NONE && _bridge_vport >= 0) {
+    _BridgeStep( );
+    activity = activity || _HasBridgePending( );
+  }
+
   if(!_route_vcs.empty())
     _RouteEvaluate( );
   if(_vc_allocator) {
@@ -272,6 +294,10 @@ void IQRouter::_InternalStep( )
   if(!_crossbar_flits.empty()) {
     _SwitchUpdate( );
     activity = activity || !_crossbar_flits.empty();
+  }
+
+  if(_bridge_mode != BRIDGE_NONE && _bridge_vport >= 0) {
+    activity = activity || _HasBridgePending( );
   }
 
   _active = activity;
@@ -366,6 +392,9 @@ void IQRouter::_InputQueuing( )
 	*gWatchOut << ", front: " << cur_buf->FrontFlit(vc)->id;
       }
       *gWatchOut << ")." << endl;
+    }
+    if(f->head) {
+      f->enter_router_time = GetSimTime();
     }
     cur_buf->AddFlit(vc, f);
 
@@ -533,12 +562,53 @@ void IQRouter::_RouteUpdate( )
     }
 
     cur_buf->Route(vc, _rf, this, f, input);
-    cur_buf->SetState(vc, VC::vc_alloc);
-    if(_speculative) {
-      _sw_alloc_vcs.push_back(make_pair(-1, make_pair(item.second, -1)));
+
+    // Day 3: Boundary Bridge interception for RC (VA bypass to RCB) and ITB
+    bool diverted_to_bridge = false;
+    if((_bridge_mode == BRIDGE_RC || _bridge_mode == BRIDGE_ITB) && _bridge_vport >= 0) {
+      OutputSet const * const rs = cur_buf->GetRouteSet(vc);
+      set<OutputSet::sSetElement> const & sl = rs->GetSet();
+      if(sl.size() == 1 && sl.begin()->output_port == _bridge_vport) {
+        OutputSet::sSetElement const & se = *sl.begin();
+        ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+        if(_bridge_mode == BRIDGE_RC) {
+          int slot = _AllocBridgeSlot(f->vn, se.vc_start, se.vc_end);
+          _vc_to_bridge_slot[input][vc] = slot;
+          cur_buf->SetOutput(vc, _bridge_vport, 0);
+          cur_buf->SetState(vc, VC::active);
+          _sw_alloc_vcs.push_back(make_pair(-1, make_pair(item.second, -1)));
+          if(cb) cb->OnOutboundEnterBridge(_id, f);
+          diverted_to_bridge = true;
+        } else if(_bridge_mode == BRIDGE_ITB) {
+          if(cb && cb->TryReserveITB(_id)) {
+            int slot = _AllocBridgeSlot(f->vn, se.vc_start, se.vc_end);
+            _vc_to_bridge_slot[input][vc] = slot;
+            cur_buf->SetOutput(vc, _bridge_vport, 0);
+            cur_buf->SetState(vc, VC::active);
+            _sw_alloc_vcs.push_back(make_pair(-1, make_pair(item.second, -1)));
+            cb->OnOutboundEnterBridge(_id, f);
+            diverted_to_bridge = true;
+          } else {
+            // ITB full -> drop packet & NACK source
+            _vc_to_bridge_slot[input][vc] = -2;
+            cur_buf->SetOutput(vc, _bridge_vport, 0);
+            cur_buf->SetState(vc, VC::active);
+            _sw_alloc_vcs.push_back(make_pair(-1, make_pair(item.second, -1)));
+            diverted_to_bridge = true;
+          }
+        }
+      }
     }
-    if(_vc_allocator) {
-      _vc_alloc_vcs.push_back(make_pair(-1, make_pair(item.second, -1)));
+
+    if(!diverted_to_bridge) {
+      _va_block_cycles[input][vc] = 0;
+      cur_buf->SetState(vc, VC::vc_alloc);
+      if(_speculative) {
+        _sw_alloc_vcs.push_back(make_pair(-1, make_pair(item.second, -1)));
+      }
+      if(_vc_allocator) {
+        _vc_alloc_vcs.push_back(make_pair(-1, make_pair(item.second, -1)));
+      }
     }
     // NOTE: No need to handle NOQ here, as it requires lookahead routing!
     _route_vcs.pop_front();
@@ -607,6 +677,18 @@ void IQRouter::_VCAllocEvaluate( )
 
       int const out_port = iset->output_port;
       assert((out_port >= 0) && (out_port < _outputs));
+
+      // Day 3: DFBM CM Rule 3 inbound gating on interposer upward ports
+      if(!_interp_up_port_to_b.empty()) {
+        map<int, int>::const_iterator it_up = _interp_up_port_to_b.find(out_port);
+        if(it_up != _interp_up_port_to_b.end()) {
+          ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+          if(cb && cb->GetBridgeMode() == BRIDGE_DFBM &&
+             !cb->CanAdmitDFBMInbound(it_up->second, f)) {
+            continue;
+          }
+        }
+      }
 
       BufferState const * const dest_buf = _next_buf[out_port];
 
@@ -895,6 +977,24 @@ void IQRouter::_VCAllocUpdate( )
       assert(dest_buf->IsAvailableFor(match_vc));
       
       dest_buf->TakeBuffer(match_vc, input*_vcs + vc);
+
+      // Day 3: DFBM CM inbound admission notification & bypass stat
+      if(!_interp_up_port_to_b.empty()) {
+        map<int, int>::const_iterator it_up = _interp_up_port_to_b.find(match_output);
+        if(it_up != _interp_up_port_to_b.end()) {
+          ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+          if(cb && cb->GetBridgeMode() == BRIDGE_DFBM) {
+            cb->OnDFBMInboundAdmitted(it_up->second, const_cast<Flit *>(f));
+          }
+        }
+      }
+      if(_bridge_mode == BRIDGE_DFBM && match_output == _bridge_vport) {
+        ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+        if(cb) {
+          // Fast bypass succeeded (zero CVN-DB latency)
+          cb->OnOutboundEnterBridge(_id, f, true);
+        }
+      }
 	
       cur_buf->SetOutput(vc, match_output, match_vc);
       cur_buf->SetState(vc, VC::active);
@@ -917,7 +1017,31 @@ void IQRouter::_VCAllocUpdate( )
       }
 #endif
 
-      _vc_alloc_vcs.push_back(make_pair(-1, make_pair(item.second.first, -1)));
+      // Day 3: DFBM Congestion Detection -> divert blocked outbound packet into CVN-DB (Rule 5)
+      bool diverted_cvndb = false;
+      if(_bridge_mode == BRIDGE_DFBM && _bridge_vport >= 0) {
+        OutputSet const * const rs = cur_buf->GetRouteSet(vc);
+        set<OutputSet::sSetElement> const & sl = rs->GetSet();
+        if(sl.size() == 1 && sl.begin()->output_port == _bridge_vport) {
+          ++_va_block_cycles[input][vc];
+          ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+          if(_va_block_cycles[input][vc] >= _bridge_cong_thresh &&
+             cb && cb->CanAdmitDFBMBuffer(_id, f->vn, _bridge_used_total, _bridge_used_vn)) {
+            OutputSet::sSetElement const & se = *sl.begin();
+            int slot = _AllocBridgeSlot(f->vn, se.vc_start, se.vc_end);
+            _vc_to_bridge_slot[input][vc] = slot;
+            cur_buf->SetOutput(vc, _bridge_vport, 0);
+            cur_buf->SetState(vc, VC::active);
+            _sw_alloc_vcs.push_back(make_pair(-1, make_pair(item.second.first, -1)));
+            cb->OnOutboundEnterBridge(_id, f);
+            diverted_cvndb = true;
+          }
+        }
+      }
+
+      if(!diverted_cvndb) {
+        _vc_alloc_vcs.push_back(make_pair(-1, make_pair(item.second.first, -1)));
+      }
     }
     _vc_alloc_vcs.pop_front();
   }
@@ -1372,7 +1496,8 @@ void IQRouter::_SWAllocEvaluate( )
       
       BufferState const * const dest_buf = _next_buf[dest_output];
       
-      if(dest_buf->IsFullFor(dest_vc) || ( _output_buffer_size!=-1  && _output_buffer[dest_output].size()>=(size_t)(_output_buffer_size))) {
+      if(_vc_to_bridge_slot[input][vc] == -1 &&
+         (dest_buf->IsFullFor(dest_vc) || ( _output_buffer_size!=-1  && _output_buffer[dest_output].size()>=(size_t)(_output_buffer_size)))) {
 	if(f->watch) {
 	  *gWatchOut << GetSimTime() << " | " << FullName() << " | "
 		     << "  VC " << dest_vc 
@@ -1817,7 +1942,7 @@ void IQRouter::_SWAllocEvaluate( )
 	int const match_vc = cur_buf->GetOutputVC(vc);
 	assert((match_vc >= 0) && (match_vc < _vcs));
 
-	if(dest_buf->IsFullFor(match_vc)) {
+	if(_vc_to_bridge_slot[input][vc] == -1 && dest_buf->IsFullFor(match_vc)) {
 	  if(f->watch) {
 	    *gWatchOut << GetSimTime() << " | " << FullName() << " | "
 		       << "  Discarding grant from input " << input
@@ -1986,8 +2111,20 @@ void IQRouter::_SWAllocUpdate( )
 
       _bufferMonitor->read(input, f) ;
 
+      if(f->head && f->enter_router_time >= 0) {
+        _residency_sum += (GetSimTime() - f->enter_router_time);
+        ++_residency_cnt;
+      }
+
       f->hops++;
-      f->vc = match_vc;
+      int const bslot = _vc_to_bridge_slot[input][vc];
+      f->bridge_slot = bslot;
+      if(bslot == -1) {
+        f->vc = match_vc;
+      }
+      if(f->tail && bslot != -1) {
+        _vc_to_bridge_slot[input][vc] = -1;
+      }
 
       if(!_routing_delay && f->head) {
 	const FlitChannel * channel = _output_channels[output];
@@ -2029,7 +2166,9 @@ void IQRouter::_SWAllocUpdate( )
       _outstanding_classes[output][f->vc].push(f->cl);
 #endif
 
-      dest_buf->SendingFlit(f);
+      if(bslot == -1) {
+        dest_buf->SendingFlit(f);
+      }
 
       _crossbar_flits.push_back(make_pair(-1, make_pair(f, make_pair(expanded_input, expanded_output))));
 
@@ -2201,10 +2340,29 @@ void IQRouter::_SwitchUpdate( )
 		 << " at output " << output
 		 << "." << endl;
     }
-    _output_buffer[output].push(f);
-    //the output buffer size isn't precise due to flits in flight
-    //but there is a maximum bound based on output speed up and ST traversal
-    assert(_output_buffer[output].size()<=(size_t)_output_buffer_size+ _crossbar_delay* _output_speedup+( _output_speedup-1) ||_output_buffer_size==-1);
+    if(f->bridge_slot == -2) {
+      ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+      if(cb) {
+        cb->OnITBDropFlit(_id, f, GetSimTime());
+      }
+    } else if(f->bridge_slot >= 0) {
+      int const s = f->bridge_slot;
+      assert(s < (int)_bridge_slots.size() && _bridge_slots[s].occupied);
+      if(f->head) {
+        int delay = (_bridge_mode == BRIDGE_ITB) ? 6 : ((_bridge_mode == BRIDGE_DFBM) ? 0 : 1);
+        _bridge_slots[s].ready_time = GetSimTime() + delay;
+      }
+      _bridge_slots[s].flits.push_back(f);
+      ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+      if(cb) {
+        cb->RecordBridgeAccess();
+      }
+    } else {
+      _output_buffer[output].push(f);
+      //the output buffer size isn't precise due to flits in flight
+      //but there is a maximum bound based on output speed up and ST traversal
+      assert(_output_buffer[output].size()<=(size_t)_output_buffer_size+ _crossbar_delay* _output_speedup+( _output_speedup-1) ||_output_buffer_size==-1);
+    }
     _crossbar_flits.pop_front();
   }
 }
@@ -2380,6 +2538,207 @@ void IQRouter::_UpdateNOQ(int input, int vc, Flit const * f) {
       *gWatchOut << GetSimTime() << " | " << FullName() << " | "
 		 << "Computing lookahead routing information for flit " << f->id
 		 << " (NOQ)." << endl;
+    }
+  }
+}
+
+//------------------------------------------------------------------------------
+// Day 3: Boundary Bridge Buffer Engine (RC RCB+RCVA / ITB / DFBM CVN-DB)
+//------------------------------------------------------------------------------
+
+int IQRouter::GetFreeCreditForPort(int o) const
+{
+  assert((o >= 0) && (o < _outputs));
+  BufferState const * const dest_buf = _next_buf[o];
+  int total_free = 0;
+  for(int v = 0; v < _vcs; ++v) {
+    total_free += dest_buf->AvailableFor(v);
+  }
+  return total_free;
+}
+
+void IQRouter::ConfigureBridge(int mode, int vport, int cap, int num_vns, bool shared, int cong_thresh)
+{
+  _bridge_mode = mode;
+  _bridge_vport = vport;
+  _bridge_cap = cap;
+  _bridge_num_vns = (num_vns > 0) ? num_vns : 1;
+  _bridge_shared = shared;
+  _bridge_cong_thresh = (cong_thresh > 0) ? cong_thresh : 1;
+  _bridge_used_total = 0;
+  _bridge_used_vn.assign(_bridge_num_vns, 0);
+  _bridge_slots.clear();
+  if(cap > 0) {
+    int initial_slots = shared ? cap : (cap * _bridge_num_vns);
+    _bridge_slots.resize(max(initial_slots, 16));
+  } else {
+    _bridge_slots.resize(64);
+  }
+}
+
+void IQRouter::SetInterposerUpPorts(const map<int, int> &port_to_b)
+{
+  _interp_up_port_to_b = port_to_b;
+}
+
+double IQRouter::GetAvgResidencyLatency() const
+{
+  if(_residency_cnt == 0) return 0.0;
+  return (double)_residency_sum / (double)_residency_cnt;
+}
+
+void IQRouter::ResetResidencyStats()
+{
+  _residency_sum = 0;
+  _residency_cnt = 0;
+}
+
+int IQRouter::_AllocBridgeSlot(int vn, int vc_start, int vc_end)
+{
+  int slot = -1;
+  for(int i = 0; i < (int)_bridge_slots.size(); ++i) {
+    if(!_bridge_slots[i].occupied) {
+      slot = i;
+      break;
+    }
+  }
+  if(slot < 0) {
+    slot = (int)_bridge_slots.size();
+    _bridge_slots.push_back(BridgeSlot());
+  }
+  BridgeSlot & bs = _bridge_slots[slot];
+  bs.occupied = true;
+  bs.vn = (vn >= 0 && vn < _bridge_num_vns) ? vn : 0;
+  bs.vc_start = vc_start;
+  bs.vc_end = vc_end;
+  bs.out_vc = -1;
+  bs.ready_time = GetSimTime() + 1;
+  bs.flits.clear();
+  ++_bridge_used_total;
+  ++_bridge_used_vn[bs.vn];
+  return slot;
+}
+
+bool IQRouter::_HasBridgePending() const
+{
+  if(_bridge_used_total > 0) return true;
+  if(_bridge_vport >= 0 && !_output_buffer[_bridge_vport].empty()) return true;
+  return false;
+}
+
+bool IQRouter::_HasBridgeVNQueued(int vn) const
+{
+  int v = (vn >= 0 && vn < _bridge_num_vns) ? vn : 0;
+  return _bridge_used_vn[v] > 0;
+}
+
+void IQRouter::_BridgeStep()
+{
+  if(_bridge_vport < 0 || _bridge_used_total == 0) {
+    return;
+  }
+
+  int const now = GetSimTime();
+  int const nslots = (int)_bridge_slots.size();
+  BufferState * const dest_buf = _next_buf[_bridge_vport];
+
+  // Prevent CVN-DB from overtaking an in-flight bypass flit targeting (_bridge_vport, v)
+  vector<bool> vc_in_xbar(_vcs, false);
+  for(deque<pair<int, pair<Flit *, pair<int, int> > > >::const_iterator it = _crossbar_flits.begin();
+      it != _crossbar_flits.end(); ++it) {
+    Flit const * const xf = it->second.first;
+    int const xout = it->second.second.second / _output_speedup;
+    if(xout == _bridge_vport && xf && xf->bridge_slot == -1 && xf->vc >= 0 && xf->vc < _vcs) {
+      vc_in_xbar[xf->vc] = true;
+    }
+  }
+
+  // Step 1: Allocate downstream interposer VC (RCVA / ITB / CVN-DB priority order)
+  if(_bridge_mode == BRIDGE_DFBM) {
+    // Strict VN priority: Out-Rsp (highest VN) > Out-Fwd-Req > Out-Req (VN0)
+    for(int vn = _bridge_num_vns - 1; vn >= 0; --vn) {
+      for(int k = 0; k < nslots; ++k) {
+        int s = (_bridge_rr_va + k) % nslots;
+        BridgeSlot & bs = _bridge_slots[s];
+        if(!bs.occupied || bs.vn != vn || bs.out_vc >= 0 || bs.flits.empty()) continue;
+        if(now < bs.ready_time) continue;
+        for(int v = bs.vc_start; v <= bs.vc_end; ++v) {
+          if(!vc_in_xbar[v] && dest_buf->IsAvailableFor(v)) {
+            dest_buf->TakeBuffer(v, _inputs * _vcs + s);
+            bs.out_vc = v;
+            _bridge_rr_va = (s + 1) % nslots;
+            break;
+          }
+        }
+      }
+    }
+  } else {
+    // RC RCVA / ITB: round-robin across occupied slots waiting for downstream VC
+    for(int k = 0; k < nslots; ++k) {
+      int s = (_bridge_rr_va + k) % nslots;
+      BridgeSlot & bs = _bridge_slots[s];
+      if(!bs.occupied || bs.out_vc >= 0 || bs.flits.empty()) continue;
+      if(now < bs.ready_time) continue;
+      for(int v = bs.vc_start; v <= bs.vc_end; ++v) {
+        if(!vc_in_xbar[v] && dest_buf->IsAvailableFor(v)) {
+          dest_buf->TakeBuffer(v, _inputs * _vcs + s);
+          bs.out_vc = v;
+          _bridge_rr_va = (s + 1) % nslots;
+          break;
+        }
+      }
+    }
+  }
+
+  // Step 2: Drain at most 1 flit/cycle into vertical output buffer if free
+  if(!_output_buffer[_bridge_vport].empty()) {
+    return;
+  }
+
+  int chosen = -1;
+  if(_bridge_mode == BRIDGE_DFBM) {
+    for(int vn = _bridge_num_vns - 1; vn >= 0 && chosen < 0; --vn) {
+      for(int k = 0; k < nslots; ++k) {
+        int s = (_bridge_rr_tx + k) % nslots;
+        BridgeSlot & bs = _bridge_slots[s];
+        if(!bs.occupied || bs.vn != vn || bs.out_vc < 0 || bs.flits.empty()) continue;
+        if(dest_buf->IsFullFor(bs.out_vc)) continue;
+        chosen = s;
+        break;
+      }
+    }
+  } else {
+    for(int k = 0; k < nslots; ++k) {
+      int s = (_bridge_rr_tx + k) % nslots;
+      BridgeSlot & bs = _bridge_slots[s];
+      if(!bs.occupied || bs.out_vc < 0 || bs.flits.empty()) continue;
+      if(dest_buf->IsFullFor(bs.out_vc)) continue;
+      chosen = s;
+      break;
+    }
+  }
+
+  if(chosen >= 0) {
+    BridgeSlot & bs = _bridge_slots[chosen];
+    Flit * const f = bs.flits.front();
+    bs.flits.pop_front();
+    f->vc = bs.out_vc;
+    f->bridge_slot = -1;
+    dest_buf->SendingFlit(f);
+    _output_buffer[_bridge_vport].push(f);
+    _bridge_rr_tx = (chosen + 1) % nslots;
+
+    if(f->tail) {
+      int vn = bs.vn;
+      bs.occupied = false;
+      bs.out_vc = -1;
+      bs.flits.clear();
+      --_bridge_used_total;
+      --_bridge_used_vn[vn];
+      ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+      if(cb) {
+        cb->OnOutboundExitBridge(_id, f);
+      }
     }
   }
 }

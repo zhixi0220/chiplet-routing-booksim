@@ -3,3 +3,17 @@
 ._*
 .Apple*
 .DS_Store
+papers/
+src/booksim
+src/*.o
+src/*.d
+src/*/*.o
+src/*/*.d
+src/lex.yy.c
+src/y.tab.c
+src/y.tab.h
+scripts/__pycache__/
+scripts/etrs_solver
+scripts/lash_pat_builder
+results/etrs/
+results/mtr_complete/

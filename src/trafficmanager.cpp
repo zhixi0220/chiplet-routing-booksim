@@ -39,6 +39,7 @@
 #include "random_utils.hpp" 
 #include "vc.hpp"
 #include "packet_reply_info.hpp"
+#include "chiplet_bridge.hpp"
 
 TrafficManager * TrafficManager::New(Configuration const & config,
                                      vector<Network *> const & net)
@@ -286,6 +287,22 @@ TrafficManager::TrafficManager( const Configuration &config, const vector<Networ
     _packet_seq_no.resize(_nodes);
     _repliesPending.resize(_nodes);
     _requestsOutstanding.resize(_nodes);
+
+    // Day 3: Coherence proxy & RC/DFBM telemetry config
+    _coherence_mode    = (config.GetInt("coherence_mode") > 0);
+    _coh_fwd_prob      = config.GetFloat("coh_fwd_prob");
+    _coh_inv_prob      = config.GetFloat("coh_inv_prob");
+    _coh_inv_both_prob = config.GetFloat("coh_inv_both_prob");
+    _coh_local_prob    = config.GetFloat("coh_local_prob");
+    _coh_pending.resize(_nodes, vector<deque<CohPendingMsg> >(_classes));
+
+    _report_rc_breakdown = (config.GetInt("report_rc_breakdown") > 0);
+    _rc_q_sum = _rc_grant_sum = _rc_net_sum = _rc_pkt_cnt = 0;
+
+    _report_vn_trace  = (config.GetInt("report_vn_trace") > 0);
+    _vn_trace_window  = max(1, config.GetInt("vn_trace_window"));
+    _vn_trace_samples = max(1, config.GetInt("vn_trace_samples"));
+    _vn_trace.assign(_vn_trace_samples, vector<int>(3, 0));
 
     _hold_switch_for_packet = config.GetInt("hold_switch_for_packet");
 
@@ -731,10 +748,71 @@ void TrafficManager::_RetireFlit( Flit *f, int dest )
             _plat_stats[f->cl]->AddSample( f->atime - head->ctime);
             _nlat_stats[f->cl]->AddSample( f->atime - head->itime);
             _frag_stats[f->cl]->AddSample( (f->atime - head->atime) - (f->id - head->id) );
+
+            if(_report_rc_breakdown && _sim_state == running && f->record) {
+                int rtime = (head->req_time >= head->ctime) ? head->req_time : head->ctime;
+                int qd = max(0, rtime - head->ctime);
+                int gd = max(0, head->itime - rtime);
+                int nd = max(0, f->atime - head->itime);
+                _rc_q_sum += qd;
+                _rc_grant_sum += gd;
+                _rc_net_sum += nd;
+                ++_rc_pkt_cnt;
+            }
    
             if(_pair_stats){
                 _pair_plat[f->cl][f->src*_nodes+dest]->AddSample( f->atime - head->ctime );
                 _pair_nlat[f->cl][f->src*_nodes+dest]->AddSample( f->atime - head->itime );
+            }
+        }
+
+        // Day 3: Bridge retire callback & 3-VN MESI_Two_Level coherence reactions
+        ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+        if(cb) {
+            cb->OnPacketRetired(head, _time);
+        }
+        if(_coherence_mode && !_empty_network && _classes >= 3) {
+            if(head->cl == 0) {
+                // VN0 Request arrived at home directory `dest`
+                int orig = (head->orig_src >= 0) ? head->orig_src : head->src;
+                if(head->coh_type == 3) {
+                    // Inv path: directory sends VN1 Inv to a remote owner/sharer
+                    int owner = RandomInt(_nodes - 1);
+                    if(owner == dest) owner = (dest + 1) % _nodes;
+                    CohPendingMsg m = {owner, orig, 1, 3, _time, f->record};
+                    _coh_pending[dest][1].push_back(m);
+                } else if(RandomFloat() < _coh_fwd_prob) {
+                    // Stale directory: forward VN1 Fwd-GetS/X to owner cache (DFBM Eq. 2)
+                    int owner = RandomInt(_nodes - 1);
+                    if(owner == dest) owner = (dest + 1) % _nodes;
+                    CohPendingMsg m = {owner, orig, 1, 1, _time, f->record};
+                    _coh_pending[dest][1].push_back(m);
+                } else {
+                    // Clean directory hit: directly return VN2 Data (5 flits) (DFBM Eq. 1)
+                    CohPendingMsg m = {orig, orig, 5, 2, _time, f->record};
+                    _coh_pending[dest][2].push_back(m);
+                }
+            } else if(head->cl == 1) {
+                // VN1 Fwd-Req or Inv arrived at owner cache `dest`
+                int orig = (head->orig_src >= 0) ? head->orig_src : head->src;
+                if(head->coh_type == 3) {
+                    // Non-deterministic Inv (DFBM Fig. 6): always sends Ack;
+                    // sends Data too with prob _coh_inv_both_prob, else emits localized Dummy packet
+                    CohPendingMsg m_ack = {orig, orig, 1, 2, _time, f->record};
+                    _coh_pending[dest][2].push_back(m_ack);
+                    if(RandomFloat() < _coh_inv_both_prob) {
+                        CohPendingMsg m_data = {orig, orig, 5, 2, _time, f->record};
+                        _coh_pending[dest][2].push_back(m_data);
+                    } else if(cb) {
+                        cb->RecordDummyPacket();
+                        // Dummy packet releases the 2nd reserved passive credit at DFBM interface
+                        cb->ReleaseDummyCredit(dest);
+                    }
+                } else {
+                    // Fwd-GetS/X -> VN2 Data response (5 flits) to original requester
+                    CohPendingMsg m = {orig, orig, 5, 2, _time, f->record};
+                    _coh_pending[dest][2].push_back(m);
+                }
             }
         }
     
@@ -905,6 +983,15 @@ void TrafficManager::_GeneratePacket( int source, int stype,
         }
     
         f->vc  = -1;
+        {
+            ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+            f->vn = (cb && cb->NumVNs() > 1) ? (cl % cb->NumVNs()) : 0;
+            f->coh_type = (cl == 0 && _coherence_mode && RandomFloat() < _coh_inv_prob) ? 3 : f->vn;
+            f->orig_src = source;
+            if(i == 0 && cb) {
+                cb->RecordNormalPacket();
+            }
+        }
 
         if ( f->watch ) { 
             *gWatchOut << GetSimTime() << " | "
@@ -919,10 +1006,57 @@ void TrafficManager::_GeneratePacket( int source, int stype,
     }
 }
 
+void TrafficManager::_EnqueueCohPacket(int source, int cl, const CohPendingMsg &msg)
+{
+    int pid = _cur_pid++;
+    assert(_cur_pid);
+    bool record = msg.record && ((_sim_state == running) || ((_sim_state == draining) && (msg.time < _drain_time)));
+    ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+    int vn = (cb && cb->NumVNs() > 1) ? (cl % cb->NumVNs()) : 0;
+    if(cb) cb->RecordNormalPacket();
+    for(int i = 0; i < msg.size; ++i) {
+        Flit * f = Flit::New();
+        f->id = _cur_id++;
+        assert(_cur_id);
+        f->pid = pid;
+        f->subnetwork = 0;
+        f->src = source;
+        f->ctime = msg.time;
+        f->record = record;
+        f->cl = cl;
+        f->type = Flit::ANY_TYPE;
+        f->vn = vn;
+        f->coh_type = msg.coh_type;
+        f->orig_src = msg.orig_src;
+        f->head = (i == 0);
+        f->tail = (i == msg.size - 1);
+        f->dest = (i == 0) ? msg.dest : -1;
+        f->pri = (_pri_type == class_based) ? _class_priority[cl] : 0;
+        f->vc = -1;
+        _total_in_flight_flits[cl].insert(make_pair(f->id, f));
+        if(record) {
+            _measured_in_flight_flits[cl].insert(make_pair(f->id, f));
+        }
+        _partial_packets[source][cl].push_back(f);
+    }
+}
+
 void TrafficManager::_Inject(){
 
     for ( int input = 0; input < _nodes; ++input ) {
         for ( int c = 0; c < _classes; ++c ) {
+            // Day 3: In coherence mode, classes 1 (Fwd-Req) & 2 (Rsp) are reactively generated
+            if(_coherence_mode && c > 0) {
+                if(_partial_packets[input][c].empty() && !_coh_pending[input][c].empty()) {
+                    CohPendingMsg m = _coh_pending[input][c].front();
+                    _coh_pending[input][c].pop_front();
+                    _EnqueueCohPacket(input, c, m);
+                }
+                if((_sim_state == draining) && _coh_pending[input][c].empty() && _partial_packets[input][c].empty()) {
+                    _qdrained[input][c] = true;
+                }
+                continue;
+            }
             // Potentially generate packets for any (input,class)
             // that is currently empty
             if ( _partial_packets[input][c].empty() ) {
@@ -1008,6 +1142,25 @@ void TrafficManager::_Step( )
         _Inject();
     }
 
+    ChipletBridgeNet * cb_step = ChipletBridgeNet::Instance();
+    if(cb_step) {
+        cb_step->StepBridgeControllers(_time);
+        // Move any ready ITB retransmitted packets to front of source NI queue (only on packet boundary!)
+        for(int n = 0; n < _nodes; ++n) {
+            while(cb_step->HasITBRetransmit(n, _time)) {
+                int cl_peek = 0;
+                if(!_partial_packets[n][cl_peek].empty() && !_partial_packets[n][cl_peek].front()->head) {
+                    break;
+                }
+                ITBRetransmitItem item = cb_step->PopITBRetransmit(n);
+                // Push in reverse order onto front so head stays at front
+                for(int idx = (int)item.flits.size() - 1; idx >= 0; --idx) {
+                    _partial_packets[n][item.cl].push_front(item.flits[idx]);
+                }
+            }
+        }
+    }
+
     for(int subnet = 0; subnet < _subnets; ++subnet) {
 
         for(int n = 0; n < _nodes; ++n) {
@@ -1056,6 +1209,9 @@ void TrafficManager::_Step( )
                 }
 
                 if(cf->head && cf->vc == -1) { // Find first available VC
+                    if(cb_step && !cb_step->CanInjectPacket(n, cf, _time)) {
+                        continue;
+                    }
 	  
                     OutputSet route_set;
                     _rf(NULL, cf, -1, &route_set, true);
@@ -1184,6 +1340,16 @@ void TrafficManager::_Step( )
 
                     dest_buf->TakeBuffer(f->vc);
                     _last_vc[n][subnet][c] = f->vc;
+                    if(cb_step) {
+                        cb_step->OnPacketInjected(n, f, _time);
+                    }
+                    if(_report_vn_trace && _sim_state == running) {
+                        int win = (_time - _reset_time) / _vn_trace_window;
+                        if(win >= 0 && win < _vn_trace_samples) {
+                            int v = (f->vn >= 0 && f->vn < 3) ? f->vn : 0;
+                            ++_vn_trace[win][v];
+                        }
+                    }
                 }
 	
                 _last_class[n][subnet] = c;
@@ -1304,6 +1470,14 @@ void TrafficManager::_ClearStats( )
 {
     _slowest_flit.assign(_classes, -1);
     _slowest_packet.assign(_classes, -1);
+    _rc_q_sum = _rc_grant_sum = _rc_net_sum = _rc_pkt_cnt = 0;
+    if(_report_vn_trace) {
+        _vn_trace.assign(_vn_trace_samples, vector<int>(3, 0));
+    }
+    ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+    if(cb) {
+        cb->ResetBridgeStats();
+    }
 
     for ( int c = 0; c < _classes; ++c ) {
 
@@ -2169,6 +2343,25 @@ void TrafficManager::DisplayOverallStats( ostream & os ) const {
            << " (" << _total_sims << " samples)" << endl;
 #endif
     
+    }
+
+    if(_report_rc_breakdown && _rc_pkt_cnt > 0) {
+        os << "=== RC Latency Breakdown ===" << endl;
+        os << "RC_Q_Delay = " << (double)_rc_q_sum / (double)_rc_pkt_cnt << endl;
+        os << "RC_Grant_Delay = " << (double)_rc_grant_sum / (double)_rc_pkt_cnt << endl;
+        os << "RC_Net_Delay = " << (double)_rc_net_sum / (double)_rc_pkt_cnt << endl;
+        os << "RC_Breakdown_Pkts = " << _rc_pkt_cnt << endl;
+    }
+    if(_report_vn_trace) {
+        os << "=== VN Activity Trace ===" << endl;
+        for(int w = 0; w < _vn_trace_samples; ++w) {
+            os << "VN_TRACE " << (w * _vn_trace_window) << " "
+               << _vn_trace[w][0] << " " << _vn_trace[w][1] << " " << _vn_trace[w][2] << endl;
+        }
+    }
+    ChipletBridgeNet * cb = ChipletBridgeNet::Instance();
+    if(cb) {
+        cb->DisplayBridgeStats(os, _time > 0 ? _time : 1);
     }
   
 }

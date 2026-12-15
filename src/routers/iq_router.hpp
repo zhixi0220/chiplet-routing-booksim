@@ -147,6 +147,45 @@ class IQRouter : public Router {
 
   SwitchMonitor * _switchMonitor ;
   BufferMonitor * _bufferMonitor ;
+
+  // Day 3: Output-side Boundary Bridge Buffer (RC RCB+RCVA / ITB / DFBM CVN-DB)
+  struct BridgeSlot {
+    bool occupied;
+    int vn;
+    int vc_start;
+    int vc_end;
+    int out_vc;
+    int ready_time;
+    deque<Flit *> flits;
+    BridgeSlot() : occupied(false), vn(0), vc_start(0), vc_end(0), out_vc(-1), ready_time(0) {}
+  };
+
+  int _bridge_mode;           // 0=none, 1=RC, 2=ITB, 3=DFBM
+  int _bridge_vport;          // outbound vertical port to interposer (-1 if not boundary)
+  int _bridge_cap;            // packet capacity (0 = infinite)
+  int _bridge_num_vns;
+  bool _bridge_shared;        // DFBM CVN-DB shared vs dedicated per-VN
+  int _bridge_cong_thresh;    // DFBM blocking cycles before entering CVN-DB
+
+  vector<BridgeSlot> _bridge_slots;
+  vector<vector<int> > _vc_to_bridge_slot; // [_inputs][_vcs]: -1 normal, >=0 slot, -2 ITB drop
+  vector<vector<int> > _va_block_cycles;   // [_inputs][_vcs]: consecutive VA stall cycles
+  int _bridge_used_total;
+  vector<int> _bridge_used_vn;
+  int _bridge_rr_va;
+  int _bridge_rr_tx;
+
+  // Interposer-side upward ports -> boundary router ID (for DFBM CM Rule 3 inbound gating)
+  map<int, int> _interp_up_port_to_b;
+
+  // Per-router packet residency latency telemetry (RC Fig. 9)
+  long long _residency_sum;
+  long long _residency_cnt;
+
+  int _AllocBridgeSlot(int vn, int vc_start, int vc_end);
+  bool _HasBridgePending() const;
+  bool _HasBridgeVNQueued(int vn) const;
+  void _BridgeStep();
   
 public:
 
@@ -177,6 +216,13 @@ public:
 
   SwitchMonitor const * const GetSwitchMonitor() const {return _switchMonitor;}
   BufferMonitor const * const GetBufferMonitor() const {return _bufferMonitor;}
+
+  virtual int GetFreeCreditForPort(int o) const;
+  virtual void ConfigureBridge(int mode, int vport, int cap, int num_vns, bool shared, int cong_thresh);
+  virtual void SetInterposerUpPorts(const map<int, int> &port_to_b);
+  virtual double GetAvgResidencyLatency() const;
+  virtual long long GetResidencyCount() const { return _residency_cnt; }
+  virtual void ResetResidencyStats();
 
 };
 

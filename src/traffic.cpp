@@ -191,6 +191,27 @@ TrafficPattern * TrafficPattern::New(string const & pattern, int nodes,
       rates.resize(hotspots.size(), 1);
     }
     result = new HotSpotTrafficPattern(nodes, hotspots, rates);
+  } else if(pattern_name == "bitrot") {
+    result = new BitRotTrafficPattern(nodes);
+  } else if(pattern_name == "bitcomp_mod") {
+    result = new BitCompModTrafficPattern(nodes);
+  } else if(pattern_name == "shuffle_mod") {
+    result = new ShuffleModTrafficPattern(nodes);
+  } else if(pattern_name == "transpose_mod") {
+    result = new TransposeModTrafficPattern(nodes);
+  } else if(pattern_name == "tornado_mod") {
+    int k = params.empty() ? 8 : atoi(params[0].c_str());
+    result = new TornadoModTrafficPattern(nodes, k);
+  } else if(pattern_name == "badperm_yarc_mod") {
+    int k = params.empty() ? 8 : atoi(params[0].c_str());
+    result = new BadPermYarcModTrafficPattern(nodes, k);
+  } else if(pattern_name == "apu_asac") {
+    int gpu_nodes = params.empty() ? (nodes - 4) : atoi(params[0].c_str());
+    result = new ApuAsacTrafficPattern(nodes, gpu_nodes);
+  } else if(pattern_name == "chiplet_local") {
+    int npc = params.size() >= 1 ? atoi(params[0].c_str()) : 16;
+    int local_pct = params.size() >= 2 ? atoi(params[1].c_str()) : 30;
+    result = new ChipletLocalTrafficPattern(nodes, npc, local_pct);
   } else {
     cout << "Error: Unknown traffic pattern: " << pattern << endl;
     exit(-1);
@@ -523,4 +544,165 @@ int HotSpotTrafficPattern::dest(int source)
   }
   assert(_rates.back() > pct);
   return _hotspots.back();
+}
+
+BitRotTrafficPattern::BitRotTrafficPattern(int nodes)
+  : TrafficPattern(nodes), _p2(1), _bits(0)
+{
+  while((_p2 << 1) <= nodes) {
+    _p2 <<= 1;
+    ++_bits;
+  }
+}
+
+int BitRotTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  if(source < _p2 && _bits > 0) {
+    return ((source >> 1) | ((source & 1) << (_bits - 1)));
+  }
+  return (source + _p2 / 2) % _nodes;
+}
+
+BitCompModTrafficPattern::BitCompModTrafficPattern(int nodes)
+  : TrafficPattern(nodes)
+{
+}
+
+int BitCompModTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  return _nodes - 1 - source;
+}
+
+ShuffleModTrafficPattern::ShuffleModTrafficPattern(int nodes)
+  : TrafficPattern(nodes), _p2(1)
+{
+  while((_p2 << 1) <= nodes) {
+    _p2 <<= 1;
+  }
+}
+
+int ShuffleModTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  if(source < _p2) {
+    int const shifted = source << 1;
+    return (shifted & (_p2 - 1)) | int((shifted & _p2) != 0);
+  }
+  return ((source * 2) + 1) % _nodes;
+}
+
+TransposeModTrafficPattern::TransposeModTrafficPattern(int nodes)
+  : TrafficPattern(nodes), _p2(1), _shift(0)
+{
+  int b = 0;
+  while((_p2 << 1) <= nodes) {
+    _p2 <<= 1;
+    ++b;
+  }
+  if(b % 2 == 1 && _p2 > 1) {
+    _p2 >>= 1;
+    --b;
+  }
+  _shift = b >> 1;
+}
+
+int TransposeModTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  if(source < _p2 && _shift > 0) {
+    int const mask_lo = (1 << _shift) - 1;
+    int const mask_hi = mask_lo << _shift;
+    return (((source >> _shift) & mask_lo) | ((source << _shift) & mask_hi));
+  }
+  return (_nodes - 1 - source);
+}
+
+TornadoModTrafficPattern::TornadoModTrafficPattern(int nodes, int k)
+  : TrafficPattern(nodes), _k(k > 1 ? k : 8)
+{
+}
+
+int TornadoModTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  int const x = source % _k;
+  int const y = source / _k;
+  int const nx = (x + (_k + 1) / 2 - 1) % _k;
+  int const ny_max = (_nodes + _k - 1) / _k;
+  int const ny = (y + (ny_max + 1) / 2 - 1) % ny_max;
+  int d = ny * _k + nx;
+  return d % _nodes;
+}
+
+BadPermYarcModTrafficPattern::BadPermYarcModTrafficPattern(int nodes, int k)
+  : TrafficPattern(nodes), _k(k > 1 ? k : 8)
+{
+}
+
+int BadPermYarcModTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  int const row = source / _k;
+  int const cols = (_nodes + _k - 1) / _k;
+  int d = RandomInt(cols - 1) * _k + (row % _k);
+  return d % _nodes;
+}
+
+ApuAsacTrafficPattern::ApuAsacTrafficPattern(int nodes, int gpu_nodes)
+  : TrafficPattern(nodes), _gpu_nodes(gpu_nodes)
+{
+}
+
+int ApuAsacTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  int const cpu_nodes = _nodes - _gpu_nodes;
+  if(source >= _gpu_nodes && cpu_nodes > 0) {
+    // CPU offloading jobs to GPUs and accessing shared memory across chiplets
+    return RandomInt(_gpu_nodes - 1);
+  }
+  // GPU nodes: 35% to CPU/shared memory, 45% to other GPUs, 20% intra-GPU
+  int r = RandomInt(99);
+  if(r < 35 && cpu_nodes > 0) {
+    return _gpu_nodes + RandomInt(cpu_nodes - 1);
+  } else if(r < 80) {
+    int chip_sz = _gpu_nodes / 4;
+    if(chip_sz <= 0) chip_sz = 1;
+    int my_c = source / chip_sz;
+    int dst_c = (my_c + 1 + RandomInt(2)) % 4;
+    return (dst_c * chip_sz + RandomInt(chip_sz - 1)) % _gpu_nodes;
+  } else {
+    int chip_sz = _gpu_nodes / 4;
+    if(chip_sz <= 0) chip_sz = 1;
+    int my_c = source / chip_sz;
+    int d = my_c * chip_sz + RandomInt(chip_sz - 1);
+    if(d == source) d = my_c * chip_sz + ((source + 1) % chip_sz);
+    return d % _gpu_nodes;
+  }
+}
+
+ChipletLocalTrafficPattern::ChipletLocalTrafficPattern(int nodes, int npc, int local_pct)
+  : TrafficPattern(nodes), _npc(npc > 0 ? npc : 16), _local_pct(local_pct)
+{
+}
+
+int ChipletLocalTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  int num_chips = (_nodes + _npc - 1) / _npc;
+  int my_chip = source / _npc;
+  if(num_chips <= 1 || RandomInt(99) < _local_pct) {
+    int base = my_chip * _npc;
+    int sz = min(_npc, _nodes - base);
+    if(sz <= 1) return source;
+    int d = base + RandomInt(sz - 1);
+    if(d == source) d = base + ((source - base + 1) % sz);
+    return d;
+  }
+  int dst_chip = (my_chip + 1 + RandomInt(num_chips - 2)) % num_chips;
+  int base = dst_chip * _npc;
+  int sz = min(_npc, _nodes - base);
+  return base + RandomInt(sz - 1);
 }

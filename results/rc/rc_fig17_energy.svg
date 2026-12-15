@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="350" viewBox="0 0 940 350">
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#1f2937;}</style>
+<rect width="940" height="350" fill="#ffffff"/>
+<text x="470.00" y="22.00" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">RC Fig. 17 Reproduction: Normalized Network Energy across 9 Synthetic Traffic Patterns (0.013 pkt/n/c, vs MTR)</text>
+<line x1="260.00" y1="42.00" x2="278.00" y2="42.00" stroke="#2563eb" stroke-width="2.2"/>
+<text x="284.00" y="45.50" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">MTR</text>
+<line x1="370.00" y1="42.00" x2="388.00" y2="42.00" stroke="#16a34a" stroke-width="2.2"/>
+<text x="394.00" y="45.50" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">ITB</text>
+<line x1="480.00" y1="42.00" x2="498.00" y2="42.00" stroke="#ea580c" stroke-width="2.2"/>
+<text x="504.00" y="45.50" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">VC-SEP</text>
+<line x1="590.00" y1="42.00" x2="608.00" y2="42.00" stroke="#111827" stroke-width="2.2"/>
+<text x="614.00" y="45.50" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2937">RC</text>
+<rect x="65.00" y="62.00" width="840.00" height="215.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="65.00" y1="277.00" x2="905.00" y2="277.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="59.00" y="280.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.0</text>
+<line x1="65.00" y1="223.25" x2="905.00" y2="223.25" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="59.00" y="226.75" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.5</text>
+<line x1="65.00" y1="169.50" x2="905.00" y2="169.50" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="59.00" y="173.00" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">1.0</text>
+<line x1="65.00" y1="115.75" x2="905.00" y2="115.75" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="59.00" y="119.25" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">1.5</text>
+<line x1="65.00" y1="62.00" x2="905.00" y2="62.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="59.00" y="65.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">2.0</text>
+<text x="27.00" y="169.50" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151" transform="rotate(-90 27.00 169.50)">Normalized Energy (vs MTR)</text>
+<line x1="65.00" y1="169.50" x2="905.00" y2="169.50" stroke="#6b7280" stroke-width="1.0" stroke-dasharray="4,3"/>
+<rect x="76.20" y="169.50" width="16.80" height="107.50" fill="#2563eb" stroke="none" stroke-width="1"/>
+<rect x="94.50" y="169.45" width="16.80" height="107.55" fill="#16a34a" stroke="none" stroke-width="1"/>
+<rect x="112.80" y="171.59" width="16.80" height="105.41" fill="#ea580c" stroke="none" stroke-width="1"/>
+<rect x="131.10" y="170.80" width="16.80" height="106.20" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="109.80" y="293.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-18 109.80 293.00)">asymmetric</text>
+<rect x="169.53" y="169.50" width="16.80" height="107.50" fill="#2563eb" stroke="none" stroke-width="1"/>
+<rect x="187.83" y="177.10" width="16.80" height="99.90" fill="#16a34a" stroke="none" stroke-width="1"/>
+<rect x="206.13" y="141.50" width="16.80" height="135.50" fill="#ea580c" stroke="none" stroke-width="1"/>
+<rect x="224.43" y="178.37" width="16.80" height="98.63" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="203.13" y="293.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-18 203.13 293.00)">bad_dragon</text>
+<rect x="262.87" y="169.50" width="16.80" height="107.50" fill="#2563eb" stroke="none" stroke-width="1"/>
+<rect x="281.17" y="169.51" width="16.80" height="107.49" fill="#16a34a" stroke="none" stroke-width="1"/>
+<rect x="299.47" y="154.29" width="16.80" height="122.71" fill="#ea580c" stroke="none" stroke-width="1"/>
+<rect x="317.77" y="169.86" width="16.80" height="107.14" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="296.47" y="293.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-18 296.47 293.00)">badperm_yarc</text>
+<rect x="356.20" y="169.50" width="16.80" height="107.50" fill="#2563eb" stroke="none" stroke-width="1"/>
+<rect x="374.50" y="179.05" width="16.80" height="97.95" fill="#16a34a" stroke="none" stroke-width="1"/>
+<rect x="392.80" y="157.82" width="16.80" height="119.18" fill="#ea580c" stroke="none" stroke-width="1"/>
+<rect x="411.10" y="180.85" width="16.80" height="96.15" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="389.80" y="293.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-18 389.80 293.00)">bit-complement</text>
+<rect x="449.53" y="169.50" width="16.80" height="107.50" fill="#2563eb" stroke="none" stroke-width="1"/>
+<rect x="467.83" y="169.40" width="16.80" height="107.60" fill="#16a34a" stroke="none" stroke-width="1"/>
+<rect x="486.13" y="163.34" width="16.80" height="113.66" fill="#ea580c" stroke="none" stroke-width="1"/>
+<rect x="504.43" y="169.97" width="16.80" height="107.03" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="483.13" y="293.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-18 483.13 293.00)">randperm</text>
+<rect x="542.87" y="169.50" width="16.80" height="107.50" fill="#2563eb" stroke="none" stroke-width="1"/>
+<rect x="561.17" y="169.61" width="16.80" height="107.39" fill="#16a34a" stroke="none" stroke-width="1"/>
+<rect x="579.47" y="158.48" width="16.80" height="118.52" fill="#ea580c" stroke="none" stroke-width="1"/>
+<rect x="597.77" y="169.73" width="16.80" height="107.27" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="576.47" y="293.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-18 576.47 293.00)">shuffle</text>
+<rect x="636.20" y="169.50" width="16.80" height="107.50" fill="#2563eb" stroke="none" stroke-width="1"/>
+<rect x="654.50" y="169.42" width="16.80" height="107.58" fill="#16a34a" stroke="none" stroke-width="1"/>
+<rect x="672.80" y="150.31" width="16.80" height="126.69" fill="#ea580c" stroke="none" stroke-width="1"/>
+<rect x="691.10" y="170.62" width="16.80" height="106.38" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="669.80" y="293.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-18 669.80 293.00)">tornado</text>
+<rect x="729.53" y="169.50" width="16.80" height="107.50" fill="#2563eb" stroke="none" stroke-width="1"/>
+<rect x="747.83" y="167.48" width="16.80" height="109.52" fill="#16a34a" stroke="none" stroke-width="1"/>
+<rect x="766.13" y="165.04" width="16.80" height="111.96" fill="#ea580c" stroke="none" stroke-width="1"/>
+<rect x="784.43" y="168.11" width="16.80" height="108.89" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="763.13" y="293.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-18 763.13 293.00)">transpose</text>
+<rect x="822.87" y="169.50" width="16.80" height="107.50" fill="#2563eb" stroke="none" stroke-width="1"/>
+<rect x="841.17" y="170.53" width="16.80" height="106.47" fill="#16a34a" stroke="none" stroke-width="1"/>
+<rect x="859.47" y="158.57" width="16.80" height="118.43" fill="#ea580c" stroke="none" stroke-width="1"/>
+<rect x="877.77" y="170.94" width="16.80" height="106.06" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="856.47" y="293.00" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1f2937" transform="rotate(-18 856.47 293.00)">uniform</text>
+</svg>

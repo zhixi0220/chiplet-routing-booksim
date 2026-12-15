@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320">
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#1f2937;}</style>
+<rect width="760" height="320" fill="#ffffff"/>
+<text x="380.00" y="22.00" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">RC Fig. 13 Reproduction: Routing Obliviousness — Static XY vs Dynamic Credit-Based Adaptive Routing</text>
+<rect x="80.00" y="62.00" width="280.00" height="200.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="80.00" y1="262.00" x2="360.00" y2="262.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="74.00" y="265.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.000</text>
+<line x1="80.00" y1="212.00" x2="360.00" y2="212.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="74.00" y="215.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.057</text>
+<line x1="80.00" y1="162.00" x2="360.00" y2="162.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="74.00" y="165.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.113</text>
+<line x1="80.00" y1="112.00" x2="360.00" y2="112.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="74.00" y="115.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.170</text>
+<line x1="80.00" y1="62.00" x2="360.00" y2="62.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="74.00" y="65.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.227</text>
+<text x="220.00" y="54.00" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f2937">4x4 GPU (4B) + 2x2 CPU (68 nodes, 84 routers)</text>
+<text x="42.00" y="162.00" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151" transform="rotate(-90 42.00 162.00)">Saturation Throughput (flits/node/cyc)</text>
+<rect x="128.00" y="105.31" width="68.00" height="156.69" fill="#374151" stroke="none" stroke-width="1"/>
+<text x="162.00" y="99.31" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">0.1775</text>
+<text x="162.00" y="278.00" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">Static Routing</text>
+<rect x="243.00" y="102.00" width="68.00" height="160.00" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="277.00" y="96.00" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">0.1812</text>
+<text x="277.00" y="278.00" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">Adaptive Routing</text>
+<rect x="445.00" y="62.00" width="280.00" height="200.00" fill="#fafafa" stroke="#9ca3af" stroke-width="1"/>
+<line x1="445.00" y1="262.00" x2="725.00" y2="262.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="439.00" y="265.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.000</text>
+<line x1="445.00" y1="212.00" x2="725.00" y2="212.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="439.00" y="215.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.016</text>
+<line x1="445.00" y1="162.00" x2="725.00" y2="162.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="439.00" y="165.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.031</text>
+<line x1="445.00" y1="112.00" x2="725.00" y2="112.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="439.00" y="115.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.047</text>
+<line x1="445.00" y1="62.00" x2="725.00" y2="62.00" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="439.00" y="65.50" font-size="9.5" font-weight="normal" text-anchor="end" fill="#4b5563">0.063</text>
+<text x="585.00" y="54.00" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f2937">8x8 GPU (8B) + 4x4 CPU (272 nodes, 304 routers)</text>
+<text x="407.00" y="162.00" font-size="10" font-weight="normal" text-anchor="middle" fill="#374151" transform="rotate(-90 407.00 162.00)">Saturation Throughput (flits/node/cyc)</text>
+<rect x="493.00" y="102.00" width="68.00" height="160.00" fill="#374151" stroke="none" stroke-width="1"/>
+<text x="527.00" y="96.00" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">0.0501</text>
+<text x="527.00" y="278.00" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">Static Routing</text>
+<rect x="608.00" y="103.15" width="68.00" height="158.85" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="642.00" y="97.15" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">0.0498</text>
+<text x="642.00" y="278.00" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2937">Adaptive Routing</text>
+</svg>

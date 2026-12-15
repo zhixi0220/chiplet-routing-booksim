@@ -1,0 +1,12 @@
+workload,dummy_packets,normal_packets,dummy_pct
+blackscholes,22,11899,0.1845
+bodytrack,31,18138,0.1706
+ferret,26,24636,0.1054
+freqmine,12,21684,0.0553
+canneal,29,39798,0.0728
+raytrace,8,16690,0.0479
+vips,33,27129,0.1215
+dedup,20,30215,0.0661
+facesim,17,19452,0.0873
+fluidanimate,15,23283,0.0644
+streamcluster,22,25899,0.0849

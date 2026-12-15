@@ -314,6 +314,32 @@ BookSimConfig::BookSimConfig( )
 
   //==================Network file===========================
   AddStrField("network_file","");
+
+  //==================Day 3: Chiplet Bridge (RC & DFBM)======
+  AddStrField("chiplet_arch", "apu_68"); // apu_68, apu_132_8x4, apu_132_2x8, apu_272_4b, apu_272_8b, dfbm_4x4_unif, dfbm_4x4_nonunif
+  AddStrField("bridge_mode", "none");    // none, rc, itb, dfbm
+  _int_map["rc_buf_size"] = 4;           // packet capacity per boundary rc_buffer / ITB / CVN-DB (0 = infinite)
+  _int_map["opic_enabled"] = 1;          // 1 = OPIC tree permission delay, 0 = instant
+  _int_map["rc_adaptive"] = 0;           // 1 = dynamic credit-based XY/YX adaptive routing (RC Fig. 13)
+  _int_map["interposer_extra_vcs"] = 0;  // extra VCs only in interposer routers (RC Fig. 13)
+  _int_map["interposer_latency"] = 1;    // interposer horizontal link latency
+  _int_map["vertical_latency"] = 1;      // chiplet <-> interposer TSV/microbump latency
+  _int_map["num_vns"] = 1;               // virtual networks (1 for RC, 3 for DFBM)
+  _int_map["dfbm_shared"] = 1;           // 1 = CVN-DB shared across VNs, 0 = dedicated per-VN buffer (DFBM Fig. 16)
+  _int_map["dfbm_cong_thresh"] = 1;      // blocking cycles before entering CVN-DB
+  _int_map["dfbm_prealloc_credits"] = 4; // pre-allocated credits per chiplet for Out-Req (CM Rule 1)
+  _int_map["coherence_mode"] = 0;        // 1 = 3-VN MESI_Two_Level closed-loop coherence transaction proxy
+  _float_map["coh_fwd_prob"] = 0.35;     // prob directory forwards Req -> Fwd-Req -> Data (Eq. 2)
+  _float_map["coh_inv_prob"] = 0.12;     // prob request triggers Inv (non-deterministic 0..2 responses -> dummy)
+  _float_map["coh_inv_both_prob"] = 0.30;// prob Inv emits both Data+Ack vs Ack+Dummy
+  _float_map["coh_local_prob"] = 0.25;   // intra-chiplet locality probability in coherence proxy
+  _int_map["report_router_residency"] = 0;
+  _int_map["report_link_util"] = 0;
+  _int_map["report_rc_breakdown"] = 0;
+  _int_map["report_hop_energy"] = 0;
+  _int_map["report_vn_trace"] = 0;
+  _int_map["vn_trace_window"] = 10;
+  _int_map["vn_trace_samples"] = 75;
 }
 
 
