@@ -154,7 +154,20 @@
 
 ---
 
-## 六、完整文件与图表索引
+## 六、第二优先级跨模拟器实测：官方 SystemC `Noxim-3.5D` vs `BookSim 2.0`
+
+我们在 `external/Noxim-3.5D/` 下零 `sudo` 从源码编译安装了 `yaml-cpp 0.6.0`、`SystemC 2.3.4`（C++14）与论文作者开源的官方 **`CEA-LIST/Noxim-3.5D`** 模拟器，使用论文原版 YAML 配置直接重跑 **Figs. 11(a,b)、12、15**（`scripts/run_depth_first_noxim_vs_booksim.py`），并与 `BookSim 2.0` 结果同图对照（`results/depth_first/depth_first_noxim_vs_booksim.{csv,svg}`）：
+
+| 实验组 | 官方 `Noxim-3.5D`（SystemC 原生实测） | `BookSim 2.0`（4-stage `buf=4` → 2-stage `buf=8`） | 跨模拟器机制差异归因 |
+| :--- | :--- | :--- | :--- |
+| **Fig. 11(a) 2.5D Uniform** | `Depth-First`：ZLL **16.3 cyc** / `sat_PIR=0.0080`；<br>`DeFT` / `VDA`：ZLL **16.3–16.4 cyc** / `sat_PIR=0.0090`；<br>**差距恰好 11.1%（与原文 0.008 vs 0.009 精确一致！）** | 默认 4-stage `buf=4`：ZLL 45 cyc，`0.010` vs `0.016`（37% 差距）；<br>切为 2-stage `buf=8` 后：ZLL 30 cyc，`0.020` vs `0.022`（**9–10% 差距**） | 代码审计定位 3 大微架构差异：① Noxim 路由器仅 **1 周期流水（2 cyc/hop）**，故零负载仅 16.3 cyc（BookSim 4-stage 为 45 cyc）；② Noxim 开启 **`enable_vc_reallocation: true`**（被阻塞时释放并重分配 VC，大幅缓解 1-VC 队头阻塞）；③ 原版 2.5D YAML 在中介层四角配置了 **4 个 DRAM 节点**（共 68 PE）。 |
+| **Fig. 11(b) 2.5D 50% Local** | `Depth-First`：ZLL **12.1 cyc** / `sat_PIR=0.0130`；<br>`DeFT` / `VDA`：ZLL **12.1–12.2 cyc** / `sat_PIR=0.0140`（差距 7.1%） | `0.014` vs `0.020`（排序完全一致） | 同上，局部流量比例越高，1-VC 中介层瓶颈占比越小。 |
+| **Fig. 12 3.5D 局部流量比例** | `Uniform` (`0.0050`, 25.6 cyc) < `25%` (`0.0060`, 21.0 cyc) < `50%` (`0.0080`, 16.5 cyc) < `75%` (`0.0140`, 12.0 cyc) | `0.012` = `0.012` < `0.016` < `0.020` | 趋势完全一致；官方 3.5D YAML 包含更多芯粒（300+ 路由器），因而单节点绝对饱和 PIR 更低。 |
+| **Fig. 15 3.5D VL 选择优化** | Uniform：`Nearest 0.0010 → Optimized 0.0020`（**+100%**）；<br>50% Local：`Nearest 0.0060 → Optimized 0.0080`（**+33%**, 峰值吞吐 +31%） | Uniform `0.004→0.006`（+50%）；50% Local `0.008→0.010`（+25%） | 两大模拟器共同证实非对称 VL 布局下优化 VL 映射带来 25%–100% 吞吐增益。 |
+
+---
+
+## 七、完整文件与图表索引
 
 - **BookSim 2.0 源码扩展**：
   - `src/booksim_config.cpp`、`src/flitchannel.hpp`、`src/routers/router.hpp`、`src/routers/iq_router.{hpp,cpp}`、`src/networks/anynet.{hpp,cpp}`、`src/networks/chiplet_mesh.cpp`、`src/networks/chiplet_35d.cpp`
@@ -165,6 +178,6 @@
 - **ETRS（J. Supercomputing 2024）**：
   - `scripts/etrs_solver.cpp`、`scripts/run_etrs_all.py`、`scripts/plot_etrs_figs14_16.py`、`scripts/run_etrs_pymoo_verification.py` → `results/etrs/{etrs_results.csv, etrs_pymoo_verification.csv, etrs_figs14_16_turn_diagrams.svg, etrs_figs17_19_metrics.svg, etrs_fig20_runtime.svg, etrs_booksim_validation.csv, etrs_booksim_validation.svg}`
 - **Depth-First（IEEE JETCAS 2025）**：
-  - `scripts/run_depth_first_all.py`、`scripts/run_fig11_microarch_ablation.py`、`scripts/run_depth_first_highs_vs_mcf.py` → `results/depth_first/{depth_first_results.csv, depth_first_figs11_to_15.svg, depth_first_fig16_runtime.csv, depth_first_fig16_runtime.svg, depth_first_fig16_highs_vs_mcf.csv, depth_first_fig16_highs_vs_mcf.svg, fig11_microarch_ablation.csv, fig11_microarch_ablation.svg}`
+  - `scripts/run_depth_first_all.py`、`scripts/run_fig11_microarch_ablation.py`、`scripts/run_depth_first_highs_vs_mcf.py`、`scripts/run_depth_first_noxim_vs_booksim.py` → `results/depth_first/{depth_first_results.csv, depth_first_figs11_to_15.svg, depth_first_fig16_runtime.csv, depth_first_fig16_runtime.svg, depth_first_fig16_highs_vs_mcf.csv, depth_first_fig16_highs_vs_mcf.svg, depth_first_noxim_vs_booksim.csv, depth_first_noxim_vs_booksim.svg, fig11_microarch_ablation.csv, fig11_microarch_ablation.svg}`
 - **LASH-PAT（arXiv Nov 2026）**：
   - `scripts/lash_pat_builder.cpp`、`scripts/run_lash_pat_all.py`、`scripts/run_lash_pat_official_diff.py` → `results/lash_pat/{lash_pat_all_results.csv, lash_pat_table3_summary.csv, lash_pat_official_vs_custom_diff.csv, lash_pat_official_vs_custom_diff.svg, lash_pat_fig2_add_paths.svg, lash_pat_fig3_cost_fn.svg, lash_pat_fig4_throughput.svg, lash_pat_fig5_zll.svg, lash_pat_fig6_lul.svg, lash_pat_fig7_energy.svg, lash_pat_fig8_workload_proxy.svg, lash_pat_fig9_rt_vs_tp.svg, lash_pat_figs10_11_vc_ablation.svg}`
