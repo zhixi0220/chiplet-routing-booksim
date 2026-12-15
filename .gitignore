@@ -11,3 +11,5 @@ results/*/configs/
 results/*/tmp/
 scripts/etrs_solver
 scripts/lash_pat_builder
+.venv/
+external/

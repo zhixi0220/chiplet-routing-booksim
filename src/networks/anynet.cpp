@@ -374,6 +374,29 @@ void table_adapt_anynet( const Router *r, const Flit *f, int in_channel,
   }
   cands = &(it->second);
 
+  // Mode 2: exact mirror of official spcl/LASH-PAT adaptive_selection.cpp
+  // Picks ONE SINGLE (out_port, vc, vc) maximizing downstream free credits (min used credits)
+  if(gTableSFMode == 2) {
+    int best_free = -1;
+    int best_port = (*cands)[0].out_port;
+    int best_vc = max(0, (*cands)[0].vc_begin);
+    for(size_t i = 0; i < cands->size(); ++i) {
+      const _TableCand &c = (*cands)[i];
+      int vb = max(0, c.vc_begin);
+      int ve = min(gNumVCs - 1, c.vc_end);
+      for(int v = vb; v <= ve; ++v) {
+	int fc = r->GetFreeCreditForVC(c.out_port, v);
+	if(fc > best_free) {
+	  best_free = fc;
+	  best_port = c.out_port;
+	  best_vc = v;
+	}
+      }
+    }
+    outputs->AddRange(best_port, best_vc, best_vc, 0);
+    return;
+  }
+
   if(cands->size() == 1) {
     const _TableCand &c = (*cands)[0];
     int vb = max(0, c.vc_begin);

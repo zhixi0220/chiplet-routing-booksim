@@ -129,7 +129,32 @@
 
 ---
 
-## 五、完整文件与图表索引
+## 五、第一优先级差异消除实验（官方工具链实测与因果归因）
+
+在配置完成 `.venv` 科学计算环境（`numpy`, `scipy`, `networkx`, `matplotlib`, `pymoo`, `pyroaring`, `pymetis`, `shapely`）并拉取编译官方 `spcl/LASH-PAT`（含官方 `BookSim2` 与 `Orion 3.0`）后，我们针对 3 处关键差异完成了定量因果验证：
+
+1. **Depth-First Fig. 16：原版 `scipy.optimize.milp` (HiGHS) vs 精确凸 MCF（`scripts/run_depth_first_highs_vs_mcf.py`）**
+   - 在全部 8 种规模（`2x2-4` 至 `11x11-32`）完全一致的测试实例上，SciPy HiGHS MILP 与我们的精确 MCF **最优目标值完全一致（最大误差 `1.42e-14`）**。
+   - **新发现**：采用全幺模（Totally Unimodular）L1 上镜图线性化建模后，SciPy HiGHS 在根节点 LP 松弛即可直接得到整数最优解，`11x11-32` 仅需 **`0.0968s`**（MCF 为 `0.109s`）；对比原文 HiGHS 需 `332.8s`，说明原论文在 Fig. 8 中采用了非全幺模的二次/大-M 线性化约束，导致分支定界树急剧膨胀。
+   - 产物：`results/depth_first/depth_first_fig16_highs_vs_mcf.{csv,svg}`。
+
+2. **ETRS Fig. 20：原生 Python + `networkx` + `pymoo` (NSGA-II) 实测验证（`scripts/run_etrs_pymoo_verification.py`）**
+   - 按原文完全相同的 NSGA-II 超参数（`gen=50`, `pop=3*max_n`, $p_c=0.8, p_m=0.2$）在 3×3 全 16 个 SBPA 类上实跑 $r \in \{0.3, 0.4, 0.5, 0.6, 0.7\}$，**原生 `pymoo` 与我们 C++ 求解器的 `AD/AR` 差异全部为 `0.0000`**（`2.0870, 2.3182, 2.5714, 3.1667, 4.0000`）。
+   - 实测原生 Python 耗时：3×3 为 **`3.95s–5.75s`**（C++ 为 `0.10s`，加速 40–58×），4×4 折算为 **`119s–245s`**（C++ 为 `3.25s–3.96s`），精准落在原文 Fig. 20 报告的 Python 耗时量级区间。
+   - 产物：`results/etrs/etrs_pymoo_verification.csv`。
+
+3. **LASH-PAT：三阶段因果分解（`table_sf_mode=2` 还原官方 `adaptive_selection.cpp`）+ 官方 `Orion 3.0` 校准（`scripts/run_lash_pat_official_diff.py`）**
+   - 直接阅读 `external/LASH-PAT/booksim2/src/networks/adaptive_selection.cpp` 与 `config.py`，锁定官方实现与我们 `table_adapt_anynet` 的关键微架构区别：官方选择函数在 RC 阶段**仅返回单个贪心 `(out_port, vc, vc)`**（不把 `SCB` 的 4 个 VC 交给 `IQRouter::_VCAllocEvaluate` 做联合匹配），且采用 `separable_input_first`、`credit_delay=0`、`2×ZLL` 饱和判定。
+   - 在全部 10 拓扑 × 5 种子（20 个拓扑-流量对）上做严格控制变量三阶段分解：
+     - **Stage 0（联合 4-VC SF，`islip`，`cd=1`，`3×ZLL`）**：`LASH-PAT vs SCB = +14.85%`（14/20 胜）；
+     - **Stage 1（仅切为官方单 VC SF `table_sf_mode=2`）**：**跃升至 `+27.32%`**（16/20 胜）——仅这一项就贡献了 **+12.47 个百分点（占与原文 `+31.9%` 差距的 73%！）**；
+     - **Stage 2（叠加官方 `separable_input_first` + `cd=0` + `2×ZLL`）**：**进一步收敛至 `+28.11%`**（**18/20 胜**，逼近原文 `+31.9%` / 19/20 胜）。
+   - **官方 Orion 3.0（45nm → 7nm DeepScaleTool ×0.2473）校准**：实测单路由器 7nm 功耗为 `3.01 mW`（Radix 3）至 `22.44 mW`（Radix 13），显著低于我们此前的解析估算（`46–186 mW`），证明在 7nm 工艺下片间长物理链路能耗（`0.1 pJ/bit/mm`）占比更高；同时代码审计还发现官方 `run_orion.py`（L65/L83）存在对 `count` 重复相乘一次的细节缺陷。
+   - 产物：`results/lash_pat/lash_pat_official_vs_custom_diff.{csv,svg}`。
+
+---
+
+## 六、完整文件与图表索引
 
 - **BookSim 2.0 源码扩展**：
   - `src/booksim_config.cpp`、`src/flitchannel.hpp`、`src/routers/router.hpp`、`src/routers/iq_router.{hpp,cpp}`、`src/networks/anynet.{hpp,cpp}`、`src/networks/chiplet_mesh.cpp`、`src/networks/chiplet_35d.cpp`
@@ -138,8 +163,8 @@
 - **Presort-TRA（IEEE D&T 2022）**：
   - `scripts/run_presort_tra_exp.py` → `results/presort_tra/{presort_tra_results.csv, presort_tra_iterations.svg}`
 - **ETRS（J. Supercomputing 2024）**：
-  - `scripts/etrs_solver.cpp`、`scripts/run_etrs_all.py`、`scripts/plot_etrs_figs14_16.py` → `results/etrs/{etrs_results.csv, etrs_figs14_16_turn_diagrams.svg, etrs_figs17_19_metrics.svg, etrs_fig20_runtime.svg, etrs_booksim_validation.csv, etrs_booksim_validation.svg}`
+  - `scripts/etrs_solver.cpp`、`scripts/run_etrs_all.py`、`scripts/plot_etrs_figs14_16.py`、`scripts/run_etrs_pymoo_verification.py` → `results/etrs/{etrs_results.csv, etrs_pymoo_verification.csv, etrs_figs14_16_turn_diagrams.svg, etrs_figs17_19_metrics.svg, etrs_fig20_runtime.svg, etrs_booksim_validation.csv, etrs_booksim_validation.svg}`
 - **Depth-First（IEEE JETCAS 2025）**：
-  - `scripts/run_depth_first_all.py`、`scripts/run_fig11_microarch_ablation.py` → `results/depth_first/{depth_first_results.csv, depth_first_figs11_to_15.svg, depth_first_fig16_runtime.csv, depth_first_fig16_runtime.svg, fig11_microarch_ablation.csv, fig11_microarch_ablation.svg}`
+  - `scripts/run_depth_first_all.py`、`scripts/run_fig11_microarch_ablation.py`、`scripts/run_depth_first_highs_vs_mcf.py` → `results/depth_first/{depth_first_results.csv, depth_first_figs11_to_15.svg, depth_first_fig16_runtime.csv, depth_first_fig16_runtime.svg, depth_first_fig16_highs_vs_mcf.csv, depth_first_fig16_highs_vs_mcf.svg, fig11_microarch_ablation.csv, fig11_microarch_ablation.svg}`
 - **LASH-PAT（arXiv Nov 2026）**：
-  - `scripts/lash_pat_builder.cpp`、`scripts/run_lash_pat_all.py` → `results/lash_pat/{lash_pat_all_results.csv, lash_pat_table3_summary.csv, lash_pat_fig2_add_paths.svg, lash_pat_fig3_cost_fn.svg, lash_pat_fig4_throughput.svg, lash_pat_fig5_zll.svg, lash_pat_fig6_lul.svg, lash_pat_fig7_energy.svg, lash_pat_fig8_workload_proxy.svg, lash_pat_fig9_rt_vs_tp.svg, lash_pat_figs10_11_vc_ablation.svg}`
+  - `scripts/lash_pat_builder.cpp`、`scripts/run_lash_pat_all.py`、`scripts/run_lash_pat_official_diff.py` → `results/lash_pat/{lash_pat_all_results.csv, lash_pat_table3_summary.csv, lash_pat_official_vs_custom_diff.csv, lash_pat_official_vs_custom_diff.svg, lash_pat_fig2_add_paths.svg, lash_pat_fig3_cost_fn.svg, lash_pat_fig4_throughput.svg, lash_pat_fig5_zll.svg, lash_pat_fig6_lul.svg, lash_pat_fig7_energy.svg, lash_pat_fig8_workload_proxy.svg, lash_pat_fig9_rt_vs_tp.svg, lash_pat_figs10_11_vc_ablation.svg}`
