@@ -1,0 +1,8 @@
+scenario,scheme,lat,hops,flit_traversals,norm_power,norm_energy
+0_faults,MTR,64.571,7.277,159175,1.0,1.0
+0_faults,RC,72.49,6.933,148569,1.0471,1.094
+0_faults,ReD,38.871,6.913,145112,1.0136,0.7717
+12.5_vl_faults,ReD,42.778,7.039,146456,1.0136,0.813
+12.5_vl_faults,ReD_Dis,42.998,6.998,146304,1.0082,0.808
+25.0_vl_faults,ReD,46.363,7.153,149731,1.0136,0.8508
+25.0_vl_faults,ReD_Dis,44.543,7.035,148048,1.0082,0.8234

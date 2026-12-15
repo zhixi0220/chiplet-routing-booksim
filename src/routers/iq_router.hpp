@@ -97,6 +97,10 @@ class IQRouter : public Router {
 
   vector<queue<Credit *> > _credit_buffer;
 
+  vector<long long> _vc_flit_count;
+  long long _total_flit_count;
+  bool _dynamic_reroute_in_va;
+
   bool _hold_switch_for_packet;
   vector<int> _switch_hold_in;
   vector<int> _switch_hold_out;
@@ -165,6 +169,12 @@ public:
 
   virtual int GetUsedCredit(int o) const;
   virtual int GetBufferOccupancy(int i) const;
+  virtual int GetFreeCreditForVC(int o, int vc) const;
+  virtual int GetUsedCreditForVC(int o, int vc) const;
+  virtual bool IsVCAvailable(int o, int vc) const;
+  virtual long long GetVCFlitCount(int vc) const;
+  virtual long long GetTotalFlitCount() const;
+  virtual void ResetVCFlitCounts();
 
 #ifdef TRACK_BUFFERS
   virtual int GetUsedCreditForClass(int output, int cl) const;

@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600">
+<style>text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #222; }.title { font-size: 15px; font-weight: bold; }.ptitle { font-size: 12px; font-weight: bold; }.axis { font-size: 10px; fill: #444; }.tick { font-size: 9px; fill: #555; }.leg { font-size: 9.5px; }</style>
+<rect width="980" height="600" fill="#ffffff"/>
+<text class="title" x="490.0" y="22" text-anchor="middle">Pitstop Fig. 10 (a-d): 8x8 Mesh Synthetic Traffic (2 VCs, VCT, Bimodal 1 &amp; 4 Flits)</text>
+<rect x="65.0" y="58.0" width="401.0" height="210.0" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text class="ptitle" x="265.5" y="49.0" text-anchor="middle">(a) Uniform (0 Faults, 1-cyc)</text>
+<line x1="65.0" y1="268.0" x2="466.0" y2="268.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="271.0" text-anchor="end">0</text>
+<line x1="65.0" y1="215.5" x2="466.0" y2="215.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="218.5" text-anchor="end">30</text>
+<line x1="65.0" y1="163.0" x2="466.0" y2="163.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="166.0" text-anchor="end">60</text>
+<line x1="65.0" y1="110.5" x2="466.0" y2="110.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="113.5" text-anchor="end">90</text>
+<line x1="65.0" y1="58.0" x2="466.0" y2="58.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="61.0" text-anchor="end">120</text>
+<line x1="65.0" y1="58.0" x2="65.0" y2="268.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="65.0" y="280.0" text-anchor="middle">0.01</text>
+<line x1="165.2" y1="58.0" x2="165.2" y2="268.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="165.2" y="280.0" text-anchor="middle">0.05</text>
+<line x1="265.5" y1="58.0" x2="265.5" y2="268.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="265.5" y="280.0" text-anchor="middle">0.09</text>
+<line x1="365.8" y1="58.0" x2="365.8" y2="268.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="365.8" y="280.0" text-anchor="middle">0.13</text>
+<line x1="466.0" y1="58.0" x2="466.0" y2="268.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="466.0" y="280.0" text-anchor="middle">0.17</text>
+<text class="axis" x="265.5" y="295.0" text-anchor="middle">Injection Rate (pkt/node/cyc)</text>
+<text class="axis" x="28.0" y="163.0" text-anchor="middle" transform="rotate(-90 28.0,163.0)">Avg Packet Latency (cycles)</text>
+<path d="M65.0,230.1 L165.2,228.6 L265.5,225.1 L365.8,220.1 L466.0,207.9" fill="none" stroke="#1f77b4" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="65.0" cy="230.1" r="2.6" fill="#1f77b4"/>
+<circle cx="165.2" cy="228.6" r="2.6" fill="#1f77b4"/>
+<circle cx="265.5" cy="225.1" r="2.6" fill="#1f77b4"/>
+<circle cx="365.8" cy="220.1" r="2.6" fill="#1f77b4"/>
+<circle cx="466.0" cy="207.9" r="2.6" fill="#1f77b4"/>
+<path d="M65.0,230.3 L165.2,229.8 L265.5,227.9 L365.8,224.8 L466.0,215.6" fill="none" stroke="#d62728" stroke-width="1.8"/>
+<circle cx="65.0" cy="230.3" r="2.6" fill="#d62728"/>
+<circle cx="165.2" cy="229.8" r="2.6" fill="#d62728"/>
+<circle cx="265.5" cy="227.9" r="2.6" fill="#d62728"/>
+<circle cx="365.8" cy="224.8" r="2.6" fill="#d62728"/>
+<circle cx="466.0" cy="215.6" r="2.6" fill="#d62728"/>
+<path d="M65.0,230.3 L165.2,229.9 L265.5,228.1 L365.8,225.7 L466.0,221.0" fill="none" stroke="#2ca02c" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="65.0" cy="230.3" r="2.6" fill="#2ca02c"/>
+<circle cx="165.2" cy="229.9" r="2.6" fill="#2ca02c"/>
+<circle cx="265.5" cy="228.1" r="2.6" fill="#2ca02c"/>
+<circle cx="365.8" cy="225.7" r="2.6" fill="#2ca02c"/>
+<circle cx="466.0" cy="221.0" r="2.6" fill="#2ca02c"/>
+<path d="M65.0,230.3 L165.2,229.9 L265.5,228.1 L365.8,225.7 L466.0,220.9" fill="none" stroke="#ff7f0e" stroke-width="1.8"/>
+<circle cx="65.0" cy="230.3" r="2.6" fill="#ff7f0e"/>
+<circle cx="165.2" cy="229.9" r="2.6" fill="#ff7f0e"/>
+<circle cx="265.5" cy="228.1" r="2.6" fill="#ff7f0e"/>
+<circle cx="365.8" cy="225.7" r="2.6" fill="#ff7f0e"/>
+<circle cx="466.0" cy="220.9" r="2.6" fill="#ff7f0e"/>
+<path d="M65.0,230.3 L165.2,229.9 L265.5,228.1 L365.8,225.6 L466.0,221.0" fill="none" stroke="#9467bd" stroke-width="1.8"/>
+<circle cx="65.0" cy="230.3" r="2.6" fill="#9467bd"/>
+<circle cx="165.2" cy="229.9" r="2.6" fill="#9467bd"/>
+<circle cx="265.5" cy="228.1" r="2.6" fill="#9467bd"/>
+<circle cx="365.8" cy="225.6" r="2.6" fill="#9467bd"/>
+<circle cx="466.0" cy="221.0" r="2.6" fill="#9467bd"/>
+<line x1="71.0" y1="67.0" x2="85.0" y2="67.0" stroke="#1f77b4" stroke-width="2" stroke-dasharray="4,2"/>
+<text class="leg" x="89.0" y="70.0">EscapeVC</text>
+<line x1="71.0" y1="79.0" x2="85.0" y2="79.0" stroke="#d62728" stroke-width="2"/>
+<text class="leg" x="89.0" y="82.0">SWAP</text>
+<line x1="71.0" y1="91.0" x2="85.0" y2="91.0" stroke="#2ca02c" stroke-width="2" stroke-dasharray="4,2"/>
+<text class="leg" x="89.0" y="94.0">SPIN</text>
+<line x1="71.0" y1="103.0" x2="85.0" y2="103.0" stroke="#ff7f0e" stroke-width="2"/>
+<text class="leg" x="89.0" y="106.0">DRAIN</text>
+<line x1="71.0" y1="115.0" x2="85.0" y2="115.0" stroke="#9467bd" stroke-width="2"/>
+<text class="leg" x="89.0" y="118.0">Pitstop</text>
+<rect x="545.0" y="58.0" width="401.0" height="210.0" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text class="ptitle" x="745.5" y="49.0" text-anchor="middle">(b) Transpose (0 Faults, 1-cyc)</text>
+<line x1="545.0" y1="268.0" x2="946.0" y2="268.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="271.0" text-anchor="end">0</text>
+<line x1="545.0" y1="215.5" x2="946.0" y2="215.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="218.5" text-anchor="end">30</text>
+<line x1="545.0" y1="163.0" x2="946.0" y2="163.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="166.0" text-anchor="end">60</text>
+<line x1="545.0" y1="110.5" x2="946.0" y2="110.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="113.5" text-anchor="end">90</text>
+<line x1="545.0" y1="58.0" x2="946.0" y2="58.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="61.0" text-anchor="end">120</text>
+<line x1="545.0" y1="58.0" x2="545.0" y2="268.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="545.0" y="280.0" text-anchor="middle">0.01</text>
+<line x1="645.2" y1="58.0" x2="645.2" y2="268.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="645.2" y="280.0" text-anchor="middle">0.05</text>
+<line x1="745.5" y1="58.0" x2="745.5" y2="268.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="745.5" y="280.0" text-anchor="middle">0.09</text>
+<line x1="845.8" y1="58.0" x2="845.8" y2="268.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="845.8" y="280.0" text-anchor="middle">0.13</text>
+<line x1="946.0" y1="58.0" x2="946.0" y2="268.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="946.0" y="280.0" text-anchor="middle">0.17</text>
+<text class="axis" x="745.5" y="295.0" text-anchor="middle">Injection Rate (pkt/node/cyc)</text>
+<text class="axis" x="508.0" y="163.0" text-anchor="middle" transform="rotate(-90 508.0,163.0)">Avg Packet Latency (cycles)</text>
+<path d="M545.0,230.2 L645.2,227.0 L745.5,221.5 L845.8,58.0" fill="none" stroke="#1f77b4" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="545.0" cy="230.2" r="2.6" fill="#1f77b4"/>
+<circle cx="645.2" cy="227.0" r="2.6" fill="#1f77b4"/>
+<circle cx="745.5" cy="221.5" r="2.6" fill="#1f77b4"/>
+<circle cx="845.8" cy="58.0" r="2.6" fill="#1f77b4"/>
+<path d="M545.0,230.6 L645.2,229.6 L745.5,228.1 L845.8,224.8 L946.0,201.6" fill="none" stroke="#d62728" stroke-width="1.8"/>
+<circle cx="545.0" cy="230.6" r="2.6" fill="#d62728"/>
+<circle cx="645.2" cy="229.6" r="2.6" fill="#d62728"/>
+<circle cx="745.5" cy="228.1" r="2.6" fill="#d62728"/>
+<circle cx="845.8" cy="224.8" r="2.6" fill="#d62728"/>
+<circle cx="946.0" cy="201.6" r="2.6" fill="#d62728"/>
+<path d="M545.0,230.6 L645.2,229.6 L745.5,228.2 L845.8,225.6 L946.0,206.9" fill="none" stroke="#2ca02c" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="545.0" cy="230.6" r="2.6" fill="#2ca02c"/>
+<circle cx="645.2" cy="229.6" r="2.6" fill="#2ca02c"/>
+<circle cx="745.5" cy="228.2" r="2.6" fill="#2ca02c"/>
+<circle cx="845.8" cy="225.6" r="2.6" fill="#2ca02c"/>
+<circle cx="946.0" cy="206.9" r="2.6" fill="#2ca02c"/>
+<path d="M545.0,230.6 L645.2,229.6 L745.5,228.2 L845.8,225.6 L946.0,208.5" fill="none" stroke="#ff7f0e" stroke-width="1.8"/>
+<circle cx="545.0" cy="230.6" r="2.6" fill="#ff7f0e"/>
+<circle cx="645.2" cy="229.6" r="2.6" fill="#ff7f0e"/>
+<circle cx="745.5" cy="228.2" r="2.6" fill="#ff7f0e"/>
+<circle cx="845.8" cy="225.6" r="2.6" fill="#ff7f0e"/>
+<circle cx="946.0" cy="208.5" r="2.6" fill="#ff7f0e"/>
+<path d="M545.0,230.6 L645.2,229.6 L745.5,228.2 L845.8,225.3 L946.0,207.0" fill="none" stroke="#9467bd" stroke-width="1.8"/>
+<circle cx="545.0" cy="230.6" r="2.6" fill="#9467bd"/>
+<circle cx="645.2" cy="229.6" r="2.6" fill="#9467bd"/>
+<circle cx="745.5" cy="228.2" r="2.6" fill="#9467bd"/>
+<circle cx="845.8" cy="225.3" r="2.6" fill="#9467bd"/>
+<circle cx="946.0" cy="207.0" r="2.6" fill="#9467bd"/>
+<rect x="65.0" y="338.0" width="401.0" height="210.0" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text class="ptitle" x="265.5" y="329.0" text-anchor="middle">(c) Shuffle (0 Faults, 1-cyc)</text>
+<line x1="65.0" y1="548.0" x2="466.0" y2="548.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="551.0" text-anchor="end">0</text>
+<line x1="65.0" y1="495.5" x2="466.0" y2="495.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="498.5" text-anchor="end">30</text>
+<line x1="65.0" y1="443.0" x2="466.0" y2="443.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="446.0" text-anchor="end">60</text>
+<line x1="65.0" y1="390.5" x2="466.0" y2="390.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="393.5" text-anchor="end">90</text>
+<line x1="65.0" y1="338.0" x2="466.0" y2="338.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="341.0" text-anchor="end">120</text>
+<line x1="65.0" y1="338.0" x2="65.0" y2="548.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="65.0" y="560.0" text-anchor="middle">0.01</text>
+<line x1="165.2" y1="338.0" x2="165.2" y2="548.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="165.2" y="560.0" text-anchor="middle">0.06</text>
+<line x1="265.5" y1="338.0" x2="265.5" y2="548.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="265.5" y="560.0" text-anchor="middle">0.11</text>
+<line x1="365.8" y1="338.0" x2="365.8" y2="548.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="365.8" y="560.0" text-anchor="middle">0.16</text>
+<line x1="466.0" y1="338.0" x2="466.0" y2="548.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="466.0" y="560.0" text-anchor="middle">0.21</text>
+<text class="axis" x="265.5" y="575.0" text-anchor="middle">Injection Rate (pkt/node/cyc)</text>
+<text class="axis" x="28.0" y="443.0" text-anchor="middle" transform="rotate(-90 28.0,443.0)">Avg Packet Latency (cycles)</text>
+<path d="M65.0,516.7 L145.2,515.6 L225.4,512.8 L305.6,503.5" fill="none" stroke="#1f77b4" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="65.0" cy="516.7" r="2.6" fill="#1f77b4"/>
+<circle cx="145.2" cy="515.6" r="2.6" fill="#1f77b4"/>
+<circle cx="225.4" cy="512.8" r="2.6" fill="#1f77b4"/>
+<circle cx="305.6" cy="503.5" r="2.6" fill="#1f77b4"/>
+<path d="M65.0,516.9 L145.2,516.6 L225.4,515.5 L305.6,513.6 L385.8,508.3" fill="none" stroke="#d62728" stroke-width="1.8"/>
+<circle cx="65.0" cy="516.9" r="2.6" fill="#d62728"/>
+<circle cx="145.2" cy="516.6" r="2.6" fill="#d62728"/>
+<circle cx="225.4" cy="515.5" r="2.6" fill="#d62728"/>
+<circle cx="305.6" cy="513.6" r="2.6" fill="#d62728"/>
+<circle cx="385.8" cy="508.3" r="2.6" fill="#d62728"/>
+<path d="M65.0,516.9 L145.2,516.6 L225.4,515.6 L305.6,513.8 L385.8,510.1 L466.0,483.0" fill="none" stroke="#2ca02c" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="65.0" cy="516.9" r="2.6" fill="#2ca02c"/>
+<circle cx="145.2" cy="516.6" r="2.6" fill="#2ca02c"/>
+<circle cx="225.4" cy="515.6" r="2.6" fill="#2ca02c"/>
+<circle cx="305.6" cy="513.8" r="2.6" fill="#2ca02c"/>
+<circle cx="385.8" cy="510.1" r="2.6" fill="#2ca02c"/>
+<circle cx="466.0" cy="483.0" r="2.6" fill="#2ca02c"/>
+<path d="M65.0,516.9 L145.2,516.6 L225.4,515.6 L305.6,514.0 L385.8,510.1 L466.0,473.5" fill="none" stroke="#ff7f0e" stroke-width="1.8"/>
+<circle cx="65.0" cy="516.9" r="2.6" fill="#ff7f0e"/>
+<circle cx="145.2" cy="516.6" r="2.6" fill="#ff7f0e"/>
+<circle cx="225.4" cy="515.6" r="2.6" fill="#ff7f0e"/>
+<circle cx="305.6" cy="514.0" r="2.6" fill="#ff7f0e"/>
+<circle cx="385.8" cy="510.1" r="2.6" fill="#ff7f0e"/>
+<circle cx="466.0" cy="473.5" r="2.6" fill="#ff7f0e"/>
+<path d="M65.0,516.9 L145.2,516.6 L225.4,515.6 L305.6,513.9 L385.8,510.0 L466.0,481.1" fill="none" stroke="#9467bd" stroke-width="1.8"/>
+<circle cx="65.0" cy="516.9" r="2.6" fill="#9467bd"/>
+<circle cx="145.2" cy="516.6" r="2.6" fill="#9467bd"/>
+<circle cx="225.4" cy="515.6" r="2.6" fill="#9467bd"/>
+<circle cx="305.6" cy="513.9" r="2.6" fill="#9467bd"/>
+<circle cx="385.8" cy="510.0" r="2.6" fill="#9467bd"/>
+<circle cx="466.0" cy="481.1" r="2.6" fill="#9467bd"/>
+<rect x="545.0" y="338.0" width="401.0" height="210.0" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text class="ptitle" x="745.5" y="329.0" text-anchor="middle">(d) Uniform (12 Faults, 3-cyc)</text>
+<line x1="545.0" y1="548.0" x2="946.0" y2="548.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="551.0" text-anchor="end">0</text>
+<line x1="545.0" y1="495.5" x2="946.0" y2="495.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="498.5" text-anchor="end">30</text>
+<line x1="545.0" y1="443.0" x2="946.0" y2="443.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="446.0" text-anchor="end">60</text>
+<line x1="545.0" y1="390.5" x2="946.0" y2="390.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="393.5" text-anchor="end">90</text>
+<line x1="545.0" y1="338.0" x2="946.0" y2="338.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="341.0" text-anchor="end">120</text>
+<line x1="545.0" y1="338.0" x2="545.0" y2="548.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="545.0" y="560.0" text-anchor="middle">0.01</text>
+<line x1="645.2" y1="338.0" x2="645.2" y2="548.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="645.2" y="560.0" text-anchor="middle">0.035</text>
+<line x1="745.5" y1="338.0" x2="745.5" y2="548.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="745.5" y="560.0" text-anchor="middle">0.06</text>
+<line x1="845.8" y1="338.0" x2="845.8" y2="548.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="845.8" y="560.0" text-anchor="middle">0.085</text>
+<line x1="946.0" y1="338.0" x2="946.0" y2="548.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="946.0" y="560.0" text-anchor="middle">0.11</text>
+<text class="axis" x="745.5" y="575.0" text-anchor="middle">Injection Rate (pkt/node/cyc)</text>
+<text class="axis" x="508.0" y="443.0" text-anchor="middle" transform="rotate(-90 508.0,443.0)">Avg Packet Latency (cycles)</text>
+<path d="M545.0,485.2 L625.2,484.5 L705.4,483.3 L785.6,478.5" fill="none" stroke="#1f77b4" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="545.0" cy="485.2" r="2.6" fill="#1f77b4"/>
+<circle cx="625.2" cy="484.5" r="2.6" fill="#1f77b4"/>
+<circle cx="705.4" cy="483.3" r="2.6" fill="#1f77b4"/>
+<circle cx="785.6" cy="478.5" r="2.6" fill="#1f77b4"/>
+<path d="M545.0,486.7 L625.2,485.9 L705.4,485.0 L785.6,482.1 L865.8,477.1 L946.0,463.5" fill="none" stroke="#d62728" stroke-width="1.8"/>
+<circle cx="545.0" cy="486.7" r="2.6" fill="#d62728"/>
+<circle cx="625.2" cy="485.9" r="2.6" fill="#d62728"/>
+<circle cx="705.4" cy="485.0" r="2.6" fill="#d62728"/>
+<circle cx="785.6" cy="482.1" r="2.6" fill="#d62728"/>
+<circle cx="865.8" cy="477.1" r="2.6" fill="#d62728"/>
+<circle cx="946.0" cy="463.5" r="2.6" fill="#d62728"/>
+<path d="M545.0,486.8 L625.2,486.0 L705.4,485.3 L785.6,482.5 L865.8,477.7" fill="none" stroke="#2ca02c" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="545.0" cy="486.8" r="2.6" fill="#2ca02c"/>
+<circle cx="625.2" cy="486.0" r="2.6" fill="#2ca02c"/>
+<circle cx="705.4" cy="485.3" r="2.6" fill="#2ca02c"/>
+<circle cx="785.6" cy="482.5" r="2.6" fill="#2ca02c"/>
+<circle cx="865.8" cy="477.7" r="2.6" fill="#2ca02c"/>
+<path d="M545.0,486.8 L625.2,486.0 L705.4,485.3 L785.6,482.7 L865.8,477.6" fill="none" stroke="#ff7f0e" stroke-width="1.8"/>
+<circle cx="545.0" cy="486.8" r="2.6" fill="#ff7f0e"/>
+<circle cx="625.2" cy="486.0" r="2.6" fill="#ff7f0e"/>
+<circle cx="705.4" cy="485.3" r="2.6" fill="#ff7f0e"/>
+<circle cx="785.6" cy="482.7" r="2.6" fill="#ff7f0e"/>
+<circle cx="865.8" cy="477.6" r="2.6" fill="#ff7f0e"/>
+<path d="M545.0,486.8 L625.2,486.0 L705.4,485.4 L785.6,482.7 L865.8,478.0 L946.0,456.8" fill="none" stroke="#9467bd" stroke-width="1.8"/>
+<circle cx="545.0" cy="486.8" r="2.6" fill="#9467bd"/>
+<circle cx="625.2" cy="486.0" r="2.6" fill="#9467bd"/>
+<circle cx="705.4" cy="485.4" r="2.6" fill="#9467bd"/>
+<circle cx="785.6" cy="482.7" r="2.6" fill="#9467bd"/>
+<circle cx="865.8" cy="478.0" r="2.6" fill="#9467bd"/>
+<circle cx="946.0" cy="456.8" r="2.6" fill="#9467bd"/>
+</svg>

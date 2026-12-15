@@ -171,4 +171,39 @@ public:
   virtual int dest(int source);
 };
 
+class UniformNoSelfTrafficPattern : public RandomTrafficPattern {
+public:
+  UniformNoSelfTrafficPattern(int nodes);
+  virtual int dest(int source);
+};
+
+class LocalizedChipletTrafficPattern : public RandomTrafficPattern {
+private:
+  int _nodes_per_chiplet;
+  int _local_pct;
+public:
+  LocalizedChipletTrafficPattern(int nodes, int nodes_per_chiplet, int local_pct);
+  virtual int dest(int source);
+};
+
+class HotSpotPctTrafficPattern : public TrafficPattern {
+private:
+  vector<int> _hotspots;
+  int _pct_each;
+public:
+  HotSpotPctTrafficPattern(int nodes, vector<int> hotspots, int pct_each);
+  virtual int dest(int source);
+};
+
+class Scada3DTrafficPattern : public TrafficPattern {
+private:
+  string _mode;
+  int _lx, _ly, _lz, _m;
+  vector<int> _hotspots;
+  int _hotspot_pct;
+public:
+  Scada3DTrafficPattern(int nodes, string const & mode, int lx, int ly, int lz, int m, int hotspot_pct = 10);
+  virtual int dest(int source);
+};
+
 #endif

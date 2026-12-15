@@ -47,6 +47,9 @@
 #include "fattree.hpp"
 #include "anynet.hpp"
 #include "dragonfly.hpp"
+#include "chiplet_25d.hpp"
+#include "scada_3d.hpp"
+#include "pitstop_mesh.hpp"
 
 
 Network::Network( const Configuration &config, const string & name ) :
@@ -111,6 +114,15 @@ Network * Network::New(const Configuration & config, const string & name)
   } else if ( topo == "dragonflynew"){
     DragonFlyNew::RegisterRoutingFunctions() ;
     n = new DragonFlyNew(config, name);
+  } else if ( topo == "chiplet_25d"){
+    Chiplet25D::RegisterRoutingFunctions() ;
+    n = new Chiplet25D(config, name);
+  } else if ( topo == "scada_3d"){
+    Scada3D::RegisterRoutingFunctions() ;
+    n = new Scada3D(config, name);
+  } else if ( topo == "pitstop_mesh"){
+    PitstopMesh::RegisterRoutingFunctions() ;
+    n = new PitstopMesh(config, name);
   } else {
     cerr << "Unknown topology: " << topo << endl;
   }

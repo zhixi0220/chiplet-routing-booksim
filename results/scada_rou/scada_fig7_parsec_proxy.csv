@@ -1,0 +1,11 @@
+trace_proxy,pattern,pir,dor_lat_us,scada_lat_us,lat_imp_pct
+blackscholes,hotspot,0.0025,0.01811,0.01832,-1.15
+fluidanimate,uniform,0.004,0.01855,0.01832,1.21
+canneal,transpose,0.0055,0.01923,0.01869,2.82
+dedup,hotspot,0.003,0.01813,0.01826,-0.71
+ferret,rotation,0.005,0.01567,0.01566,0.08
+swaptions,hotspot,0.0028,0.01791,0.0181,-1.08
+vips,transpose,0.0048,0.01888,0.01855,1.75
+x264,uniform,0.0045,0.01846,0.01842,0.19
+bodytrack,hotspot,0.0032,0.01805,0.01801,0.25
+streamcluster,transpose,0.006,0.01958,0.01892,3.36

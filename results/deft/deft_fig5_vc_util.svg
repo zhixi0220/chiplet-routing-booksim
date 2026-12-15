@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+<style>text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #222; }.title { font-size: 15px; font-weight: bold; }.ptitle { font-size: 12px; font-weight: bold; }.axis { font-size: 10px; fill: #444; }.tick { font-size: 9px; fill: #555; }.leg { font-size: 9.5px; }</style>
+<rect width="960" height="320" fill="#ffffff"/>
+<text class="title" x="480.0" y="22" text-anchor="middle">DeFT Fig. 5 &amp; ReD Fig. 11: Per-Component VC1 vs VC2 Utilization (%)</text>
+<rect x="60.0" y="60.0" width="241.0" height="193.0" fill="#fafafa" stroke="#ccc"/>
+<text class="ptitle" x="180.5" y="49.0" text-anchor="middle">Uniform Traffic</text>
+<line x1="60.0" y1="253.0" x2="301.0" y2="253.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="256.0" text-anchor="end">0</text>
+<line x1="60.0" y1="204.8" x2="301.0" y2="204.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="207.8" text-anchor="end">19</text>
+<line x1="60.0" y1="156.5" x2="301.0" y2="156.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="159.5" text-anchor="end">38</text>
+<line x1="60.0" y1="108.2" x2="301.0" y2="108.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="111.2" text-anchor="end">56</text>
+<line x1="60.0" y1="60.0" x2="301.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="63.0" text-anchor="end">75</text>
+<text class="axis" x="23.0" y="156.5" text-anchor="middle" transform="rotate(-90 23.0,156.5)">Utilization (%)</text>
+<rect x="65.3" y="122.8" width="18.2" height="130.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="84.1" y="125.9" width="18.2" height="127.1" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="84.1" y="263.0" text-anchor="end" transform="rotate(-35 84.1,263.0)">Interposer</text>
+<rect x="113.5" y="120.9" width="18.2" height="132.1" fill="#1f77b4" opacity="0.88"/>
+<rect x="132.3" y="127.7" width="18.2" height="125.3" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="132.3" y="263.0" text-anchor="end" transform="rotate(-35 132.3,263.0)">Chiplet-1</text>
+<rect x="161.7" y="117.3" width="18.2" height="135.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="180.5" y="131.4" width="18.2" height="121.6" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="180.5" y="263.0" text-anchor="end" transform="rotate(-35 180.5,263.0)">Chiplet-2</text>
+<rect x="209.9" y="113.2" width="18.2" height="139.8" fill="#1f77b4" opacity="0.88"/>
+<rect x="228.7" y="135.5" width="18.2" height="117.5" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="228.7" y="263.0" text-anchor="end" transform="rotate(-35 228.7,263.0)">Chiplet-3</text>
+<rect x="258.1" y="112.8" width="18.2" height="140.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="276.9" y="135.9" width="18.2" height="117.1" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="276.9" y="263.0" text-anchor="end" transform="rotate(-35 276.9,263.0)">Chiplet-4</text>
+<rect x="66.0" y="64.0" width="8" height="8" fill="#1f77b4"/>
+<text class="leg" x="77.0" y="71.0">VC1 (VN.0)</text>
+<rect x="186.5" y="64.0" width="8" height="8" fill="#d62728"/>
+<text class="leg" x="197.5" y="71.0">VC2 (VN.1)</text>
+<rect x="375.0" y="60.0" width="241.0" height="193.0" fill="#fafafa" stroke="#ccc"/>
+<text class="ptitle" x="495.5" y="49.0" text-anchor="middle">Localized Traffic</text>
+<line x1="375.0" y1="253.0" x2="616.0" y2="253.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="370.0" y="256.0" text-anchor="end">0</text>
+<line x1="375.0" y1="204.8" x2="616.0" y2="204.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="370.0" y="207.8" text-anchor="end">19</text>
+<line x1="375.0" y1="156.5" x2="616.0" y2="156.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="370.0" y="159.5" text-anchor="end">38</text>
+<line x1="375.0" y1="108.2" x2="616.0" y2="108.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="370.0" y="111.2" text-anchor="end">56</text>
+<line x1="375.0" y1="60.0" x2="616.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="370.0" y="63.0" text-anchor="end">75</text>
+<text class="axis" x="338.0" y="156.5" text-anchor="middle" transform="rotate(-90 338.0,156.5)">Utilization (%)</text>
+<rect x="380.3" y="124.2" width="18.2" height="128.8" fill="#1f77b4" opacity="0.88"/>
+<rect x="399.1" y="124.5" width="18.2" height="128.5" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="399.1" y="263.0" text-anchor="end" transform="rotate(-35 399.1,263.0)">Interposer</text>
+<rect x="428.5" y="122.1" width="18.2" height="130.9" fill="#1f77b4" opacity="0.88"/>
+<rect x="447.3" y="126.6" width="18.2" height="126.4" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="447.3" y="263.0" text-anchor="end" transform="rotate(-35 447.3,263.0)">Chiplet-1</text>
+<rect x="476.7" y="121.1" width="18.2" height="131.9" fill="#1f77b4" opacity="0.88"/>
+<rect x="495.5" y="127.6" width="18.2" height="125.4" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="495.5" y="263.0" text-anchor="end" transform="rotate(-35 495.5,263.0)">Chiplet-2</text>
+<rect x="524.9" y="115.3" width="18.2" height="137.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="543.7" y="133.3" width="18.2" height="119.7" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="543.7" y="263.0" text-anchor="end" transform="rotate(-35 543.7,263.0)">Chiplet-3</text>
+<rect x="573.1" y="120.3" width="18.2" height="132.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="591.9" y="128.4" width="18.2" height="124.6" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="591.9" y="263.0" text-anchor="end" transform="rotate(-35 591.9,263.0)">Chiplet-4</text>
+<rect x="690.0" y="60.0" width="241.0" height="193.0" fill="#fafafa" stroke="#ccc"/>
+<text class="ptitle" x="810.5" y="49.0" text-anchor="middle">Hotspot Traffic</text>
+<line x1="690.0" y1="253.0" x2="931.0" y2="253.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="685.0" y="256.0" text-anchor="end">0</text>
+<line x1="690.0" y1="204.8" x2="931.0" y2="204.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="685.0" y="207.8" text-anchor="end">19</text>
+<line x1="690.0" y1="156.5" x2="931.0" y2="156.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="685.0" y="159.5" text-anchor="end">38</text>
+<line x1="690.0" y1="108.2" x2="931.0" y2="108.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="685.0" y="111.2" text-anchor="end">56</text>
+<line x1="690.0" y1="60.0" x2="931.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="685.0" y="63.0" text-anchor="end">75</text>
+<text class="axis" x="653.0" y="156.5" text-anchor="middle" transform="rotate(-90 653.0,156.5)">Utilization (%)</text>
+<rect x="695.3" y="126.0" width="18.2" height="127.0" fill="#1f77b4" opacity="0.88"/>
+<rect x="714.1" y="122.7" width="18.2" height="130.3" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="714.1" y="263.0" text-anchor="end" transform="rotate(-35 714.1,263.0)">Interposer</text>
+<rect x="743.5" y="129.9" width="18.2" height="123.1" fill="#1f77b4" opacity="0.88"/>
+<rect x="762.3" y="118.8" width="18.2" height="134.2" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="762.3" y="263.0" text-anchor="end" transform="rotate(-35 762.3,263.0)">Chiplet-1</text>
+<rect x="791.7" y="124.8" width="18.2" height="128.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="810.5" y="123.9" width="18.2" height="129.1" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="810.5" y="263.0" text-anchor="end" transform="rotate(-35 810.5,263.0)">Chiplet-2</text>
+<rect x="839.9" y="123.1" width="18.2" height="129.9" fill="#1f77b4" opacity="0.88"/>
+<rect x="858.7" y="125.5" width="18.2" height="127.5" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="858.7" y="263.0" text-anchor="end" transform="rotate(-35 858.7,263.0)">Chiplet-3</text>
+<rect x="888.1" y="96.6" width="18.2" height="156.4" fill="#1f77b4" opacity="0.88"/>
+<rect x="906.9" y="152.1" width="18.2" height="100.9" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="906.9" y="263.0" text-anchor="end" transform="rotate(-35 906.9,263.0)">Chiplet-4</text>
+</svg>

@@ -31,6 +31,7 @@
 #include <limits>
 #include <cstdlib>
 #include <ctime>
+#include <algorithm>
 
 #include "booksim.hpp"
 #include "booksim_config.hpp"
@@ -354,6 +355,11 @@ TrafficManager::TrafficManager( const Configuration &config, const vector<Networ
     _include_queuing = config.GetInt( "include_queuing" );
 
     _print_csv_results = config.GetInt( "print_csv_results" );
+    _report_tail_latency = (config.GetInt("report_tail_latency") > 0);
+    _report_vc_util = (config.GetInt("report_vc_util") > 0);
+    _report_hop_energy = (config.GetInt("report_hop_energy") > 0);
+    _plat_samples.resize(_classes);
+    _overall_p99_plat.resize(_classes, 0.0);
     _deadlock_warn_timeout = config.GetInt( "deadlock_warn_timeout" );
 
     string watch_file = config.GetStr( "watch_file" );
@@ -729,6 +735,9 @@ void TrafficManager::_RetireFlit( Flit *f, int dest )
                (_plat_stats[f->cl]->Max() < (f->atime - head->itime)))
                 _slowest_packet[f->cl] = f->pid;
             _plat_stats[f->cl]->AddSample( f->atime - head->ctime);
+            if(_report_tail_latency && _sim_state != warming_up) {
+                _plat_samples[f->cl].push_back(f->atime - head->ctime);
+            }
             _nlat_stats[f->cl]->AddSample( f->atime - head->itime);
             _frag_stats[f->cl]->AddSample( (f->atime - head->atime) - (f->id - head->id) );
    
@@ -1335,7 +1344,17 @@ void TrafficManager::_ClearStats( )
             }
         }
         _hop_stats[c]->Clear();
+        _plat_samples[c].clear();
 
+    }
+
+    if(_report_vc_util || _report_hop_energy) {
+        for(int s = 0; s < _subnets; ++s) {
+            vector<Router *> const & routers = _net[s]->GetRouters();
+            for(size_t r = 0; r < routers.size(); ++r) {
+                routers[r]->ResetVCFlitCounts();
+            }
+        }
     }
 
     _reset_time = _time;
@@ -1691,6 +1710,26 @@ bool TrafficManager::Run( )
     if(_print_csv_results) {
         DisplayOverallStatsCSV();
     }
+
+    if(_report_vc_util) {
+        vector<Router *> const & routers = _net[0]->GetRouters();
+        for(size_t r = 0; r < routers.size(); ++r) {
+            cout << "VC_UTIL " << r;
+            for(int v = 0; v < _vcs; ++v) {
+                cout << " " << routers[r]->GetVCFlitCount(v);
+            }
+            cout << " " << routers[r]->GetTotalFlitCount() << endl;
+        }
+    }
+    if(_report_hop_energy) {
+        long long total_flits = 0;
+        vector<Router *> const & routers = _net[0]->GetRouters();
+        for(size_t r = 0; r < routers.size(); ++r) {
+            total_flits += routers[r]->GetTotalFlitCount();
+        }
+        cout << "TOTAL_FLIT_TRAVERSALS = " << total_flits
+             << " SIM_CYCLES = " << (_drain_time - _reset_time) << endl;
+    }
   
     return true;
 }
@@ -1705,6 +1744,12 @@ void TrafficManager::_UpdateOverallStats() {
         _overall_min_plat[c] += _plat_stats[c]->Min();
         _overall_avg_plat[c] += _plat_stats[c]->Average();
         _overall_max_plat[c] += _plat_stats[c]->Max();
+        if(_report_tail_latency && !_plat_samples[c].empty()) {
+            vector<int> tmp = _plat_samples[c];
+            size_t idx = (size_t)(0.99 * (double)(tmp.size() - 1));
+            nth_element(tmp.begin(), tmp.begin() + idx, tmp.end());
+            _overall_p99_plat[c] += (double)tmp[idx];
+        }
         _overall_min_nlat[c] += _nlat_stats[c]->Min();
         _overall_avg_nlat[c] += _nlat_stats[c]->Average();
         _overall_max_nlat[c] += _nlat_stats[c]->Max();
@@ -2097,6 +2142,10 @@ void TrafficManager::DisplayOverallStats( ostream & os ) const {
            << " (" << _total_sims << " samples)" << endl;
         os << "\tmaximum = " << _overall_max_plat[c] / (double)_total_sims
            << " (" << _total_sims << " samples)" << endl;
+        if(_report_tail_latency) {
+            os << "Packet latency p99 = " << _overall_p99_plat[c] / (double)_total_sims
+               << " (" << _total_sims << " samples)" << endl;
+        }
 
         os << "Network latency average = " << _overall_avg_nlat[c] / (double)_total_sims
            << " (" << _total_sims << " samples)" << endl;

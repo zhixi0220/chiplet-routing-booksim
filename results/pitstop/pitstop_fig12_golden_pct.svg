@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330">
+<style>text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #222; }.title { font-size: 15px; font-weight: bold; }.ptitle { font-size: 12px; font-weight: bold; }.axis { font-size: 10px; fill: #444; }.tick { font-size: 9px; fill: #555; }.leg { font-size: 9.5px; }</style>
+<rect width="760" height="330" fill="#ffffff"/>
+<text class="title" x="380.0" y="22" text-anchor="middle">Pitstop Fig. 12 (6-Class Proxy): Fraction of Golden Packets (%)</text>
+<rect x="65.0" y="60.0" width="666.0" height="203.0" fill="#fafafa" stroke="#ccc"/>
+<text class="ptitle" x="398.0" y="49.0" text-anchor="middle">Fraction of Golden Packets Across 4x4 6-Class Profiles</text>
+<line x1="65.0" y1="263.0" x2="731.0" y2="263.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="266.0" text-anchor="end">0</text>
+<line x1="65.0" y1="212.2" x2="731.0" y2="212.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="215.2" text-anchor="end">1.78</text>
+<line x1="65.0" y1="161.5" x2="731.0" y2="161.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="164.5" text-anchor="end">3.56</text>
+<line x1="65.0" y1="110.8" x2="731.0" y2="110.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="113.8" text-anchor="end">5.34</text>
+<line x1="65.0" y1="60.0" x2="731.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="63.0" text-anchor="end">7.12</text>
+<text class="axis" x="28.0" y="161.5" text-anchor="middle" transform="rotate(-90 28.0,161.5)">Golden Packets (%)</text>
+<rect x="71.7" y="256.0" width="11.2" height="7.0" fill="#1f77b4" opacity="0.88"/>
+<rect x="83.5" y="196.8" width="11.2" height="66.2" fill="#d62728" opacity="0.88"/>
+<rect x="95.3" y="263.0" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="107.1" y="256.6" width="11.2" height="6.4" fill="#ff7f0e" opacity="0.88"/>
+<text class="tick" x="95.3" y="273.0" text-anchor="end" transform="rotate(-35 95.3,273.0)">Barnes</text>
+<rect x="132.2" y="259.3" width="11.2" height="3.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="144.0" y="225.8" width="11.2" height="37.2" fill="#d62728" opacity="0.88"/>
+<rect x="155.8" y="263.0" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="167.6" y="261.8" width="11.2" height="1.2" fill="#ff7f0e" opacity="0.88"/>
+<text class="tick" x="155.8" y="273.0" text-anchor="end" transform="rotate(-35 155.8,273.0)">Blackscholes</text>
+<rect x="192.8" y="261.9" width="11.2" height="1.1" fill="#1f77b4" opacity="0.88"/>
+<rect x="204.6" y="170.7" width="11.2" height="92.3" fill="#d62728" opacity="0.88"/>
+<rect x="216.4" y="263.0" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="228.2" y="242.2" width="11.2" height="20.8" fill="#ff7f0e" opacity="0.88"/>
+<text class="tick" x="216.4" y="273.0" text-anchor="end" transform="rotate(-35 216.4,273.0)">Bodytrack</text>
+<rect x="253.3" y="253.3" width="11.2" height="9.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="265.1" y="164.6" width="11.2" height="98.4" fill="#d62728" opacity="0.88"/>
+<rect x="276.9" y="263.0" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="288.7" y="242.1" width="11.2" height="20.9" fill="#ff7f0e" opacity="0.88"/>
+<text class="tick" x="276.9" y="273.0" text-anchor="end" transform="rotate(-35 276.9,273.0)">Canneal</text>
+<rect x="313.8" y="259.5" width="11.2" height="3.5" fill="#1f77b4" opacity="0.88"/>
+<rect x="337.5" y="263.0" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="337.5" y="273.0" text-anchor="end" transform="rotate(-35 337.5,273.0)">FFT</text>
+<rect x="374.4" y="259.0" width="11.2" height="4.0" fill="#1f77b4" opacity="0.88"/>
+<rect x="386.2" y="219.7" width="11.2" height="43.3" fill="#d62728" opacity="0.88"/>
+<rect x="398.0" y="262.9" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="409.8" y="260.0" width="11.2" height="3.0" fill="#ff7f0e" opacity="0.88"/>
+<text class="tick" x="398.0" y="273.0" text-anchor="end" transform="rotate(-35 398.0,273.0)">Fluidanimate</text>
+<rect x="434.9" y="258.8" width="11.2" height="4.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="446.7" y="232.5" width="11.2" height="30.5" fill="#d62728" opacity="0.88"/>
+<rect x="458.5" y="263.0" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="470.4" y="262.0" width="11.2" height="1.0" fill="#ff7f0e" opacity="0.88"/>
+<text class="tick" x="458.5" y="273.0" text-anchor="end" transform="rotate(-35 458.5,273.0)">FMM</text>
+<rect x="495.5" y="261.3" width="11.2" height="1.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="507.3" y="91.0" width="11.2" height="172.0" fill="#d62728" opacity="0.88"/>
+<rect x="519.1" y="263.0" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="530.9" y="229.0" width="11.2" height="34.0" fill="#ff7f0e" opacity="0.88"/>
+<text class="tick" x="519.1" y="273.0" text-anchor="end" transform="rotate(-35 519.1,273.0)">Lu_cb</text>
+<rect x="556.0" y="256.0" width="11.2" height="7.0" fill="#1f77b4" opacity="0.88"/>
+<rect x="567.8" y="209.7" width="11.2" height="53.3" fill="#d62728" opacity="0.88"/>
+<rect x="579.6" y="262.9" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="591.4" y="260.0" width="11.2" height="3.0" fill="#ff7f0e" opacity="0.88"/>
+<text class="tick" x="579.6" y="273.0" text-anchor="end" transform="rotate(-35 579.6,273.0)">Radix</text>
+<rect x="616.6" y="259.7" width="11.2" height="3.3" fill="#1f77b4" opacity="0.88"/>
+<rect x="628.4" y="229.2" width="11.2" height="33.8" fill="#d62728" opacity="0.88"/>
+<rect x="640.2" y="263.0" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="652.0" y="260.5" width="11.2" height="2.5" fill="#ff7f0e" opacity="0.88"/>
+<text class="tick" x="640.2" y="273.0" text-anchor="end" transform="rotate(-35 640.2,273.0)">Swaptions</text>
+<rect x="677.1" y="258.5" width="11.2" height="4.5" fill="#1f77b4" opacity="0.88"/>
+<rect x="688.9" y="193.3" width="11.2" height="69.7" fill="#d62728" opacity="0.88"/>
+<rect x="700.7" y="263.0" width="11.2" height="0.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="712.5" y="252.7" width="11.2" height="10.3" fill="#ff7f0e" opacity="0.88"/>
+<text class="tick" x="700.7" y="273.0" text-anchor="end" transform="rotate(-35 700.7,273.0)">AVG</text>
+<rect x="71.0" y="64.0" width="8" height="8" fill="#1f77b4"/>
+<text class="leg" x="82.0" y="71.0">VC=2,F=0</text>
+<rect x="237.5" y="64.0" width="8" height="8" fill="#d62728"/>
+<text class="leg" x="248.5" y="71.0">VC=2,F=8</text>
+<rect x="404.0" y="64.0" width="8" height="8" fill="#2ca02c"/>
+<text class="leg" x="415.0" y="71.0">VC=5,F=0</text>
+<rect x="570.5" y="64.0" width="8" height="8" fill="#ff7f0e"/>
+<text class="leg" x="581.5" y="71.0">VC=5,F=8</text>
+</svg>

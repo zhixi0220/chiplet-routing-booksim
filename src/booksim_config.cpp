@@ -314,6 +314,44 @@ BookSimConfig::BookSimConfig( )
 
   //==================Network file===========================
   AddStrField("network_file","");
+
+  //==================Day 2: Chiplet 2.5D / ScaDA-3D / Pitstop =======
+  _int_map["chiplet_cx"] = 2;
+  _int_map["chiplet_cy"] = 2;
+  _int_map["chiplet_m"] = 4;
+  _int_map["vl_latency"] = 1;
+  _int_map["hl_chiplet_latency"] = 1;
+  _int_map["hl_interposer_latency"] = 1;
+  _int_map["rc_boundary_delay"] = 0;
+  _int_map["enable_spare_vl"] = 0;
+  AddStrField("vl_layout", "red");
+  AddStrField("vl_faults", "");
+  AddStrField("hl_chiplet_faults", "");
+  AddStrField("hl_interposer_faults", "");
+
+  _int_map["scada_lx"] = 4;
+  _int_map["scada_ly"] = 4;
+  _int_map["scada_lz"] = 4;
+  _int_map["scada_m"] = 4;
+  _int_map["scada_tsv_m"] = -1;
+  _int_map["scada_tsv_n"] = -1;
+  _int_map["scada_tsv_latency"] = 1;
+  _int_map["scada_d2d_latency"] = 1;
+
+  AddStrField("fault_links", "");
+  AddStrField("deadlock_scheme", "none");
+  _int_map["spin_threshold"] = 128;
+  _int_map["swap_duty"] = 1;
+  _int_map["drain_period"] = 2000;
+  _int_map["pitstop_vns"] = 0;
+  _int_map["pitstop_msg_classes"] = 1;
+  _int_map["nic_total_vcs"] = 0;
+  _int_map["protocol_coherence_proxy"] = 0;
+  _int_map["protocol_reply_buf_size"] = 4;
+
+  _int_map["report_vc_util"] = 0;
+  _int_map["report_tail_latency"] = 0;
+  _int_map["report_hop_energy"] = 0;
 }
 
 

@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="340" viewBox="0 0 1140 340">
+<style>text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #222; }.title { font-size: 15px; font-weight: bold; }.ptitle { font-size: 12px; font-weight: bold; }.axis { font-size: 10px; fill: #444; }.tick { font-size: 9px; fill: #555; }.leg { font-size: 9.5px; }</style>
+<rect width="1140" height="340" fill="#ffffff"/>
+<text class="title" x="570.0" y="22" text-anchor="middle">DeFT Fig. 7 &amp; ReD Figs. 13-14: Combinatorial VL-Fault Reachability (%)</text>
+<rect x="60.0" y="60.0" width="301.0" height="213.0" fill="#fafafa" stroke="#ccc"/>
+<text class="ptitle" x="210.5" y="49.0" text-anchor="middle">4 Chiplets (32 VLs)</text>
+<line x1="60.0" y1="273.0" x2="361.0" y2="273.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="276.0" text-anchor="end">25</text>
+<line x1="60.0" y1="219.8" x2="361.0" y2="219.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="222.8" text-anchor="end">45</text>
+<line x1="60.0" y1="166.5" x2="361.0" y2="166.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="169.5" text-anchor="end">65</text>
+<line x1="60.0" y1="113.2" x2="361.0" y2="113.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="116.2" text-anchor="end">85</text>
+<line x1="60.0" y1="60.0" x2="361.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="63.0" text-anchor="end">105</text>
+<text class="axis" x="23.0" y="166.5" text-anchor="middle" transform="rotate(-90 23.0,166.5)">Reachability (%)</text>
+<rect x="64.1" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="70.0" y="75.7" width="5.3" height="197.3" fill="#d62728" opacity="0.88"/>
+<rect x="75.9" y="82.8" width="5.3" height="190.2" fill="#2ca02c" opacity="0.88"/>
+<rect x="81.7" y="86.0" width="5.3" height="187.0" fill="#ff7f0e" opacity="0.88"/>
+<rect x="87.6" y="86.0" width="5.3" height="187.0" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="78.8" y="283.0" text-anchor="end" transform="rotate(-35 78.8,283.0)">1(3.1%)</text>
+<rect x="101.8" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="107.6" y="78.6" width="5.3" height="194.4" fill="#d62728" opacity="0.88"/>
+<rect x="113.5" y="111.3" width="5.3" height="161.7" fill="#2ca02c" opacity="0.88"/>
+<rect x="119.4" y="98.3" width="5.3" height="174.7" fill="#ff7f0e" opacity="0.88"/>
+<rect x="125.2" y="98.7" width="5.3" height="174.3" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="116.4" y="283.0" text-anchor="end" transform="rotate(-35 116.4,283.0)">2(6.2%)</text>
+<rect x="139.4" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="145.3" y="82.1" width="5.3" height="190.9" fill="#d62728" opacity="0.88"/>
+<rect x="151.1" y="120.9" width="5.3" height="152.1" fill="#2ca02c" opacity="0.88"/>
+<rect x="157.0" y="110.1" width="5.3" height="162.9" fill="#ff7f0e" opacity="0.88"/>
+<rect x="162.9" y="111.3" width="5.3" height="161.7" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="154.1" y="283.0" text-anchor="end" transform="rotate(-35 154.1,283.0)">3(9.4%)</text>
+<rect x="177.0" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="182.9" y="86.2" width="5.3" height="186.8" fill="#d62728" opacity="0.88"/>
+<rect x="188.8" y="149.4" width="5.3" height="123.6" fill="#2ca02c" opacity="0.88"/>
+<rect x="194.6" y="121.6" width="5.3" height="151.4" fill="#ff7f0e" opacity="0.88"/>
+<rect x="200.5" y="124.0" width="5.3" height="149.0" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="191.7" y="283.0" text-anchor="end" transform="rotate(-35 191.7,283.0)">4(12.5%)</text>
+<rect x="214.6" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="220.5" y="90.7" width="5.3" height="182.3" fill="#d62728" opacity="0.88"/>
+<rect x="226.4" y="156.5" width="5.3" height="116.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="232.2" y="132.6" width="5.3" height="140.4" fill="#ff7f0e" opacity="0.88"/>
+<rect x="238.1" y="136.7" width="5.3" height="136.3" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="229.3" y="283.0" text-anchor="end" transform="rotate(-35 229.3,283.0)">5(15.6%)</text>
+<rect x="252.3" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="258.1" y="95.6" width="5.3" height="177.4" fill="#d62728" opacity="0.88"/>
+<rect x="264.0" y="168.4" width="5.3" height="104.6" fill="#2ca02c" opacity="0.88"/>
+<rect x="269.9" y="143.3" width="5.3" height="129.7" fill="#ff7f0e" opacity="0.88"/>
+<rect x="275.7" y="149.4" width="5.3" height="123.6" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="266.9" y="283.0" text-anchor="end" transform="rotate(-35 266.9,283.0)">6(18.8%)</text>
+<rect x="289.9" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="295.8" y="100.9" width="5.3" height="172.1" fill="#d62728" opacity="0.88"/>
+<rect x="301.6" y="187.4" width="5.3" height="85.6" fill="#2ca02c" opacity="0.88"/>
+<rect x="307.5" y="153.4" width="5.3" height="119.6" fill="#ff7f0e" opacity="0.88"/>
+<rect x="313.4" y="162.1" width="5.3" height="110.9" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="304.6" y="283.0" text-anchor="end" transform="rotate(-35 304.6,283.0)">7(21.9%)</text>
+<rect x="327.5" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="333.4" y="107.0" width="5.3" height="166.0" fill="#d62728" opacity="0.88"/>
+<rect x="339.3" y="175.5" width="5.3" height="97.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="345.1" y="163.3" width="5.3" height="109.7" fill="#ff7f0e" opacity="0.88"/>
+<rect x="351.0" y="174.7" width="5.3" height="98.3" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="342.2" y="283.0" text-anchor="end" transform="rotate(-35 342.2,283.0)">8(25.0%)</text>
+<rect x="66.0" y="64.0" width="8" height="8" fill="#1f77b4"/>
+<text class="leg" x="77.0" y="71.0">ReD/DeFT</text>
+<rect x="141.2" y="64.0" width="8" height="8" fill="#d62728"/>
+<text class="leg" x="152.2" y="71.0">MTR-Avg</text>
+<rect x="216.5" y="64.0" width="8" height="8" fill="#2ca02c"/>
+<text class="leg" x="227.5" y="71.0">MTR-Wrst</text>
+<rect x="291.8" y="64.0" width="8" height="8" fill="#ff7f0e"/>
+<text class="leg" x="302.8" y="71.0">RC-Avg</text>
+<rect x="66.0" y="76.0" width="8" height="8" fill="#9467bd"/>
+<text class="leg" x="77.0" y="83.0">RC-Wrst</text>
+<rect x="435.0" y="60.0" width="301.0" height="213.0" fill="#fafafa" stroke="#ccc"/>
+<text class="ptitle" x="585.5" y="49.0" text-anchor="middle">6 Chiplets (48 VLs)</text>
+<line x1="435.0" y1="273.0" x2="736.0" y2="273.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="430.0" y="276.0" text-anchor="end">25</text>
+<line x1="435.0" y1="219.8" x2="736.0" y2="219.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="430.0" y="222.8" text-anchor="end">45</text>
+<line x1="435.0" y1="166.5" x2="736.0" y2="166.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="430.0" y="169.5" text-anchor="end">65</text>
+<line x1="435.0" y1="113.2" x2="736.0" y2="113.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="430.0" y="116.2" text-anchor="end">85</text>
+<line x1="435.0" y1="60.0" x2="736.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="430.0" y="63.0" text-anchor="end">105</text>
+<text class="axis" x="398.0" y="166.5" text-anchor="middle" transform="rotate(-90 398.0,166.5)">Reachability (%)</text>
+<rect x="439.1" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="445.0" y="75.1" width="5.3" height="197.9" fill="#d62728" opacity="0.88"/>
+<rect x="450.9" y="80.3" width="5.3" height="192.7" fill="#2ca02c" opacity="0.88"/>
+<rect x="456.7" y="82.7" width="5.3" height="190.3" fill="#ff7f0e" opacity="0.88"/>
+<rect x="462.6" y="82.7" width="5.3" height="190.3" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="453.8" y="283.0" text-anchor="end" transform="rotate(-35 453.8,283.0)">1(2.1%)</text>
+<rect x="476.8" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="482.6" y="77.1" width="5.3" height="195.9" fill="#d62728" opacity="0.88"/>
+<rect x="488.5" y="101.3" width="5.3" height="171.7" fill="#2ca02c" opacity="0.88"/>
+<rect x="494.4" y="91.8" width="5.3" height="181.2" fill="#ff7f0e" opacity="0.88"/>
+<rect x="500.2" y="92.0" width="5.3" height="181.0" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="491.4" y="283.0" text-anchor="end" transform="rotate(-35 491.4,283.0)">2(4.2%)</text>
+<rect x="514.4" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="520.3" y="79.4" width="5.3" height="193.6" fill="#d62728" opacity="0.88"/>
+<rect x="526.1" y="108.3" width="5.3" height="164.7" fill="#2ca02c" opacity="0.88"/>
+<rect x="532.0" y="100.7" width="5.3" height="172.3" fill="#ff7f0e" opacity="0.88"/>
+<rect x="537.9" y="101.3" width="5.3" height="171.7" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="529.1" y="283.0" text-anchor="end" transform="rotate(-35 529.1,283.0)">3(6.2%)</text>
+<rect x="552.0" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="557.9" y="81.9" width="5.3" height="191.1" fill="#d62728" opacity="0.88"/>
+<rect x="563.8" y="129.4" width="5.3" height="143.6" fill="#2ca02c" opacity="0.88"/>
+<rect x="569.6" y="109.5" width="5.3" height="163.5" fill="#ff7f0e" opacity="0.88"/>
+<rect x="575.5" y="110.7" width="5.3" height="162.3" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="566.7" y="283.0" text-anchor="end" transform="rotate(-35 566.7,283.0)">4(8.3%)</text>
+<rect x="589.6" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="595.5" y="84.8" width="5.3" height="188.2" fill="#d62728" opacity="0.88"/>
+<rect x="601.4" y="135.3" width="5.3" height="137.7" fill="#2ca02c" opacity="0.88"/>
+<rect x="607.2" y="118.0" width="5.3" height="155.0" fill="#ff7f0e" opacity="0.88"/>
+<rect x="613.1" y="120.0" width="5.3" height="153.0" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="604.3" y="283.0" text-anchor="end" transform="rotate(-35 604.3,283.0)">5(10.4%)</text>
+<rect x="627.3" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="633.1" y="87.9" width="5.3" height="185.1" fill="#d62728" opacity="0.88"/>
+<rect x="639.0" y="135.3" width="5.3" height="137.7" fill="#2ca02c" opacity="0.88"/>
+<rect x="644.9" y="126.4" width="5.3" height="146.6" fill="#ff7f0e" opacity="0.88"/>
+<rect x="650.7" y="129.4" width="5.3" height="143.6" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="641.9" y="283.0" text-anchor="end" transform="rotate(-35 641.9,283.0)">6(12.5%)</text>
+<rect x="664.9" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="670.8" y="91.0" width="5.3" height="182.0" fill="#d62728" opacity="0.88"/>
+<rect x="676.6" y="157.4" width="5.3" height="115.6" fill="#2ca02c" opacity="0.88"/>
+<rect x="682.5" y="134.5" width="5.3" height="138.5" fill="#ff7f0e" opacity="0.88"/>
+<rect x="688.4" y="138.7" width="5.3" height="134.3" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="679.6" y="283.0" text-anchor="end" transform="rotate(-35 679.6,283.0)">7(14.6%)</text>
+<rect x="702.5" y="73.3" width="5.3" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="708.4" y="94.5" width="5.3" height="178.5" fill="#d62728" opacity="0.88"/>
+<rect x="714.3" y="156.1" width="5.3" height="116.9" fill="#2ca02c" opacity="0.88"/>
+<rect x="720.1" y="142.5" width="5.3" height="130.5" fill="#ff7f0e" opacity="0.88"/>
+<rect x="726.0" y="148.0" width="5.3" height="125.0" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="717.2" y="283.0" text-anchor="end" transform="rotate(-35 717.2,283.0)">8(16.7%)</text>
+<rect x="810.0" y="60.0" width="301.0" height="213.0" fill="#fafafa" stroke="#ccc"/>
+<text class="ptitle" x="960.5" y="49.0" text-anchor="middle">12 Chiplets (96 VLs)</text>
+<line x1="810.0" y1="273.0" x2="1111.0" y2="273.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="805.0" y="276.0" text-anchor="end">25</text>
+<line x1="810.0" y1="219.8" x2="1111.0" y2="219.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="805.0" y="222.8" text-anchor="end">45</text>
+<line x1="810.0" y1="166.5" x2="1111.0" y2="166.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="805.0" y="169.5" text-anchor="end">65</text>
+<line x1="810.0" y1="113.2" x2="1111.0" y2="113.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="805.0" y="116.2" text-anchor="end">85</text>
+<line x1="810.0" y1="60.0" x2="1111.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="805.0" y="63.0" text-anchor="end">105</text>
+<text class="axis" x="773.0" y="166.5" text-anchor="middle" transform="rotate(-90 773.0,166.5)">Reachability (%)</text>
+<rect x="818.3" y="73.3" width="11.1" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="830.0" y="76.4" width="11.1" height="196.6" fill="#d62728" opacity="0.88"/>
+<rect x="841.8" y="92.5" width="11.1" height="180.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="853.5" y="88.5" width="11.1" height="184.5" fill="#ff7f0e" opacity="0.88"/>
+<rect x="865.2" y="88.6" width="11.1" height="184.4" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="847.6" y="283.0" text-anchor="end" transform="rotate(-35 847.6,283.0)">3(3.1%)</text>
+<rect x="893.5" y="73.3" width="11.1" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="905.3" y="80.1" width="11.1" height="192.9" fill="#d62728" opacity="0.88"/>
+<rect x="917.0" y="107.3" width="11.1" height="165.7" fill="#2ca02c" opacity="0.88"/>
+<rect x="928.7" y="103.2" width="11.1" height="169.8" fill="#ff7f0e" opacity="0.88"/>
+<rect x="940.5" y="104.0" width="11.1" height="169.0" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="922.9" y="283.0" text-anchor="end" transform="rotate(-35 922.9,283.0)">6(6.2%)</text>
+<rect x="968.8" y="73.3" width="11.1" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="980.5" y="89.4" width="11.1" height="183.6" fill="#d62728" opacity="0.88"/>
+<rect x="992.3" y="130.2" width="11.1" height="142.8" fill="#2ca02c" opacity="0.88"/>
+<rect x="1004.0" y="131.1" width="11.1" height="141.9" fill="#ff7f0e" opacity="0.88"/>
+<rect x="1015.7" y="134.6" width="11.1" height="138.4" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="998.1" y="283.0" text-anchor="end" transform="rotate(-35 998.1,283.0)">12(12.5%)</text>
+<rect x="1044.0" y="73.3" width="11.1" height="199.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="1055.8" y="114.7" width="11.1" height="158.3" fill="#d62728" opacity="0.88"/>
+<rect x="1067.5" y="179.4" width="11.1" height="93.6" fill="#2ca02c" opacity="0.88"/>
+<rect x="1079.2" y="181.1" width="11.1" height="91.9" fill="#ff7f0e" opacity="0.88"/>
+<rect x="1091.0" y="189.4" width="11.1" height="83.6" fill="#9467bd" opacity="0.88"/>
+<text class="tick" x="1073.4" y="283.0" text-anchor="end" transform="rotate(-35 1073.4,283.0)">24(25.0%)</text>
+</svg>

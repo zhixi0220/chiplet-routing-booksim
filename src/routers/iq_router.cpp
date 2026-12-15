@@ -52,6 +52,9 @@ IQRouter::IQRouter( Configuration const & config, Module *parent,
 : Router( config, parent, name, id, inputs, outputs ), _active(false)
 {
   _vcs         = config.GetInt( "num_vcs" );
+  _vc_flit_count.assign(_vcs, 0);
+  _total_flit_count = 0;
+  _dynamic_reroute_in_va = (config.GetStr("deadlock_scheme") != "none");
 
   _vc_busy_when_full = (config.GetInt("vc_busy_when_full") > 0);
   _vc_prioritize_empty = (config.GetInt("vc_prioritize_empty") > 0);
@@ -589,6 +592,10 @@ void IQRouter::_VCAllocEvaluate( )
 		 << ")." << endl;
     }
     
+    if(_dynamic_reroute_in_va) {
+      _buf[input]->Route(vc, _rf, this, f, input);
+    }
+
     OutputSet const * const route_set = cur_buf->GetRouteSet(vc);
     assert(route_set);
 
@@ -1394,6 +1401,10 @@ void IQRouter::_SWAllocEvaluate( )
     // will also speculatively bid for the switch regardless of whether the VC  
     // allocation succeeds.
     
+    if(_dynamic_reroute_in_va) {
+      _buf[input]->Route(vc, _rf, this, f, input);
+    }
+
     OutputSet const * const route_set = cur_buf->GetRouteSet(vc);
     assert(route_set);
     
@@ -2256,6 +2267,10 @@ void IQRouter::_SendFlits( )
       if(gTrace) {
 	cout << "Outport " << output << endl << "Stop Mark" << endl;
       }
+      if(f->vc >= 0 && f->vc < _vcs) {
+        ++_vc_flit_count[f->vc];
+      }
+      ++_total_flit_count;
       _output_channels[output]->Send( f );
     }
   }
@@ -2295,6 +2310,38 @@ int IQRouter::GetUsedCredit(int o) const
 int IQRouter::GetBufferOccupancy(int i) const {
   assert(i >= 0 && i < _inputs);
   return _buf[i]->GetOccupancy();
+}
+
+int IQRouter::GetFreeCreditForVC(int o, int vc) const {
+  assert((o >= 0) && (o < _outputs));
+  assert((vc >= 0) && (vc < _vcs));
+  return _next_buf[o]->AvailableFor(vc);
+}
+
+int IQRouter::GetUsedCreditForVC(int o, int vc) const {
+  assert((o >= 0) && (o < _outputs));
+  assert((vc >= 0) && (vc < _vcs));
+  return _next_buf[o]->OccupancyFor(vc);
+}
+
+bool IQRouter::IsVCAvailable(int o, int vc) const {
+  assert((o >= 0) && (o < _outputs));
+  assert((vc >= 0) && (vc < _vcs));
+  return _next_buf[o]->IsAvailableFor(vc);
+}
+
+long long IQRouter::GetVCFlitCount(int vc) const {
+  if (vc < 0 || vc >= _vcs) return 0;
+  return _vc_flit_count[vc];
+}
+
+long long IQRouter::GetTotalFlitCount() const {
+  return _total_flit_count;
+}
+
+void IQRouter::ResetVCFlitCounts() {
+  _vc_flit_count.assign(_vcs, 0);
+  _total_flit_count = 0;
 }
 
 #ifdef TRACK_BUFFERS

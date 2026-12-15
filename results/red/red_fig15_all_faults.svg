@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<style>text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #222; }.title { font-size: 15px; font-weight: bold; }.ptitle { font-size: 12px; font-weight: bold; }.axis { font-size: 10px; fill: #444; }.tick { font-size: 9px; fill: #555; }.leg { font-size: 9.5px; }</style>
+<rect width="1000" height="620" fill="#ffffff"/>
+<text class="title" x="500.0" y="22" text-anchor="middle">DeFT Fig. 8 &amp; ReD Fig. 15 (a-d): Latency Under VL, Chiplet-HL, Interposer-HL &amp; Combined Faults</text>
+<rect x="65.0" y="60.0" width="411.0" height="215.0" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text class="ptitle" x="270.5" y="51.0" text-anchor="middle">(a) VL Faults (12.5% &amp; 25%): ReD vs Dis vs Ran</text>
+<line x1="65.0" y1="275.0" x2="476.0" y2="275.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="278.0" text-anchor="end">25</text>
+<line x1="65.0" y1="221.2" x2="476.0" y2="221.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="224.2" text-anchor="end">56</text>
+<line x1="65.0" y1="167.5" x2="476.0" y2="167.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="170.5" text-anchor="end">88</text>
+<line x1="65.0" y1="113.8" x2="476.0" y2="113.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="116.8" text-anchor="end">119</text>
+<line x1="65.0" y1="60.0" x2="476.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="63.0" text-anchor="end">150</text>
+<line x1="65.0" y1="60.0" x2="65.0" y2="275.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="65.0" y="287.0" text-anchor="middle">0.002</text>
+<line x1="167.8" y1="60.0" x2="167.8" y2="275.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="167.8" y="287.0" text-anchor="middle">0.0055</text>
+<line x1="270.5" y1="60.0" x2="270.5" y2="275.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="270.5" y="287.0" text-anchor="middle">0.009</text>
+<line x1="373.2" y1="60.0" x2="373.2" y2="275.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="373.2" y="287.0" text-anchor="middle">0.0125</text>
+<line x1="476.0" y1="60.0" x2="476.0" y2="275.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="476.0" y="287.0" text-anchor="middle">0.016</text>
+<text class="axis" x="270.5" y="302.0" text-anchor="middle">Packet Injection Rate</text>
+<text class="axis" x="28.0" y="167.5" text-anchor="middle" transform="rotate(-90 28.0,167.5)">Avg Latency (cycles)</text>
+<path d="M65.0,264.0 L123.7,260.8 L182.4,258.9 L241.1,255.1 L299.9,251.0 L358.6,244.9 L417.3,219.9 L476.0,132.2" fill="none" stroke="#1f77b4" stroke-width="1.8"/>
+<circle cx="65.0" cy="264.0" r="2.6" fill="#1f77b4"/>
+<circle cx="123.7" cy="260.8" r="2.6" fill="#1f77b4"/>
+<circle cx="182.4" cy="258.9" r="2.6" fill="#1f77b4"/>
+<circle cx="241.1" cy="255.1" r="2.6" fill="#1f77b4"/>
+<circle cx="299.9" cy="251.0" r="2.6" fill="#1f77b4"/>
+<circle cx="358.6" cy="244.9" r="2.6" fill="#1f77b4"/>
+<circle cx="417.3" cy="219.9" r="2.6" fill="#1f77b4"/>
+<circle cx="476.0" cy="132.2" r="2.6" fill="#1f77b4"/>
+<path d="M65.0,263.7 L123.7,260.2 L182.4,258.2 L241.1,252.7 L299.9,247.1 L358.6,229.5 L417.3,60.0" fill="none" stroke="#2ca02c" stroke-width="1.8"/>
+<circle cx="65.0" cy="263.7" r="2.6" fill="#2ca02c"/>
+<circle cx="123.7" cy="260.2" r="2.6" fill="#2ca02c"/>
+<circle cx="182.4" cy="258.2" r="2.6" fill="#2ca02c"/>
+<circle cx="241.1" cy="252.7" r="2.6" fill="#2ca02c"/>
+<circle cx="299.9" cy="247.1" r="2.6" fill="#2ca02c"/>
+<circle cx="358.6" cy="229.5" r="2.6" fill="#2ca02c"/>
+<circle cx="417.3" cy="60.0" r="2.6" fill="#2ca02c"/>
+<path d="M65.0,263.7 L123.7,260.1 L182.4,257.9 L241.1,252.5 L299.9,246.0 L358.6,221.9" fill="none" stroke="#ff7f0e" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="65.0" cy="263.7" r="2.6" fill="#ff7f0e"/>
+<circle cx="123.7" cy="260.1" r="2.6" fill="#ff7f0e"/>
+<circle cx="182.4" cy="257.9" r="2.6" fill="#ff7f0e"/>
+<circle cx="241.1" cy="252.5" r="2.6" fill="#ff7f0e"/>
+<circle cx="299.9" cy="246.0" r="2.6" fill="#ff7f0e"/>
+<circle cx="358.6" cy="221.9" r="2.6" fill="#ff7f0e"/>
+<path d="M65.0,263.3 L123.7,259.2 L182.4,257.0 L241.1,251.2 L299.9,237.8 L358.6,217.0" fill="none" stroke="#d62728" stroke-width="1.8"/>
+<circle cx="65.0" cy="263.3" r="2.6" fill="#d62728"/>
+<circle cx="123.7" cy="259.2" r="2.6" fill="#d62728"/>
+<circle cx="182.4" cy="257.0" r="2.6" fill="#d62728"/>
+<circle cx="241.1" cy="251.2" r="2.6" fill="#d62728"/>
+<circle cx="299.9" cy="237.8" r="2.6" fill="#d62728"/>
+<circle cx="358.6" cy="217.0" r="2.6" fill="#d62728"/>
+<path d="M65.0,263.3 L123.7,259.3 L182.4,256.4 L241.1,251.5 L299.9,237.8 L358.6,143.3" fill="none" stroke="#9467bd" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="65.0" cy="263.3" r="2.6" fill="#9467bd"/>
+<circle cx="123.7" cy="259.3" r="2.6" fill="#9467bd"/>
+<circle cx="182.4" cy="256.4" r="2.6" fill="#9467bd"/>
+<circle cx="241.1" cy="251.5" r="2.6" fill="#9467bd"/>
+<circle cx="299.9" cy="237.8" r="2.6" fill="#9467bd"/>
+<circle cx="358.6" cy="143.3" r="2.6" fill="#9467bd"/>
+<path d="M65.0,251.8 L123.7,249.8 L182.4,245.8 L241.1,238.7 L299.9,224.1 L358.6,60.0" fill="none" stroke="#8c564b" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="65.0" cy="251.8" r="2.6" fill="#8c564b"/>
+<circle cx="123.7" cy="249.8" r="2.6" fill="#8c564b"/>
+<circle cx="182.4" cy="245.8" r="2.6" fill="#8c564b"/>
+<circle cx="241.1" cy="238.7" r="2.6" fill="#8c564b"/>
+<circle cx="299.9" cy="224.1" r="2.6" fill="#8c564b"/>
+<circle cx="358.6" cy="60.0" r="2.6" fill="#8c564b"/>
+<line x1="71.0" y1="69.0" x2="85.0" y2="69.0" stroke="#1f77b4" stroke-width="2"/>
+<text class="leg" x="89.0" y="72.0">ReD_faultfree</text>
+<line x1="71.0" y1="81.0" x2="85.0" y2="81.0" stroke="#2ca02c" stroke-width="2"/>
+<text class="leg" x="89.0" y="84.0">ReD_DeFT_4f</text>
+<line x1="71.0" y1="93.0" x2="85.0" y2="93.0" stroke="#ff7f0e" stroke-width="2" stroke-dasharray="4,2"/>
+<text class="leg" x="89.0" y="96.0">ReD_Dis_4f</text>
+<line x1="71.0" y1="105.0" x2="85.0" y2="105.0" stroke="#d62728" stroke-width="2"/>
+<text class="leg" x="89.0" y="108.0">ReD_DeFT_8f</text>
+<line x1="71.0" y1="117.0" x2="85.0" y2="117.0" stroke="#9467bd" stroke-width="2" stroke-dasharray="4,2"/>
+<text class="leg" x="89.0" y="120.0">ReD_Dis_8f</text>
+<line x1="71.0" y1="129.0" x2="85.0" y2="129.0" stroke="#8c564b" stroke-width="2" stroke-dasharray="4,2"/>
+<text class="leg" x="89.0" y="132.0">DeFT_Ran_8f</text>
+<rect x="555.0" y="60.0" width="411.0" height="215.0" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text class="ptitle" x="760.5" y="51.0" text-anchor="middle">(b) Chiplet HL Faults (4 &amp; 8 Faults)</text>
+<line x1="555.0" y1="275.0" x2="966.0" y2="275.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="550.0" y="278.0" text-anchor="end">25</text>
+<line x1="555.0" y1="221.2" x2="966.0" y2="221.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="550.0" y="224.2" text-anchor="end">56</text>
+<line x1="555.0" y1="167.5" x2="966.0" y2="167.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="550.0" y="170.5" text-anchor="end">88</text>
+<line x1="555.0" y1="113.8" x2="966.0" y2="113.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="550.0" y="116.8" text-anchor="end">119</text>
+<line x1="555.0" y1="60.0" x2="966.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="550.0" y="63.0" text-anchor="end">150</text>
+<line x1="555.0" y1="60.0" x2="555.0" y2="275.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="555.0" y="287.0" text-anchor="middle">0.002</text>
+<line x1="657.8" y1="60.0" x2="657.8" y2="275.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="657.8" y="287.0" text-anchor="middle">0.0055</text>
+<line x1="760.5" y1="60.0" x2="760.5" y2="275.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="760.5" y="287.0" text-anchor="middle">0.009</text>
+<line x1="863.2" y1="60.0" x2="863.2" y2="275.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="863.2" y="287.0" text-anchor="middle">0.0125</text>
+<line x1="966.0" y1="60.0" x2="966.0" y2="275.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="966.0" y="287.0" text-anchor="middle">0.016</text>
+<text class="axis" x="760.5" y="302.0" text-anchor="middle">Packet Injection Rate</text>
+<text class="axis" x="518.0" y="167.5" text-anchor="middle" transform="rotate(-90 518.0,167.5)">Avg Latency (cycles)</text>
+<path d="M555.0,264.0 L613.7,260.8 L672.4,258.9 L731.1,255.1 L789.9,251.0 L848.6,244.9 L907.3,219.9 L966.0,132.2" fill="none" stroke="#1f77b4" stroke-width="1.8"/>
+<circle cx="555.0" cy="264.0" r="2.6" fill="#1f77b4"/>
+<circle cx="613.7" cy="260.8" r="2.6" fill="#1f77b4"/>
+<circle cx="672.4" cy="258.9" r="2.6" fill="#1f77b4"/>
+<circle cx="731.1" cy="255.1" r="2.6" fill="#1f77b4"/>
+<circle cx="789.9" cy="251.0" r="2.6" fill="#1f77b4"/>
+<circle cx="848.6" cy="244.9" r="2.6" fill="#1f77b4"/>
+<circle cx="907.3" cy="219.9" r="2.6" fill="#1f77b4"/>
+<circle cx="966.0" cy="132.2" r="2.6" fill="#1f77b4"/>
+<path d="M555.0,264.1 L613.7,260.4 L672.4,258.0 L731.1,252.7 L789.9,242.3 L848.6,220.1" fill="none" stroke="#2ca02c" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="555.0" cy="264.1" r="2.6" fill="#2ca02c"/>
+<circle cx="613.7" cy="260.4" r="2.6" fill="#2ca02c"/>
+<circle cx="672.4" cy="258.0" r="2.6" fill="#2ca02c"/>
+<circle cx="731.1" cy="252.7" r="2.6" fill="#2ca02c"/>
+<circle cx="789.9" cy="242.3" r="2.6" fill="#2ca02c"/>
+<circle cx="848.6" cy="220.1" r="2.6" fill="#2ca02c"/>
+<path d="M555.0,264.1 L613.7,260.2 L672.4,257.8 L731.1,253.4 L789.9,242.9 L848.6,220.4" fill="none" stroke="#ff7f0e" stroke-width="1.8"/>
+<circle cx="555.0" cy="264.1" r="2.6" fill="#ff7f0e"/>
+<circle cx="613.7" cy="260.2" r="2.6" fill="#ff7f0e"/>
+<circle cx="672.4" cy="257.8" r="2.6" fill="#ff7f0e"/>
+<circle cx="731.1" cy="253.4" r="2.6" fill="#ff7f0e"/>
+<circle cx="789.9" cy="242.9" r="2.6" fill="#ff7f0e"/>
+<circle cx="848.6" cy="220.4" r="2.6" fill="#ff7f0e"/>
+<path d="M555.0,263.1 L613.7,258.9 L672.4,257.1 L731.1,250.9 L789.9,241.5 L848.6,177.3" fill="none" stroke="#d62728" stroke-width="1.8"/>
+<circle cx="555.0" cy="263.1" r="2.6" fill="#d62728"/>
+<circle cx="613.7" cy="258.9" r="2.6" fill="#d62728"/>
+<circle cx="672.4" cy="257.1" r="2.6" fill="#d62728"/>
+<circle cx="731.1" cy="250.9" r="2.6" fill="#d62728"/>
+<circle cx="789.9" cy="241.5" r="2.6" fill="#d62728"/>
+<circle cx="848.6" cy="177.3" r="2.6" fill="#d62728"/>
+<line x1="561.0" y1="69.0" x2="575.0" y2="69.0" stroke="#1f77b4" stroke-width="2"/>
+<text class="leg" x="579.0" y="72.0">ReD_XY_0f</text>
+<line x1="561.0" y1="81.0" x2="575.0" y2="81.0" stroke="#2ca02c" stroke-width="2" stroke-dasharray="4,2"/>
+<text class="leg" x="579.0" y="84.0">ReD_Adapt_0f</text>
+<line x1="561.0" y1="93.0" x2="575.0" y2="93.0" stroke="#ff7f0e" stroke-width="2"/>
+<text class="leg" x="579.0" y="96.0">ReD_Adapt_4f</text>
+<line x1="561.0" y1="105.0" x2="575.0" y2="105.0" stroke="#d62728" stroke-width="2"/>
+<text class="leg" x="579.0" y="108.0">ReD_Adapt_8f</text>
+<rect x="65.0" y="345.0" width="411.0" height="215.0" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text class="ptitle" x="270.5" y="336.0" text-anchor="middle">(c) Interposer HL Faults (4 Faults)</text>
+<line x1="65.0" y1="560.0" x2="476.0" y2="560.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="563.0" text-anchor="end">25</text>
+<line x1="65.0" y1="506.2" x2="476.0" y2="506.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="509.2" text-anchor="end">56</text>
+<line x1="65.0" y1="452.5" x2="476.0" y2="452.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="455.5" text-anchor="end">88</text>
+<line x1="65.0" y1="398.8" x2="476.0" y2="398.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="401.8" text-anchor="end">119</text>
+<line x1="65.0" y1="345.0" x2="476.0" y2="345.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="348.0" text-anchor="end">150</text>
+<line x1="65.0" y1="345.0" x2="65.0" y2="560.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="65.0" y="572.0" text-anchor="middle">0.002</text>
+<line x1="167.8" y1="345.0" x2="167.8" y2="560.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="167.8" y="572.0" text-anchor="middle">0.0055</text>
+<line x1="270.5" y1="345.0" x2="270.5" y2="560.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="270.5" y="572.0" text-anchor="middle">0.009</text>
+<line x1="373.2" y1="345.0" x2="373.2" y2="560.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="373.2" y="572.0" text-anchor="middle">0.0125</text>
+<line x1="476.0" y1="345.0" x2="476.0" y2="560.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="476.0" y="572.0" text-anchor="middle">0.016</text>
+<text class="axis" x="270.5" y="587.0" text-anchor="middle">Packet Injection Rate</text>
+<text class="axis" x="28.0" y="452.5" text-anchor="middle" transform="rotate(-90 28.0,452.5)">Avg Latency (cycles)</text>
+<path d="M65.0,549.0 L123.7,545.8 L182.4,543.9 L241.1,540.1 L299.9,536.0 L358.6,529.9 L417.3,504.9 L476.0,417.2" fill="none" stroke="#1f77b4" stroke-width="1.8"/>
+<circle cx="65.0" cy="549.0" r="2.6" fill="#1f77b4"/>
+<circle cx="123.7" cy="545.8" r="2.6" fill="#1f77b4"/>
+<circle cx="182.4" cy="543.9" r="2.6" fill="#1f77b4"/>
+<circle cx="241.1" cy="540.1" r="2.6" fill="#1f77b4"/>
+<circle cx="299.9" cy="536.0" r="2.6" fill="#1f77b4"/>
+<circle cx="358.6" cy="529.9" r="2.6" fill="#1f77b4"/>
+<circle cx="417.3" cy="504.9" r="2.6" fill="#1f77b4"/>
+<circle cx="476.0" cy="417.2" r="2.6" fill="#1f77b4"/>
+<path d="M65.0,549.1 L123.7,545.4 L182.4,543.0 L241.1,537.7 L299.9,527.3 L358.6,505.1" fill="none" stroke="#2ca02c" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="65.0" cy="549.1" r="2.6" fill="#2ca02c"/>
+<circle cx="123.7" cy="545.4" r="2.6" fill="#2ca02c"/>
+<circle cx="182.4" cy="543.0" r="2.6" fill="#2ca02c"/>
+<circle cx="241.1" cy="537.7" r="2.6" fill="#2ca02c"/>
+<circle cx="299.9" cy="527.3" r="2.6" fill="#2ca02c"/>
+<circle cx="358.6" cy="505.1" r="2.6" fill="#2ca02c"/>
+<path d="M65.0,546.4 L123.7,541.7 L182.4,536.3 L241.1,521.1" fill="none" stroke="#d62728" stroke-width="1.8"/>
+<circle cx="65.0" cy="546.4" r="2.6" fill="#d62728"/>
+<circle cx="123.7" cy="541.7" r="2.6" fill="#d62728"/>
+<circle cx="182.4" cy="536.3" r="2.6" fill="#d62728"/>
+<circle cx="241.1" cy="521.1" r="2.6" fill="#d62728"/>
+<line x1="71.0" y1="354.0" x2="85.0" y2="354.0" stroke="#1f77b4" stroke-width="2"/>
+<text class="leg" x="89.0" y="357.0">ReD_XY_0f</text>
+<line x1="71.0" y1="366.0" x2="85.0" y2="366.0" stroke="#2ca02c" stroke-width="2" stroke-dasharray="4,2"/>
+<text class="leg" x="89.0" y="369.0">ReD_Adapt_0f</text>
+<line x1="71.0" y1="378.0" x2="85.0" y2="378.0" stroke="#d62728" stroke-width="2"/>
+<text class="leg" x="89.0" y="381.0">ReD_Adapt_4f</text>
+<rect x="555.0" y="345.0" width="411.0" height="215.0" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text class="ptitle" x="760.5" y="336.0" text-anchor="middle">(d) Combined Faults (VL + Chiplet HL + Interposer HL)</text>
+<line x1="555.0" y1="560.0" x2="966.0" y2="560.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="550.0" y="563.0" text-anchor="end">25</text>
+<line x1="555.0" y1="506.2" x2="966.0" y2="506.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="550.0" y="509.2" text-anchor="end">56</text>
+<line x1="555.0" y1="452.5" x2="966.0" y2="452.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="550.0" y="455.5" text-anchor="end">88</text>
+<line x1="555.0" y1="398.8" x2="966.0" y2="398.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="550.0" y="401.8" text-anchor="end">119</text>
+<line x1="555.0" y1="345.0" x2="966.0" y2="345.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="550.0" y="348.0" text-anchor="end">150</text>
+<line x1="555.0" y1="345.0" x2="555.0" y2="560.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="555.0" y="572.0" text-anchor="middle">0.002</text>
+<line x1="657.8" y1="345.0" x2="657.8" y2="560.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="657.8" y="572.0" text-anchor="middle">0.0055</text>
+<line x1="760.5" y1="345.0" x2="760.5" y2="560.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="760.5" y="572.0" text-anchor="middle">0.009</text>
+<line x1="863.2" y1="345.0" x2="863.2" y2="560.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="863.2" y="572.0" text-anchor="middle">0.0125</text>
+<line x1="966.0" y1="345.0" x2="966.0" y2="560.0" stroke="#efefef" stroke-width="0.8"/>
+<text class="tick" x="966.0" y="572.0" text-anchor="middle">0.016</text>
+<text class="axis" x="760.5" y="587.0" text-anchor="middle">Packet Injection Rate</text>
+<text class="axis" x="518.0" y="452.5" text-anchor="middle" transform="rotate(-90 518.0,452.5)">Avg Latency (cycles)</text>
+<path d="M555.0,549.0 L613.7,545.8 L672.4,543.9 L731.1,540.1 L789.9,536.0 L848.6,529.9 L907.3,504.9 L966.0,417.2" fill="none" stroke="#1f77b4" stroke-width="1.8"/>
+<circle cx="555.0" cy="549.0" r="2.6" fill="#1f77b4"/>
+<circle cx="613.7" cy="545.8" r="2.6" fill="#1f77b4"/>
+<circle cx="672.4" cy="543.9" r="2.6" fill="#1f77b4"/>
+<circle cx="731.1" cy="540.1" r="2.6" fill="#1f77b4"/>
+<circle cx="789.9" cy="536.0" r="2.6" fill="#1f77b4"/>
+<circle cx="848.6" cy="529.9" r="2.6" fill="#1f77b4"/>
+<circle cx="907.3" cy="504.9" r="2.6" fill="#1f77b4"/>
+<circle cx="966.0" cy="417.2" r="2.6" fill="#1f77b4"/>
+<path d="M555.0,549.1 L613.7,545.4 L672.4,543.0 L731.1,537.7 L789.9,527.3 L848.6,505.1" fill="none" stroke="#2ca02c" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="555.0" cy="549.1" r="2.6" fill="#2ca02c"/>
+<circle cx="613.7" cy="545.4" r="2.6" fill="#2ca02c"/>
+<circle cx="672.4" cy="543.0" r="2.6" fill="#2ca02c"/>
+<circle cx="731.1" cy="537.7" r="2.6" fill="#2ca02c"/>
+<circle cx="789.9" cy="527.3" r="2.6" fill="#2ca02c"/>
+<circle cx="848.6" cy="505.1" r="2.6" fill="#2ca02c"/>
+<path d="M555.0,548.1 L613.7,543.1 L672.4,538.4 L731.1,531.3 L789.9,442.7" fill="none" stroke="#ff7f0e" stroke-width="1.8"/>
+<circle cx="555.0" cy="548.1" r="2.6" fill="#ff7f0e"/>
+<circle cx="613.7" cy="543.1" r="2.6" fill="#ff7f0e"/>
+<circle cx="672.4" cy="538.4" r="2.6" fill="#ff7f0e"/>
+<circle cx="731.1" cy="531.3" r="2.6" fill="#ff7f0e"/>
+<circle cx="789.9" cy="442.7" r="2.6" fill="#ff7f0e"/>
+<path d="M555.0,545.0 L613.7,537.4 L672.4,532.6 L731.1,504.8" fill="none" stroke="#d62728" stroke-width="1.8"/>
+<circle cx="555.0" cy="545.0" r="2.6" fill="#d62728"/>
+<circle cx="613.7" cy="537.4" r="2.6" fill="#d62728"/>
+<circle cx="672.4" cy="532.6" r="2.6" fill="#d62728"/>
+<circle cx="731.1" cy="504.8" r="2.6" fill="#d62728"/>
+<line x1="561.0" y1="354.0" x2="575.0" y2="354.0" stroke="#1f77b4" stroke-width="2"/>
+<text class="leg" x="579.0" y="357.0">ReD_XY_0f</text>
+<line x1="561.0" y1="366.0" x2="575.0" y2="366.0" stroke="#2ca02c" stroke-width="2" stroke-dasharray="4,2"/>
+<text class="leg" x="579.0" y="369.0">ReD_Adapt_0f</text>
+<line x1="561.0" y1="378.0" x2="575.0" y2="378.0" stroke="#ff7f0e" stroke-width="2"/>
+<text class="leg" x="579.0" y="381.0">ReD_Adapt_4f</text>
+<line x1="561.0" y1="390.0" x2="575.0" y2="390.0" stroke="#d62728" stroke-width="2"/>
+<text class="leg" x="579.0" y="393.0">ReD_Adapt_8f</text>
+</svg>

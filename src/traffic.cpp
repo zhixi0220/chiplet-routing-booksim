@@ -191,6 +191,34 @@ TrafficPattern * TrafficPattern::New(string const & pattern, int nodes,
       rates.resize(hotspots.size(), 1);
     }
     result = new HotSpotTrafficPattern(nodes, hotspots, rates);
+  } else if(pattern_name == "uniform_noself") {
+    result = new UniformNoSelfTrafficPattern(nodes);
+  } else if(pattern_name == "localized_chiplet") {
+    string s = param_str;
+    if(!s.empty() && s[0] != '{') s = "{" + s + "}";
+    vector<string> p = tokenize_str(s);
+    int npc = (p.size() >= 1) ? atoi(p[0].c_str()) : 16;
+    int lpct = (p.size() >= 2) ? atoi(p[1].c_str()) : 40;
+    result = new LocalizedChipletTrafficPattern(nodes, npc, lpct);
+  } else if(pattern_name == "hotspot_pct") {
+    string s = param_str;
+    // Wrap in outer {} so "{h1,h2,h3},pct" splits into two top-level elements: "{h1,h2,h3}" and "pct"
+    s = "{" + s + "}";
+    vector<string> p = tokenize_str(s);
+    vector<int> hotspots = tokenize_int(p[0]);
+    int pct_each = (p.size() >= 2) ? atoi(p[1].c_str()) : 10;
+    result = new HotSpotPctTrafficPattern(nodes, hotspots, pct_each);
+  } else if(pattern_name == "scada") {
+    string s = param_str;
+    if(!s.empty() && s[0] != '{') s = "{" + s + "}";
+    vector<string> p = tokenize_str(s);
+    string mode = (p.size() >= 1) ? p[0] : "uniform";
+    int lx = (p.size() >= 2) ? atoi(p[1].c_str()) : (config ? config->GetInt("scada_lx") : 4);
+    int ly = (p.size() >= 3) ? atoi(p[2].c_str()) : (config ? config->GetInt("scada_ly") : 4);
+    int lz = (p.size() >= 4) ? atoi(p[3].c_str()) : (config ? config->GetInt("scada_lz") : 4);
+    int m  = (p.size() >= 5) ? atoi(p[4].c_str()) : (config ? config->GetInt("scada_m") : 4);
+    int hpct = (p.size() >= 6) ? atoi(p[5].c_str()) : 10;
+    result = new Scada3DTrafficPattern(nodes, mode, lx, ly, lz, m, hpct);
   } else {
     cout << "Error: Unknown traffic pattern: " << pattern << endl;
     exit(-1);
@@ -523,4 +551,133 @@ int HotSpotTrafficPattern::dest(int source)
   }
   assert(_rates.back() > pct);
   return _hotspots.back();
+}
+
+UniformNoSelfTrafficPattern::UniformNoSelfTrafficPattern(int nodes)
+  : RandomTrafficPattern(nodes)
+{}
+
+int UniformNoSelfTrafficPattern::dest(int source)
+{
+  if(_nodes <= 1) return 0;
+  int d = RandomInt(_nodes - 2);
+  if(d >= source) ++d;
+  return d;
+}
+
+LocalizedChipletTrafficPattern::LocalizedChipletTrafficPattern(int nodes, int nodes_per_chiplet, int local_pct)
+  : RandomTrafficPattern(nodes), _nodes_per_chiplet(nodes_per_chiplet), _local_pct(local_pct)
+{
+  assert(_nodes_per_chiplet > 1 && (_nodes % _nodes_per_chiplet) == 0);
+}
+
+int LocalizedChipletTrafficPattern::dest(int source)
+{
+  int num_chiplets = _nodes / _nodes_per_chiplet;
+  int src_chip = source / _nodes_per_chiplet;
+  int src_local = source % _nodes_per_chiplet;
+  int r = RandomInt(99);
+  if(num_chiplets == 1 || r < _local_pct) {
+    int dl = RandomInt(_nodes_per_chiplet - 2);
+    if(dl >= src_local) ++dl;
+    return src_chip * _nodes_per_chiplet + dl;
+  } else {
+    int dc = RandomInt(num_chiplets - 2);
+    if(dc >= src_chip) ++dc;
+    int dl = RandomInt(_nodes_per_chiplet - 1);
+    return dc * _nodes_per_chiplet + dl;
+  }
+}
+
+HotSpotPctTrafficPattern::HotSpotPctTrafficPattern(int nodes, vector<int> hotspots, int pct_each)
+  : TrafficPattern(nodes), _hotspots(hotspots), _pct_each(pct_each)
+{
+  assert(!_hotspots.empty());
+}
+
+int HotSpotPctTrafficPattern::dest(int source)
+{
+  int r = RandomInt(99);
+  int acc = 0;
+  for(size_t i = 0; i < _hotspots.size(); ++i) {
+    acc += _pct_each;
+    if(r < acc) {
+      int h = _hotspots[i];
+      if(h != source || _nodes <= 1) return h;
+      break;
+    }
+  }
+  int d = RandomInt(_nodes - 2);
+  if(d >= source) ++d;
+  return d;
+}
+
+Scada3DTrafficPattern::Scada3DTrafficPattern(int nodes, string const & mode,
+                                             int lx, int ly, int lz, int m, int hotspot_pct)
+  : TrafficPattern(nodes), _mode(mode), _lx(lx), _ly(ly), _lz(lz), _m(m), _hotspot_pct(hotspot_pct)
+{
+  // Place hotspot region at the central chiplet (all m*m cores in center chiplet)
+  // so 3D TSV & inter-chiplet congestion is stressed without artificial single-PE ejection saturation
+  int cx = _lx / 2;
+  int cy = _ly / 2;
+  int cz = _lz / 2;
+  int base = ((cz * _ly + cy) * _lx + cx) * (_m * _m);
+  for(int loc = 0; loc < _m * _m; ++loc) {
+    _hotspots.push_back(base + loc);
+  }
+}
+
+int Scada3DTrafficPattern::dest(int source)
+{
+  int npc = _m * _m;
+  int chip = source / npc;
+  int loc = source % npc;
+  int m_s = loc % _m;
+  int n_s = loc / _m;
+  int X = chip % _lx;
+  int Y = (chip / _lx) % _ly;
+  int Z = chip / (_lx * _ly);
+
+  int dst = source;
+  if(_mode == "uniform" || _mode == "random") {
+    int d = RandomInt(_nodes - 2);
+    if(d >= source) ++d;
+    return d;
+  } else if(_mode == "hotspot") {
+    int r = RandomInt(99);
+    if(r < _hotspot_pct) {
+      dst = _hotspots[RandomInt((int)_hotspots.size() - 1)];
+    } else {
+      int d = RandomInt(_nodes - 2);
+      if(d >= source) ++d;
+      return d;
+    }
+  } else if(_mode == "reverse") {
+    int Xd = _lx - 1 - X;
+    int Yd = _ly - 1 - Y;
+    int Zd = _lz - 1 - Z;
+    int md = _m - 1 - m_s;
+    int nd = _m - 1 - n_s;
+    dst = ((Zd * _ly + Yd) * _lx + Xd) * npc + nd * _m + md;
+  } else if(_mode == "transpose") {
+    // 3D cyclic transpose: (X, Y, Z; m, n) -> (Y, Z, X; n, m)
+    int Xd = Y % _lx;
+    int Yd = Z % _ly;
+    int Zd = X % _lz;
+    int md = n_s;
+    int nd = m_s;
+    dst = ((Zd * _ly + Yd) * _lx + Xd) * npc + nd * _m + md;
+  } else if(_mode == "rotation") {
+    // Bit-rotation generalized cleanly to arbitrary N:
+    // For N = 2^B, (source * 2) % (N - 1) is exact 1-bit cyclic left rotation
+    if(source == _nodes - 1) {
+      dst = 0;
+    } else {
+      dst = (source * 2) % (_nodes - 1);
+    }
+  }
+  if(dst == source) {
+    dst = (source + 1) % _nodes;
+  }
+  return dst;
 }

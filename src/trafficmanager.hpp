@@ -237,6 +237,11 @@ protected:
   set<int> _packets_to_watch;
 
   bool _print_csv_results;
+  bool _report_tail_latency;
+  bool _report_vc_util;
+  bool _report_hop_energy;
+  vector<vector<int> > _plat_samples;
+  vector<double> _overall_p99_plat;
 
   //flits to watch
   ostream * _stats_out;

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330">
+<style>text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #222; }.title { font-size: 15px; font-weight: bold; }.ptitle { font-size: 12px; font-weight: bold; }.axis { font-size: 10px; fill: #444; }.tick { font-size: 9px; fill: #555; }.leg { font-size: 9.5px; }</style>
+<rect width="760" height="330" fill="#ffffff"/>
+<text class="title" x="380.0" y="22" text-anchor="middle">ScaDA-Rou Fig. 7 (BookSim Workload Proxy): Latency (us) Across 10 PARSEC Proxies</text>
+<rect x="65.0" y="60.0" width="666.0" height="203.0" fill="#fafafa" stroke="#ccc"/>
+<text class="ptitle" x="398.0" y="49.0" text-anchor="middle">4x4x4(4x4) Real-Application Proxy Latency</text>
+<line x1="65.0" y1="263.0" x2="731.0" y2="263.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="266.0" text-anchor="end">0</text>
+<line x1="65.0" y1="212.2" x2="731.0" y2="212.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="215.2" text-anchor="end">0.00578</text>
+<line x1="65.0" y1="161.5" x2="731.0" y2="161.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="164.5" text-anchor="end">0.0116</text>
+<line x1="65.0" y1="110.8" x2="731.0" y2="110.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="113.8" text-anchor="end">0.0173</text>
+<line x1="65.0" y1="60.0" x2="731.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="60.0" y="63.0" text-anchor="end">0.0231</text>
+<text class="axis" x="28.0" y="161.5" text-anchor="middle" transform="rotate(-90 28.0,161.5)">Latency (us)</text>
+<rect x="72.3" y="102.0" width="25.4" height="161.0" fill="#1f77b4" opacity="0.88"/>
+<rect x="98.3" y="103.9" width="25.4" height="159.1" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="98.3" y="273.0" text-anchor="end" transform="rotate(-35 98.3,273.0)">blackscholes</text>
+<rect x="138.9" y="102.0" width="25.4" height="161.0" fill="#1f77b4" opacity="0.88"/>
+<rect x="164.9" y="100.0" width="25.4" height="163.0" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="164.9" y="273.0" text-anchor="end" transform="rotate(-35 164.9,273.0)">fluidanimate</text>
+<rect x="205.5" y="98.8" width="25.4" height="164.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="231.5" y="94.0" width="25.4" height="169.0" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="231.5" y="273.0" text-anchor="end" transform="rotate(-35 231.5,273.0)">canneal</text>
+<rect x="272.1" y="102.6" width="25.4" height="160.4" fill="#1f77b4" opacity="0.88"/>
+<rect x="298.1" y="103.7" width="25.4" height="159.3" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="298.1" y="273.0" text-anchor="end" transform="rotate(-35 298.1,273.0)">dedup</text>
+<rect x="338.7" y="125.4" width="25.4" height="137.6" fill="#1f77b4" opacity="0.88"/>
+<rect x="364.7" y="125.3" width="25.4" height="137.7" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="364.7" y="273.0" text-anchor="end" transform="rotate(-35 364.7,273.0)">ferret</text>
+<rect x="405.3" y="104.0" width="25.4" height="159.0" fill="#1f77b4" opacity="0.88"/>
+<rect x="431.3" y="105.6" width="25.4" height="157.4" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="431.3" y="273.0" text-anchor="end" transform="rotate(-35 431.3,273.0)">swaptions</text>
+<rect x="471.9" y="100.0" width="25.4" height="163.0" fill="#1f77b4" opacity="0.88"/>
+<rect x="497.9" y="97.1" width="25.4" height="165.9" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="497.9" y="273.0" text-anchor="end" transform="rotate(-35 497.9,273.0)">vips</text>
+<rect x="538.5" y="101.2" width="25.4" height="161.8" fill="#1f77b4" opacity="0.88"/>
+<rect x="564.5" y="100.8" width="25.4" height="162.2" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="564.5" y="273.0" text-anchor="end" transform="rotate(-35 564.5,273.0)">x264</text>
+<rect x="605.1" y="104.8" width="25.4" height="158.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="631.1" y="104.4" width="25.4" height="158.6" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="631.1" y="273.0" text-anchor="end" transform="rotate(-35 631.1,273.0)">bodytrack</text>
+<rect x="671.7" y="96.8" width="25.4" height="166.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="697.7" y="91.0" width="25.4" height="172.0" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="697.7" y="273.0" text-anchor="end" transform="rotate(-35 697.7,273.0)">streamcluster</text>
+<rect x="71.0" y="64.0" width="8" height="8" fill="#1f77b4"/>
+<text class="leg" x="82.0" y="71.0">ScaDA-Rou</text>
+<rect x="404.0" y="64.0" width="8" height="8" fill="#d62728"/>
+<text class="leg" x="415.0" y="71.0">DoR</text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="340" viewBox="0 0 980 340">
+<style>text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #222; }.title { font-size: 15px; font-weight: bold; }.ptitle { font-size: 12px; font-weight: bold; }.axis { font-size: 10px; fill: #444; }.tick { font-size: 9px; fill: #555; }.leg { font-size: 9.5px; }</style>
+<rect width="980" height="340" fill="#ffffff"/>
+<text class="title" x="490.0" y="22" text-anchor="middle">DeFT Fig. 6 &amp; ReD Fig. 12 (BookSim Workload Proxy): Latency Improvement (%)</text>
+<rect x="60.0" y="60.0" width="411.0" height="213.0" fill="#fafafa" stroke="#ccc"/>
+<text class="ptitle" x="265.5" y="49.0" text-anchor="middle">Single-App Proxy</text>
+<line x1="60.0" y1="273.0" x2="471.0" y2="273.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="276.0" text-anchor="end">-5</text>
+<line x1="60.0" y1="219.8" x2="471.0" y2="219.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="222.8" text-anchor="end">8.25</text>
+<line x1="60.0" y1="166.5" x2="471.0" y2="166.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="169.5" text-anchor="end">22</text>
+<line x1="60.0" y1="113.2" x2="471.0" y2="113.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="116.2" text-anchor="end">35</text>
+<line x1="60.0" y1="60.0" x2="471.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="55.0" y="63.0" text-anchor="end">48</text>
+<text class="axis" x="23.0" y="166.5" text-anchor="middle" transform="rotate(-90 23.0,166.5)">Latency Improvement (%)</text>
+<rect x="65.7" y="244.6" width="12.8" height="8.3" fill="#1f77b4" opacity="0.88"/>
+<rect x="79.0" y="244.1" width="12.8" height="8.8" fill="#d62728" opacity="0.88"/>
+<rect x="92.4" y="209.5" width="12.8" height="43.4" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="85.7" y="283.0" text-anchor="end" transform="rotate(-35 85.7,283.0)">FA</text>
+<rect x="117.0" y="245.6" width="12.8" height="7.4" fill="#1f77b4" opacity="0.88"/>
+<rect x="130.4" y="243.9" width="12.8" height="9.0" fill="#d62728" opacity="0.88"/>
+<rect x="143.7" y="204.5" width="12.8" height="48.4" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="137.1" y="283.0" text-anchor="end" transform="rotate(-35 137.1,283.0)">FL</text>
+<rect x="168.4" y="245.4" width="12.8" height="7.6" fill="#1f77b4" opacity="0.88"/>
+<rect x="181.8" y="244.5" width="12.8" height="8.4" fill="#d62728" opacity="0.88"/>
+<rect x="195.1" y="196.4" width="12.8" height="56.5" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="188.4" y="283.0" text-anchor="end" transform="rotate(-35 188.4,283.0)">CA</text>
+<rect x="219.8" y="244.7" width="12.8" height="8.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="233.1" y="243.6" width="12.8" height="9.3" fill="#d62728" opacity="0.88"/>
+<rect x="246.5" y="199.5" width="12.8" height="53.4" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="239.8" y="283.0" text-anchor="end" transform="rotate(-35 239.8,283.0)">DE</text>
+<rect x="271.2" y="244.5" width="12.8" height="8.4" fill="#1f77b4" opacity="0.88"/>
+<rect x="284.5" y="242.9" width="12.8" height="10.0" fill="#d62728" opacity="0.88"/>
+<rect x="297.9" y="194.6" width="12.8" height="58.3" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="291.2" y="283.0" text-anchor="end" transform="rotate(-35 291.2,283.0)">BO</text>
+<rect x="322.5" y="243.3" width="12.8" height="9.6" fill="#1f77b4" opacity="0.88"/>
+<rect x="335.9" y="242.9" width="12.8" height="10.0" fill="#d62728" opacity="0.88"/>
+<rect x="349.2" y="188.9" width="12.8" height="64.0" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="342.6" y="283.0" text-anchor="end" transform="rotate(-35 342.6,283.0)">BL</text>
+<rect x="373.9" y="243.2" width="12.8" height="9.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="387.3" y="243.4" width="12.8" height="9.5" fill="#d62728" opacity="0.88"/>
+<rect x="400.6" y="185.0" width="12.8" height="67.9" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="393.9" y="283.0" text-anchor="end" transform="rotate(-35 393.9,283.0)">SW</text>
+<rect x="425.3" y="238.8" width="12.8" height="14.1" fill="#1f77b4" opacity="0.88"/>
+<rect x="438.6" y="240.2" width="12.8" height="12.7" fill="#d62728" opacity="0.88"/>
+<rect x="452.0" y="180.9" width="12.8" height="72.0" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="445.3" y="283.0" text-anchor="end" transform="rotate(-35 445.3,283.0)">ST</text>
+<rect x="66.0" y="64.0" width="8" height="8" fill="#1f77b4"/>
+<text class="leg" x="77.0" y="71.0">vs MTR(1VC)</text>
+<rect x="203.0" y="64.0" width="8" height="8" fill="#d62728"/>
+<text class="leg" x="214.0" y="71.0">vs MTR(2VC)</text>
+<rect x="340.0" y="64.0" width="8" height="8" fill="#2ca02c"/>
+<text class="leg" x="351.0" y="71.0">vs RC(2VC)</text>
+<rect x="545.0" y="60.0" width="411.0" height="213.0" fill="#fafafa" stroke="#ccc"/>
+<text class="ptitle" x="750.5" y="49.0" text-anchor="middle">Dual-App Proxy</text>
+<line x1="545.0" y1="273.0" x2="956.0" y2="273.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="276.0" text-anchor="end">-5</text>
+<line x1="545.0" y1="219.8" x2="956.0" y2="219.8" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="222.8" text-anchor="end">8.25</text>
+<line x1="545.0" y1="166.5" x2="956.0" y2="166.5" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="169.5" text-anchor="end">22</text>
+<line x1="545.0" y1="113.2" x2="956.0" y2="113.2" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="116.2" text-anchor="end">35</text>
+<line x1="545.0" y1="60.0" x2="956.0" y2="60.0" stroke="#e5e5e5" stroke-width="0.8"/>
+<text class="tick" x="540.0" y="63.0" text-anchor="end">48</text>
+<text class="axis" x="508.0" y="166.5" text-anchor="middle" transform="rotate(-90 508.0,166.5)">Latency Improvement (%)</text>
+<rect x="550.7" y="243.5" width="12.8" height="9.4" fill="#1f77b4" opacity="0.88"/>
+<rect x="564.0" y="243.5" width="12.8" height="9.4" fill="#d62728" opacity="0.88"/>
+<rect x="577.4" y="199.3" width="12.8" height="53.6" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="570.7" y="283.0" text-anchor="end" transform="rotate(-35 570.7,283.0)">FA+FL</text>
+<rect x="602.0" y="243.9" width="12.8" height="9.0" fill="#1f77b4" opacity="0.88"/>
+<rect x="615.4" y="244.9" width="12.8" height="8.0" fill="#d62728" opacity="0.88"/>
+<rect x="628.7" y="193.9" width="12.8" height="59.0" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="622.1" y="283.0" text-anchor="end" transform="rotate(-35 622.1,283.0)">CA+FA</text>
+<rect x="653.4" y="239.5" width="12.8" height="13.4" fill="#1f77b4" opacity="0.88"/>
+<rect x="666.8" y="242.9" width="12.8" height="10.0" fill="#d62728" opacity="0.88"/>
+<rect x="680.1" y="181.6" width="12.8" height="71.3" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="673.4" y="283.0" text-anchor="end" transform="rotate(-35 673.4,283.0)">FL+DE</text>
+<rect x="704.8" y="223.5" width="12.8" height="29.4" fill="#1f77b4" opacity="0.88"/>
+<rect x="718.1" y="250.1" width="12.8" height="2.9" fill="#d62728" opacity="0.88"/>
+<rect x="731.5" y="168.1" width="12.8" height="84.8" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="724.8" y="283.0" text-anchor="end" transform="rotate(-35 724.8,283.0)">DE+FA</text>
+<rect x="756.2" y="184.9" width="12.8" height="68.0" fill="#1f77b4" opacity="0.88"/>
+<rect x="769.5" y="252.1" width="12.8" height="0.8" fill="#d62728" opacity="0.88"/>
+<rect x="782.9" y="128.8" width="12.8" height="124.1" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="776.2" y="283.0" text-anchor="end" transform="rotate(-35 776.2,283.0)">BO+CA</text>
+<rect x="807.5" y="60.0" width="12.8" height="192.9" fill="#1f77b4" opacity="0.88"/>
+<rect x="820.9" y="252.9" width="12.8" height="6.9" fill="#d62728" opacity="0.88"/>
+<rect x="834.2" y="60.0" width="12.8" height="192.9" fill="#2ca02c" opacity="0.88"/>
+<text class="tick" x="827.6" y="283.0" text-anchor="end" transform="rotate(-35 827.6,283.0)">BL+DE</text>
+<rect x="872.3" y="252.9" width="12.8" height="20.1" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="878.9" y="283.0" text-anchor="end" transform="rotate(-35 878.9,283.0)">SW+CA</text>
+<rect x="923.6" y="252.9" width="12.8" height="20.1" fill="#d62728" opacity="0.88"/>
+<text class="tick" x="930.3" y="283.0" text-anchor="end" transform="rotate(-35 930.3,283.0)">ST+FL</text>
+</svg>

@@ -1,0 +1,16 @@
+traffic,component,vc1_pct,vc2_pct,vc1_flits,vc2_flits
+Uniform,Interposer,50.6,49.4,17117,16712
+Uniform,Chiplet-1,51.32,48.68,5280,5008
+Uniform,Chiplet-2,52.74,47.26,5508,4936
+Uniform,Chiplet-3,54.34,45.66,5960,5008
+Uniform,Chiplet-4,54.48,45.52,5688,4752
+Localized,Interposer,50.06,49.94,13555,13522
+Localized,Chiplet-1,50.87,49.13,5312,5131
+Localized,Chiplet-2,51.27,48.73,5320,5056
+Localized,Chiplet-3,53.5,46.5,5728,4979
+Localized,Chiplet-4,51.58,48.42,5224,4904
+Hotspot,Interposer,49.37,50.63,16563,16989
+Hotspot,Chiplet-1,47.85,52.15,5184,5650
+Hotspot,Chiplet-2,49.83,50.17,5327,5363
+Hotspot,Chiplet-3,50.46,49.54,5664,5560
+Hotspot,Chiplet-4,60.78,39.22,5592,3608

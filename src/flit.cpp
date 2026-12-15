@@ -79,6 +79,11 @@ void Flit::Reset()
   pri = 0;
   intm =-1;
   ph = -1;
+  vn = -1;
+  inter2 = -1;
+  aux_state = 0;
+  is_golden = false;
+  msg_class = 0;
   data = 0;
 }  
 

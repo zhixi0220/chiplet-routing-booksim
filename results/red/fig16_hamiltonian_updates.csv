@@ -1,0 +1,17 @@
+domain,faulty_hls,hamiltonian_pct,hamiltonian_f_pct,hamiltonian_2f_pct
+chiplet,1,81.13,86.05,98.43
+chiplet,2,68.13,75.59,93.09
+chiplet,3,56.96,66.19,86.28
+chiplet,4,47.12,57.18,78.23
+chiplet,5,41.37,51.39,70.56
+chiplet,6,35.51,45.11,63.11
+chiplet,7,31.11,40.46,56.51
+chiplet,8,27.74,36.28,50.39
+interposer,1,78.74,85.89,98.79
+interposer,2,62.21,73.84,92.8
+interposer,3,51.16,64.36,85.36
+interposer,4,44.07,56.99,77.63
+interposer,5,36.76,50.01,69.3
+interposer,6,32.03,44.18,61.88
+interposer,7,28.7,39.93,55.62
+interposer,8,25.07,35.45,48.56

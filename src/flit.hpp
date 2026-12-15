@@ -77,6 +77,13 @@ public:
   // phase in multi-phase algorithms
   mutable int ph;
 
+  // Extended routing metadata for 2.5D/3D chiplet VN & Pitstop schemes
+  mutable int vn;
+  mutable int inter2;
+  mutable int aux_state;
+  mutable bool is_golden;
+  mutable int msg_class;
+
   // Fields for arbitrary data
   void* data ;
 

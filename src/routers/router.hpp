@@ -123,6 +123,12 @@ public:
 
   virtual int GetUsedCredit(int o) const = 0;
   virtual int GetBufferOccupancy(int i) const = 0;
+  virtual int GetFreeCreditForVC(int o, int vc) const { return 0; }
+  virtual int GetUsedCreditForVC(int o, int vc) const { return 0; }
+  virtual bool IsVCAvailable(int o, int vc) const { return true; }
+  virtual long long GetVCFlitCount(int vc) const { return 0; }
+  virtual long long GetTotalFlitCount() const { return 0; }
+  virtual void ResetVCFlitCounts() {}
 
 #ifdef TRACK_BUFFERS
   virtual int GetUsedCreditForClass(int output, int cl) const = 0;
