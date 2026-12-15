@@ -71,6 +71,9 @@ public:
   inline vector<int> const & GetActivity() const {
     return _active;
   }
+  inline int GetIdle() const {
+    return _idle;
+  }
 
   // Send flit 
   virtual void Send(Flit * flit);

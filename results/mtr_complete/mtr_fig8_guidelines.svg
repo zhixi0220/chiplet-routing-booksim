@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="346" viewBox="0 0 1260 346" style="background:#fff;font-family:sans-serif">
+<text x="630.0" y="26" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#111">MTR (ISCA 2018) Fig. 8 Design Guideline Justification in BookSim 2.0</text>
+<text x="228.0" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Fig. 8(a): Number of Boundary Routers</text>
+<rect x="56" y="84" width="344" height="208" fill="#fafafa" stroke="#ccc"/>
+<line x1="56" y1="292.0" x2="400" y2="292.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="50" y="295.5" text-anchor="end" font-size="9.5" fill="#555">0</text>
+<line x1="56" y1="240.0" x2="400" y2="240.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="50" y="243.5" text-anchor="end" font-size="9.5" fill="#555">50</text>
+<line x1="56" y1="188.0" x2="400" y2="188.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="50" y="191.5" text-anchor="end" font-size="9.5" fill="#555">100</text>
+<line x1="56" y1="136.0" x2="400" y2="136.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="50" y="139.5" text-anchor="end" font-size="9.5" fill="#555">150</text>
+<line x1="56" y1="84.0" x2="400" y2="84.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="50" y="87.5" text-anchor="end" font-size="9.5" fill="#555">200</text>
+<line x1="56.0" y1="84" x2="56.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="56.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0000</text>
+<line x1="142.0" y1="84" x2="142.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="142.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0049</text>
+<line x1="228.0" y1="84" x2="228.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="228.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0097</text>
+<line x1="314.0" y1="84" x2="314.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="314.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0146</text>
+<line x1="400.0" y1="84" x2="400.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="400.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0194</text>
+<text x="228.0" y="324" text-anchor="middle" font-size="10.5" fill="#333">Injection Rate (pkts/cycle/node)</text>
+<text x="15" y="188.0" text-anchor="middle" font-size="10.5" fill="#333" transform="rotate(-90 15 188.0)">Average Latency (cycles)</text>
+<path d="M64.9,256.0 L100.3,255.9 L135.7,253.7 L171.1,251.7 L206.5,245.1 L241.9,234.7 L277.4,123.5" fill="none" stroke="#111111" stroke-width="2"/>
+<circle cx="64.9" cy="256.0" r="2.6" fill="#111111"/>
+<circle cx="100.3" cy="255.9" r="2.6" fill="#111111"/>
+<circle cx="135.7" cy="253.7" r="2.6" fill="#111111"/>
+<circle cx="171.1" cy="251.7" r="2.6" fill="#111111"/>
+<circle cx="206.5" cy="245.1" r="2.6" fill="#111111"/>
+<circle cx="241.9" cy="234.7" r="2.6" fill="#111111"/>
+<circle cx="277.4" cy="123.5" r="2.6" fill="#111111"/>
+<line x1="64" y1="98" x2="78" y2="98" stroke="#111111" stroke-width="2"/>
+<text x="82" y="101.5" font-size="9.5" fill="#222">2-boundary</text>
+<path d="M64.9,258.4 L100.3,257.8 L135.7,257.0 L171.1,255.7 L206.5,252.9 L241.9,251.9 L277.4,250.0 L312.8,245.5 L348.2,242.4 L383.6,221.3" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="64.9" cy="258.4" r="2.6" fill="#d62728"/>
+<circle cx="100.3" cy="257.8" r="2.6" fill="#d62728"/>
+<circle cx="135.7" cy="257.0" r="2.6" fill="#d62728"/>
+<circle cx="171.1" cy="255.7" r="2.6" fill="#d62728"/>
+<circle cx="206.5" cy="252.9" r="2.6" fill="#d62728"/>
+<circle cx="241.9" cy="251.9" r="2.6" fill="#d62728"/>
+<circle cx="277.4" cy="250.0" r="2.6" fill="#d62728"/>
+<circle cx="312.8" cy="245.5" r="2.6" fill="#d62728"/>
+<circle cx="348.2" cy="242.4" r="2.6" fill="#d62728"/>
+<circle cx="383.6" cy="221.3" r="2.6" fill="#d62728"/>
+<line x1="64" y1="111" x2="78" y2="111" stroke="#d62728" stroke-width="2"/>
+<text x="82" y="114.5" font-size="9.5" fill="#222">4-boundary</text>
+<path d="M64.9,259.9 L100.3,260.1 L135.7,259.4 L171.1,258.4 L206.5,256.1 L241.9,254.5 L277.4,252.5 L312.8,250.5 L348.2,247.2 L383.6,242.9" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="64.9" cy="259.9" r="2.6" fill="#2ca02c"/>
+<circle cx="100.3" cy="260.1" r="2.6" fill="#2ca02c"/>
+<circle cx="135.7" cy="259.4" r="2.6" fill="#2ca02c"/>
+<circle cx="171.1" cy="258.4" r="2.6" fill="#2ca02c"/>
+<circle cx="206.5" cy="256.1" r="2.6" fill="#2ca02c"/>
+<circle cx="241.9" cy="254.5" r="2.6" fill="#2ca02c"/>
+<circle cx="277.4" cy="252.5" r="2.6" fill="#2ca02c"/>
+<circle cx="312.8" cy="250.5" r="2.6" fill="#2ca02c"/>
+<circle cx="348.2" cy="247.2" r="2.6" fill="#2ca02c"/>
+<circle cx="383.6" cy="242.9" r="2.6" fill="#2ca02c"/>
+<line x1="64" y1="124" x2="78" y2="124" stroke="#2ca02c" stroke-width="2"/>
+<text x="82" y="127.5" font-size="9.5" fill="#222">8-boundary</text>
+<text x="648.0" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Fig. 8(b): Objective Function</text>
+<rect x="476" y="84" width="344" height="208" fill="#fafafa" stroke="#ccc"/>
+<line x1="476" y1="292.0" x2="820" y2="292.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="470" y="295.5" text-anchor="end" font-size="9.5" fill="#555">0</text>
+<line x1="476" y1="240.0" x2="820" y2="240.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="470" y="243.5" text-anchor="end" font-size="9.5" fill="#555">50</text>
+<line x1="476" y1="188.0" x2="820" y2="188.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="470" y="191.5" text-anchor="end" font-size="9.5" fill="#555">100</text>
+<line x1="476" y1="136.0" x2="820" y2="136.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="470" y="139.5" text-anchor="end" font-size="9.5" fill="#555">150</text>
+<line x1="476" y1="84.0" x2="820" y2="84.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="470" y="87.5" text-anchor="end" font-size="9.5" fill="#555">200</text>
+<line x1="476.0" y1="84" x2="476.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="476.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0000</text>
+<line x1="562.0" y1="84" x2="562.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="562.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0049</text>
+<line x1="648.0" y1="84" x2="648.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="648.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0097</text>
+<line x1="734.0" y1="84" x2="734.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="734.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0146</text>
+<line x1="820.0" y1="84" x2="820.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="820.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0194</text>
+<text x="648.0" y="324" text-anchor="middle" font-size="10.5" fill="#333">Injection Rate (pkts/cycle/node)</text>
+<path d="M484.9,256.7 L520.3,257.2 L555.7,255.2 L591.1,255.2 L626.5,252.1 L661.9,250.6 L697.4,248.0 L732.8,246.8 L768.2,242.0 L803.6,236.9" fill="none" stroke="#111111" stroke-width="2"/>
+<circle cx="484.9" cy="256.7" r="2.6" fill="#111111"/>
+<circle cx="520.3" cy="257.2" r="2.6" fill="#111111"/>
+<circle cx="555.7" cy="255.2" r="2.6" fill="#111111"/>
+<circle cx="591.1" cy="255.2" r="2.6" fill="#111111"/>
+<circle cx="626.5" cy="252.1" r="2.6" fill="#111111"/>
+<circle cx="661.9" cy="250.6" r="2.6" fill="#111111"/>
+<circle cx="697.4" cy="248.0" r="2.6" fill="#111111"/>
+<circle cx="732.8" cy="246.8" r="2.6" fill="#111111"/>
+<circle cx="768.2" cy="242.0" r="2.6" fill="#111111"/>
+<circle cx="803.6" cy="236.9" r="2.6" fill="#111111"/>
+<line x1="484" y1="98" x2="498" y2="98" stroke="#111111" stroke-width="2"/>
+<text x="502" y="101.5" font-size="9.5" fill="#222">max_avg_reach</text>
+<path d="M484.9,258.4 L520.3,258.6 L555.7,257.5 L591.1,256.5 L626.5,254.4 L661.9,252.7 L697.4,251.5 L732.8,248.4 L768.2,246.5 L803.6,240.4" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="484.9" cy="258.4" r="2.6" fill="#d62728"/>
+<circle cx="520.3" cy="258.6" r="2.6" fill="#d62728"/>
+<circle cx="555.7" cy="257.5" r="2.6" fill="#d62728"/>
+<circle cx="591.1" cy="256.5" r="2.6" fill="#d62728"/>
+<circle cx="626.5" cy="254.4" r="2.6" fill="#d62728"/>
+<circle cx="661.9" cy="252.7" r="2.6" fill="#d62728"/>
+<circle cx="697.4" cy="251.5" r="2.6" fill="#d62728"/>
+<circle cx="732.8" cy="248.4" r="2.6" fill="#d62728"/>
+<circle cx="768.2" cy="246.5" r="2.6" fill="#d62728"/>
+<circle cx="803.6" cy="240.4" r="2.6" fill="#d62728"/>
+<line x1="484" y1="111" x2="498" y2="111" stroke="#d62728" stroke-width="2"/>
+<text x="502" y="114.5" font-size="9.5" fill="#222">min_avg_dist</text>
+<path d="M484.9,258.4 L520.3,257.8 L555.7,257.0 L591.1,255.7 L626.5,252.9 L661.9,251.9 L697.4,250.0 L732.8,245.5 L768.2,242.4 L803.6,221.3" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="484.9" cy="258.4" r="2.6" fill="#2ca02c"/>
+<circle cx="520.3" cy="257.8" r="2.6" fill="#2ca02c"/>
+<circle cx="555.7" cy="257.0" r="2.6" fill="#2ca02c"/>
+<circle cx="591.1" cy="255.7" r="2.6" fill="#2ca02c"/>
+<circle cx="626.5" cy="252.9" r="2.6" fill="#2ca02c"/>
+<circle cx="661.9" cy="251.9" r="2.6" fill="#2ca02c"/>
+<circle cx="697.4" cy="250.0" r="2.6" fill="#2ca02c"/>
+<circle cx="732.8" cy="245.5" r="2.6" fill="#2ca02c"/>
+<circle cx="768.2" cy="242.4" r="2.6" fill="#2ca02c"/>
+<circle cx="803.6" cy="221.3" r="2.6" fill="#2ca02c"/>
+<line x1="484" y1="124" x2="498" y2="124" stroke="#2ca02c" stroke-width="2"/>
+<text x="502" y="127.5" font-size="9.5" fill="#222">proposed (AD/AR)</text>
+<text x="1068.0" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Fig. 8(c): Boundary Router Placement</text>
+<rect x="896" y="84" width="344" height="208" fill="#fafafa" stroke="#ccc"/>
+<line x1="896" y1="292.0" x2="1240" y2="292.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="890" y="295.5" text-anchor="end" font-size="9.5" fill="#555">0</text>
+<line x1="896" y1="240.0" x2="1240" y2="240.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="890" y="243.5" text-anchor="end" font-size="9.5" fill="#555">50</text>
+<line x1="896" y1="188.0" x2="1240" y2="188.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="890" y="191.5" text-anchor="end" font-size="9.5" fill="#555">100</text>
+<line x1="896" y1="136.0" x2="1240" y2="136.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="890" y="139.5" text-anchor="end" font-size="9.5" fill="#555">150</text>
+<line x1="896" y1="84.0" x2="1240" y2="84.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="890" y="87.5" text-anchor="end" font-size="9.5" fill="#555">200</text>
+<line x1="896.0" y1="84" x2="896.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="896.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0000</text>
+<line x1="982.0" y1="84" x2="982.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="982.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0049</text>
+<line x1="1068.0" y1="84" x2="1068.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="1068.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0097</text>
+<line x1="1154.0" y1="84" x2="1154.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="1154.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0146</text>
+<line x1="1240.0" y1="84" x2="1240.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="1240.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0194</text>
+<text x="1068.0" y="324" text-anchor="middle" font-size="10.5" fill="#333">Injection Rate (pkts/cycle/node)</text>
+<path d="M904.9,256.8 L940.3,256.6 L975.7,254.5 L1011.1,252.6 L1046.5,248.6 L1081.9,244.6 L1117.4,234.2 L1152.8,172.2" fill="none" stroke="#111111" stroke-width="2"/>
+<circle cx="904.9" cy="256.8" r="2.6" fill="#111111"/>
+<circle cx="940.3" cy="256.6" r="2.6" fill="#111111"/>
+<circle cx="975.7" cy="254.5" r="2.6" fill="#111111"/>
+<circle cx="1011.1" cy="252.6" r="2.6" fill="#111111"/>
+<circle cx="1046.5" cy="248.6" r="2.6" fill="#111111"/>
+<circle cx="1081.9" cy="244.6" r="2.6" fill="#111111"/>
+<circle cx="1117.4" cy="234.2" r="2.6" fill="#111111"/>
+<circle cx="1152.8" cy="172.2" r="2.6" fill="#111111"/>
+<line x1="904" y1="98" x2="918" y2="98" stroke="#111111" stroke-width="2"/>
+<text x="922" y="101.5" font-size="9.5" fill="#222">arbitrary</text>
+<path d="M904.9,258.4 L940.3,257.8 L975.7,257.0 L1011.1,255.7 L1046.5,252.9 L1081.9,251.9 L1117.4,250.0 L1152.8,245.5 L1188.2,242.4 L1223.6,221.3" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="904.9" cy="258.4" r="2.6" fill="#d62728"/>
+<circle cx="940.3" cy="257.8" r="2.6" fill="#d62728"/>
+<circle cx="975.7" cy="257.0" r="2.6" fill="#d62728"/>
+<circle cx="1011.1" cy="255.7" r="2.6" fill="#d62728"/>
+<circle cx="1046.5" cy="252.9" r="2.6" fill="#d62728"/>
+<circle cx="1081.9" cy="251.9" r="2.6" fill="#d62728"/>
+<circle cx="1117.4" cy="250.0" r="2.6" fill="#d62728"/>
+<circle cx="1152.8" cy="245.5" r="2.6" fill="#d62728"/>
+<circle cx="1188.2" cy="242.4" r="2.6" fill="#d62728"/>
+<circle cx="1223.6" cy="221.3" r="2.6" fill="#d62728"/>
+<line x1="904" y1="111" x2="918" y2="111" stroke="#d62728" stroke-width="2"/>
+<text x="922" y="114.5" font-size="9.5" fill="#222">proposed</text>
+</svg>

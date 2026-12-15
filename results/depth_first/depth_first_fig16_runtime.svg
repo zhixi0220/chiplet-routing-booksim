@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" style="background:#fff;font-family:sans-serif">
+<text x="320.0" y="26" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111">Depth-First Fig. 16: Offline VL Selection Runtime (Exhaustive vs Exact MILP-MCF)</text>
+<rect x="72" y="46" width="538" height="252" fill="#fafafa" stroke="#ccc"/>
+<line x1="72" y1="298.0" x2="610" y2="298.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="64" y="302.0" text-anchor="end" font-size="10" fill="#555">10^-6</text>
+<line x1="72" y1="256.0" x2="610" y2="256.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="64" y="260.0" text-anchor="end" font-size="10" fill="#555">10^-4</text>
+<line x1="72" y1="214.0" x2="610" y2="214.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="64" y="218.0" text-anchor="end" font-size="10" fill="#555">10^-2</text>
+<line x1="72" y1="172.0" x2="610" y2="172.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="64" y="176.0" text-anchor="end" font-size="10" fill="#555">10^0</text>
+<line x1="72" y1="130.0" x2="610" y2="130.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="64" y="134.0" text-anchor="end" font-size="10" fill="#555">10^2</text>
+<line x1="72" y1="88.0" x2="610" y2="88.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="64" y="92.0" text-anchor="end" font-size="10" fill="#555">10^4</text>
+<line x1="72" y1="46.0" x2="610" y2="46.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="64" y="50.0" text-anchor="end" font-size="10" fill="#555">10^6</text>
+<line x1="72.0" y1="46" x2="72.0" y2="298" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="72.0" y="316" text-anchor="middle" font-size="10" fill="#333">2x2-4</text>
+<line x1="148.9" y1="46" x2="148.9" y2="298" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="148.9" y="316" text-anchor="middle" font-size="10" fill="#333">2x3-4</text>
+<line x1="225.7" y1="46" x2="225.7" y2="298" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="225.7" y="316" text-anchor="middle" font-size="10" fill="#333">3x3-5</text>
+<line x1="302.6" y1="46" x2="302.6" y2="298" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="302.6" y="316" text-anchor="middle" font-size="10" fill="#333">3x4-4</text>
+<line x1="379.4" y1="46" x2="379.4" y2="298" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="379.4" y="316" text-anchor="middle" font-size="10" fill="#333">4x4-4</text>
+<line x1="456.3" y1="46" x2="456.3" y2="298" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="456.3" y="316" text-anchor="middle" font-size="10" fill="#333">5x5-8</text>
+<line x1="533.1" y1="46" x2="533.1" y2="298" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="533.1" y="316" text-anchor="middle" font-size="10" fill="#333">7x7-16</text>
+<line x1="610.0" y1="46" x2="610.0" y2="298" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="610.0" y="316" text-anchor="middle" font-size="10" fill="#333">11x11-32</text>
+<text x="341.0" y="346" text-anchor="middle" font-size="11" fill="#222">Problem Size (Mesh Dim X * Dim Y - #VLs)</text>
+<text x="18" y="172.0" text-anchor="middle" font-size="11" fill="#222" transform="rotate(-90 18 172.0)">Execution Time (s, log scale)</text>
+<path d="M72.0,245.5 L148.9,218.7 L225.7,161.5 L302.6,139.8 L379.4,87.5" fill="none" stroke="#1f77b4" stroke-width="2.4"/>
+<circle cx="72.0" cy="245.5" r="3.5" fill="#1f77b4"/>
+<circle cx="148.9" cy="218.7" r="3.5" fill="#1f77b4"/>
+<circle cx="225.7" cy="161.5" r="3.5" fill="#1f77b4"/>
+<circle cx="302.6" cy="139.8" r="3.5" fill="#1f77b4"/>
+<circle cx="379.4" cy="87.5" r="3.5" fill="#1f77b4"/>
+<path d="M72.0,256.7 L148.9,252.7 L225.7,248.0 L302.6,240.2 L379.4,236.8 L456.3,224.8 L533.1,209.3 L610.0,186.6" fill="none" stroke="#d62728" stroke-width="2.4"/>
+<circle cx="72.0" cy="256.7" r="3.5" fill="#d62728"/>
+<circle cx="148.9" cy="252.7" r="3.5" fill="#d62728"/>
+<circle cx="225.7" cy="248.0" r="3.5" fill="#d62728"/>
+<circle cx="302.6" cy="240.2" r="3.5" fill="#d62728"/>
+<circle cx="379.4" cy="236.8" r="3.5" fill="#d62728"/>
+<circle cx="456.3" cy="224.8" r="3.5" fill="#d62728"/>
+<circle cx="533.1" cy="209.3" r="3.5" fill="#d62728"/>
+<circle cx="610.0" cy="186.6" r="3.5" fill="#d62728"/>
+<line x1="88" y1="64" x2="110" y2="64" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="116" y="68" font-size="10.5" fill="#222">Exhaustive Search O(V^R * V)</text>
+<line x1="88" y1="82" x2="110" y2="82" stroke="#d62728" stroke-width="2.4"/>
+<text x="116" y="86" font-size="10.5" fill="#222">Exact Fig. 8 MILP-MCF Optimizer</text>
+</svg>

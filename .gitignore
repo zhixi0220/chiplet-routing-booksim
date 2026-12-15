@@ -7,3 +7,7 @@ __pycache__/
 *.pyc
 *:Zone.Identifier
 papers/
+results/*/configs/
+results/*/tmp/
+scripts/etrs_solver
+scripts/lash_pat_builder

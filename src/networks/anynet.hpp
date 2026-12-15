@@ -50,7 +50,9 @@ class AnyNet : public Network {
   void _BuildNet( const Configuration &config );
   void readFile();
   void buildRoutingTable();
+  void loadExternalRoutingTable( const string &rt_file );
   void route(int r_start);
+  bool _quiet;
 
 public:
   AnyNet( const Configuration &config, const string & name );
@@ -66,4 +68,6 @@ public:
 
 void min_anynet( const Router *r, const Flit *f, int in_channel, 
 		      OutputSet *outputs, bool inject );
+void table_adapt_anynet( const Router *r, const Flit *f, int in_channel,
+			 OutputSet *outputs, bool inject );
 #endif

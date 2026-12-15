@@ -2297,6 +2297,20 @@ int IQRouter::GetBufferOccupancy(int i) const {
   return _buf[i]->GetOccupancy();
 }
 
+int IQRouter::GetFreeCreditForVC(int o, int vc) const
+{
+  assert((o >= 0) && (o < _outputs));
+  assert((vc >= 0) && (vc < _vcs));
+  return _next_buf[o]->AvailableFor(vc);
+}
+
+bool IQRouter::IsVCAvailable(int o, int vc) const
+{
+  assert((o >= 0) && (o < _outputs));
+  assert((vc >= 0) && (vc < _vcs));
+  return _next_buf[o]->IsAvailableFor(vc);
+}
+
 #ifdef TRACK_BUFFERS
 int IQRouter::GetUsedCreditForClass(int output, int cl) const
 {

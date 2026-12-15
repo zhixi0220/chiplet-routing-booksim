@@ -55,12 +55,49 @@
 #include <sstream>
 #include <limits>
 #include <algorithm>
+#include <unordered_map>
+#include <cstdint>
 //this is a hack, I can't easily get the routing talbe out of the network
 map<int, int>* global_routing_table;
 
-AnyNet::AnyNet( const Configuration &config, const string & name )
-  :  Network( config, name ){
+namespace {
 
+struct _TableCand {
+  int out_port;
+  int vc_begin;
+  int vc_end;
+};
+
+int gTableSFMode = 1;
+vector<vector<int> > gAnyNetInPortToPrevRouter;
+vector<map<int, int> > gAnyNetNodeToOutPort;
+map<int, int> gAnyNetNodeToRouter;
+
+// Packed key: (cur_router[16], dst_node[16], prev_router_bias[16], in_vc_bias[16])
+inline uint64_t _PackRouteKey(int cur_r, int dst_n, int prev_r, int in_vc) {
+  uint64_t a = static_cast<uint64_t>(cur_r & 0xFFFF);
+  uint64_t b = static_cast<uint64_t>(dst_n & 0xFFFF);
+  uint64_t c = static_cast<uint64_t>((prev_r + 16) & 0xFFFF);
+  uint64_t d = static_cast<uint64_t>((in_vc + 16) & 0xFFFF);
+  return (a << 48) | (b << 32) | (c << 16) | d;
+}
+
+inline uint64_t _PackInjectKey(int src_n, int dst_n) {
+  return (static_cast<uint64_t>(src_n & 0xFFFFFFFF) << 32) |
+         static_cast<uint64_t>(dst_n & 0xFFFFFFFF);
+}
+
+unordered_map<uint64_t, vector<_TableCand> > gExtRoutingTable;
+unordered_map<uint64_t, pair<int, int> > gExtInjectVCs;
+bool gHasExtRoutingTable = false;
+
+} // namespace
+
+AnyNet::AnyNet( const Configuration &config, const string & name )
+  :  Network( config, name ), _quiet(false){
+
+  _quiet = (config.GetInt("anynet_quiet") > 0);
+  gTableSFMode = config.GetInt("table_sf_mode");
   router_list.resize(2);
   _ComputeSize( config );
   _Alloc( );
@@ -68,6 +105,20 @@ AnyNet::AnyNet( const Configuration &config, const string & name )
 }
 
 AnyNet::~AnyNet(){
+  if(gPrintActivity) {
+    for(int c = 0; c < _channels; ++c) {
+      FlitChannel const * ch = _chan[c];
+      if(!ch || !ch->GetSource() || !ch->GetSink()) continue;
+      int sr = ch->GetSource()->GetID();
+      int dr = ch->GetSink()->GetID();
+      const vector<int> &act = ch->GetActivity();
+      long long busy = 0;
+      for(size_t i = 0; i < act.size(); ++i) busy += act[i];
+      long long tot = GetSimTime();
+      double util = (tot > 0) ? ((double)busy / (double)tot) : 0.0;
+      cout << "LINK_ACT " << sr << " " << dr << " " << busy << " " << tot << " " << util << "\n";
+    }
+  }
   for(int i = 0; i < 2; ++i) {
     for(map<int, map<int, pair<int,int> > >::iterator iter = router_list[i].begin();
 	iter != router_list[i].end();
@@ -87,29 +138,32 @@ void AnyNet::_ComputeSize( const Configuration &config ){
   readFile();
 
   _channels =0;
-  cout<<"========================Network File Parsed=================\n";
-  cout<<"******************node listing**********************\n";
-  map<int,  int >::iterator iter;
-  for(iter = node_list.begin(); iter!=node_list.end(); iter++){
-    cout<<"Node "<<iter->first;
-    cout<<"\tRouter "<<iter->second<<endl;
-  }
-
-  map<int,   map<int, pair<int,int> > >::iterator iter3;
-  cout<<"\n****************router to node listing*************\n";
-  for(iter3 = router_list[0].begin(); iter3!=router_list[0].end(); iter3++){
-    cout<<"Router "<<iter3->first<<endl;
-    map<int, pair<int,int> >::iterator iter2;
-    for(iter2 = iter3->second.begin(); 
-	iter2!=iter3->second.end(); 
-	iter2++){
-      cout<<"\t Node "<<iter2->first<<" lat "<<iter2->second.second<<endl;
+  if(!_quiet) {
+    cout<<"========================Network File Parsed=================\n";
+    cout<<"******************node listing**********************\n";
+    map<int,  int >::iterator iter;
+    for(iter = node_list.begin(); iter!=node_list.end(); iter++){
+      cout<<"Node "<<iter->first;
+      cout<<"\tRouter "<<iter->second<<endl;
     }
-  }
 
-  cout<<"\n*****************router to router listing************\n";
+    map<int,   map<int, pair<int,int> > >::iterator iter3;
+    cout<<"\n****************router to node listing*************\n";
+    for(iter3 = router_list[0].begin(); iter3!=router_list[0].end(); iter3++){
+      cout<<"Router "<<iter3->first<<endl;
+      map<int, pair<int,int> >::iterator iter2;
+      for(iter2 = iter3->second.begin(); 
+	  iter2!=iter3->second.end(); 
+	  iter2++){
+	cout<<"\t Node "<<iter2->first<<" lat "<<iter2->second.second<<endl;
+      }
+    }
+
+    cout<<"\n*****************router to router listing************\n";
+  }
+  map<int,   map<int, pair<int,int> > >::iterator iter3;
   for(iter3 = router_list[1].begin(); iter3!=router_list[1].end(); iter3++){
-    cout<<"Router "<<iter3->first<<endl;
+    if(!_quiet) cout<<"Router "<<iter3->first<<endl;
     map<int, pair<int,int> >::iterator iter2;
     if(iter3->second.size() == 0){
       cout<<"Caution Router "<<iter3->first
@@ -118,7 +172,7 @@ void AnyNet::_ComputeSize( const Configuration &config ){
     for(iter2 = iter3->second.begin(); 
 	iter2!=iter3->second.end(); 
 	iter2++){
-      cout<<"\t Router "<<iter2->first<<" lat "<<iter2->second.second<<endl;
+      if(!_quiet) cout<<"\t Router "<<iter2->first<<" lat "<<iter2->second.second<<endl;
       _channels++;
     }
   }
@@ -134,10 +188,12 @@ void AnyNet::_BuildNet( const Configuration &config ){
   
 
   //I need to keep track the output ports for each router during build
-  int * outport = (int*)malloc(sizeof(int)*_size);
-  for(int i = 0; i<_size; i++){outport[i] = 0;}
+  vector<int> outport(_size, 0);
+  gAnyNetInPortToPrevRouter.assign(_size, vector<int>());
+  gAnyNetNodeToOutPort.assign(_size, map<int, int>());
+  gAnyNetNodeToRouter = node_list;
 
-  cout<<"==========================Node to Router =====================\n";
+  if(!_quiet) cout<<"==========================Node to Router =====================\n";
   //adding the injection/ejection chanenls first
   map<int,   map<int, pair<int,int> > >::iterator niter;
   for(niter = router_list[0].begin(); niter!=router_list[0].end(); niter++){
@@ -145,7 +201,7 @@ void AnyNet::_BuildNet( const Configuration &config ){
     //calculate radix
     int radix = niter->second.size()+riter->second.size();
     int node = niter->first;
-    cout<<"router "<<node<<" radix "<<radix<<endl;
+    if(!_quiet) cout<<"router "<<node<<" radix "<<radix<<endl;
     //decalre the routers 
     ostringstream router_name;
     router_name << "router";
@@ -159,8 +215,9 @@ void AnyNet::_BuildNet( const Configuration &config ){
       int link = nniter->first;
       //add the outport port assined to the map
       (niter->second)[link].first = outport[node];
+      gAnyNetNodeToOutPort[node][link] = outport[node];
       outport[node]++;
-      cout<<"\t connected to node "<<link<<" at outport "<<nniter->second.first
+      if(!_quiet) cout<<"\t connected to node "<<link<<" at outport "<<nniter->second.first
 	  <<" lat "<<nniter->second.second<<endl;
       _inject[link]->SetLatency(nniter->second.second);
       _inject_cred[link]->SetLatency(nniter->second.second);
@@ -168,12 +225,13 @@ void AnyNet::_BuildNet( const Configuration &config ){
       _eject_cred[link]->SetLatency(nniter->second.second);
 
       _routers[node]->AddInputChannel( _inject[link], _inject_cred[link] );
+      gAnyNetInPortToPrevRouter[node].push_back(-1); // local injection port
       _routers[node]->AddOutputChannel( _eject[link], _eject_cred[link] );
     }
 
   }
 
-  cout<<"==========================Router to Router =====================\n";
+  if(!_quiet) cout<<"==========================Router to Router =====================\n";
   //add inter router channels
   //since there is no way to systematically number the channels we just start from 0
   //the map, is a mapping of output->input
@@ -182,14 +240,14 @@ void AnyNet::_BuildNet( const Configuration &config ){
     map<int,   map<int, pair<int,int> > >::iterator riter = router_list[1].find(niter->first);
     int node = niter->first;
     map<int, pair<int,int> >::iterator rriter;
-    cout<<"router "<<node<<endl;
+    if(!_quiet) cout<<"router "<<node<<endl;
     for(rriter = riter->second.begin();rriter!=riter->second.end(); rriter++){
       int other_node = rriter->first;
       int link = channel_count;
       //add the outport port assined to the map
       (riter->second)[other_node].first = outport[node];
       outport[node]++;
-      cout<<"\t connected to router "<<other_node<<" using link "<<link
+      if(!_quiet) cout<<"\t connected to router "<<other_node<<" using link "<<link
 	  <<" at outport "<<rriter->second.first
 	  <<" lat "<<rriter->second.second<<endl;
 
@@ -198,17 +256,159 @@ void AnyNet::_BuildNet( const Configuration &config ){
 
       _routers[node]->AddOutputChannel( _chan[link], _chan_cred[link] );
       _routers[other_node]->AddInputChannel( _chan[link], _chan_cred[link]);
+      gAnyNetInPortToPrevRouter[other_node].push_back(node);
       channel_count++;
     }
   }
 
-  buildRoutingTable();
+  string rt_file = config.GetStr("routing_table_file");
+  if(!rt_file.empty()) {
+    loadExternalRoutingTable(rt_file);
+  } else {
+    gHasExtRoutingTable = false;
+    buildRoutingTable();
+  }
 
 }
 
 
 void AnyNet::RegisterRoutingFunctions() {
   gRoutingFunctionMap["min_anynet"] = &min_anynet;
+  gRoutingFunctionMap["table_adapt_anynet"] = &table_adapt_anynet;
+}
+
+void AnyNet::loadExternalRoutingTable( const string &rt_file ) {
+  gExtRoutingTable.clear();
+  gExtInjectVCs.clear();
+  gHasExtRoutingTable = true;
+
+  ifstream in(rt_file.c_str());
+  if(!in.is_open()) {
+    cout << "AnyNet: cannot open routing_table_file " << rt_file << endl;
+    exit(-1);
+  }
+  string line;
+  while(getline(in, line)) {
+    if(line.empty() || line[0] == '#') continue;
+    istringstream iss(line);
+    string tag;
+    if(!(iss >> tag)) continue;
+    if(tag == "I") {
+      int src_n, dst_n, vb, ve;
+      if(iss >> src_n >> dst_n >> vb >> ve) {
+	gExtInjectVCs[_PackInjectKey(src_n, dst_n)] = make_pair(vb, ve);
+      }
+    } else if(tag == "R") {
+      int cur_r, dst_n, prev_r, in_vc;
+      string colon;
+      if(!(iss >> cur_r >> dst_n >> prev_r >> in_vc >> colon)) continue;
+      vector<_TableCand> cands;
+      int nxt_r, vb, ve;
+      while(iss >> nxt_r >> vb >> ve) {
+	int out_p = -1;
+	if(nxt_r == -1) {
+	  assert(gAnyNetNodeToOutPort[cur_r].count(dst_n) > 0);
+	  out_p = gAnyNetNodeToOutPort[cur_r][dst_n];
+	} else {
+	  assert(router_list[1][cur_r].count(nxt_r) > 0);
+	  out_p = router_list[1][cur_r][nxt_r].first;
+	}
+	cands.push_back(_TableCand{out_p, vb, ve});
+      }
+      if(!cands.empty()) {
+	gExtRoutingTable[_PackRouteKey(cur_r, dst_n, prev_r, in_vc)] = cands;
+      }
+    }
+  }
+}
+
+void table_adapt_anynet( const Router *r, const Flit *f, int in_channel,
+			 OutputSet *outputs, bool inject ){
+  assert(gHasExtRoutingTable);
+  outputs->Clear();
+
+  if(inject) {
+    int vcBegin = 0, vcEnd = gNumVCs - 1;
+    unordered_map<uint64_t, pair<int, int> >::const_iterator it =
+      gExtInjectVCs.find(_PackInjectKey(f->src, f->dest));
+    if(it != gExtInjectVCs.end()) {
+      vcBegin = it->second.first;
+      vcEnd = it->second.second;
+    }
+    if(vcBegin < 0) vcBegin = 0;
+    if(vcEnd >= gNumVCs) vcEnd = gNumVCs - 1;
+    outputs->AddRange(-1, vcBegin, vcEnd);
+    return;
+  }
+
+  int cur_r = r->GetID();
+  // Local ejection check
+  map<int, int>::const_iterator eject_it = gAnyNetNodeToOutPort[cur_r].find(f->dest);
+  if(eject_it != gAnyNetNodeToOutPort[cur_r].end()) {
+    outputs->AddRange(eject_it->second, 0, gNumVCs - 1, 0);
+    return;
+  }
+
+  assert(in_channel >= 0 && in_channel < (int)gAnyNetInPortToPrevRouter[cur_r].size());
+  int prev_r = gAnyNetInPortToPrevRouter[cur_r][in_channel];
+  int in_vc = f->vc;
+
+  const vector<_TableCand> *cands = NULL;
+  unordered_map<uint64_t, vector<_TableCand> >::const_iterator it;
+  // 4-level hierarchical lookup: exact -> (prev_r, any_vc) -> (any_port, in_vc) -> (any_port, any_vc)
+  it = gExtRoutingTable.find(_PackRouteKey(cur_r, f->dest, prev_r, in_vc));
+  if(it == gExtRoutingTable.end()) {
+    it = gExtRoutingTable.find(_PackRouteKey(cur_r, f->dest, prev_r, -1));
+  }
+  if(it == gExtRoutingTable.end()) {
+    it = gExtRoutingTable.find(_PackRouteKey(cur_r, f->dest, -2, in_vc));
+  }
+  if(it == gExtRoutingTable.end()) {
+    it = gExtRoutingTable.find(_PackRouteKey(cur_r, f->dest, -2, -1));
+  }
+  if(it == gExtRoutingTable.end()) {
+    cout << "table_adapt_anynet ERROR: missing entry cur_r=" << cur_r
+	 << " dst=" << f->dest << " prev_r=" << prev_r
+	 << " in_vc=" << in_vc << endl;
+    assert(false);
+  }
+  cands = &(it->second);
+
+  if(cands->size() == 1) {
+    const _TableCand &c = (*cands)[0];
+    int vb = max(0, c.vc_begin);
+    int ve = min(gNumVCs - 1, c.vc_end);
+    outputs->AddRange(c.out_port, vb, ve, 0);
+    return;
+  }
+
+  static uint32_t rr_counter = 0;
+  uint32_t base_rot = rr_counter++;
+  const int n_cands = (int)cands->size();
+
+  for(int i = 0; i < n_cands; ++i) {
+    const _TableCand &c = (*cands)[i];
+    int vb = max(0, c.vc_begin);
+    int ve = min(gNumVCs - 1, c.vc_end);
+    int score = 0;
+    if(gTableSFMode > 0) {
+      int best_vc_score = 0;
+      int sum_free = 0;
+      for(int v = vb; v <= ve; ++v) {
+	int free_c = r->GetFreeCreditForVC(c.out_port, v);
+	if(free_c < 0) free_c = 0;
+	bool avail = r->IsVCAvailable(c.out_port, v);
+	int vs = (avail ? 256 : 0) + free_c;
+	if(vs > best_vc_score) best_vc_score = vs;
+	sum_free += free_c;
+      }
+      score = best_vc_score * 16 + min(sum_free, 15);
+    }
+    int tie = (int)((base_rot + (uint32_t)i) % (uint32_t)n_cands);
+    // Strictly unique non-negative priority so OutputSet::set never drops ties
+    int pri = score * 256 + tie;
+    outputs->AddRange(c.out_port, vb, ve, pri);
+  }
 }
 
 void min_anynet( const Router *r, const Flit *f, int in_channel, 
@@ -241,7 +441,7 @@ void min_anynet( const Router *r, const Flit *f, int in_channel,
 }
 
 void AnyNet::buildRoutingTable(){
-  cout<<"========================== Routing table  =====================\n";  
+  if(!_quiet) cout<<"========================== Routing table  =====================\n";  
   routing_table.resize(_size);
   for(int i = 0; i<_size; i++){
     route(i);

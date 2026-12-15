@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="346" viewBox="0 0 840 346" style="background:#fff;font-family:sans-serif">
+<text x="420.0" y="26" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#111">MTR (ISCA 2018) Fig. 5 Complete Faithful Reproduction in BookSim 2.0</text>
+<text x="228.0" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Fig. 5(a): Uniform Random (4x4x4, 4VCx4, pkt=8)</text>
+<rect x="56" y="84" width="344" height="208" fill="#fafafa" stroke="#ccc"/>
+<line x1="56" y1="292.0" x2="400" y2="292.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="50" y="295.5" text-anchor="end" font-size="9.5" fill="#555">0</text>
+<line x1="56" y1="240.0" x2="400" y2="240.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="50" y="243.5" text-anchor="end" font-size="9.5" fill="#555">50</text>
+<line x1="56" y1="188.0" x2="400" y2="188.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="50" y="191.5" text-anchor="end" font-size="9.5" fill="#555">100</text>
+<line x1="56" y1="136.0" x2="400" y2="136.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="50" y="139.5" text-anchor="end" font-size="9.5" fill="#555">150</text>
+<line x1="56" y1="84.0" x2="400" y2="84.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="50" y="87.5" text-anchor="end" font-size="9.5" fill="#555">200</text>
+<line x1="56.0" y1="84" x2="56.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="56.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0000</text>
+<line x1="142.0" y1="84" x2="142.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="142.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0054</text>
+<line x1="228.0" y1="84" x2="228.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="228.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0108</text>
+<line x1="314.0" y1="84" x2="314.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="314.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0161</text>
+<line x1="400.0" y1="84" x2="400.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="400.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0215</text>
+<text x="228.0" y="324" text-anchor="middle" font-size="10.5" fill="#333">Injection Rate (pkts/cycle/node)</text>
+<text x="15" y="188.0" text-anchor="middle" font-size="10.5" fill="#333" transform="rotate(-90 15 188.0)">Average Latency (cycles)</text>
+<path d="M64.0,259.7 L96.0,259.3 L127.9,257.7 L159.9,256.0 L191.8,251.8 L223.8,237.9 L255.8,84.0" fill="none" stroke="#111111" stroke-width="2"/>
+<circle cx="64.0" cy="259.7" r="2.6" fill="#111111"/>
+<circle cx="96.0" cy="259.3" r="2.6" fill="#111111"/>
+<circle cx="127.9" cy="257.7" r="2.6" fill="#111111"/>
+<circle cx="159.9" cy="256.0" r="2.6" fill="#111111"/>
+<circle cx="191.8" cy="251.8" r="2.6" fill="#111111"/>
+<circle cx="223.8" cy="237.9" r="2.6" fill="#111111"/>
+<circle cx="255.8" cy="84.0" r="2.6" fill="#111111"/>
+<line x1="64" y1="98" x2="78" y2="98" stroke="#111111" stroke-width="2"/>
+<text x="82" y="101.5" font-size="9.5" fill="#222">Nue</text>
+<path d="M64.0,258.8 L96.0,257.6 L127.9,255.8 L159.9,251.0 L191.8,196.2" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="64.0" cy="258.8" r="2.6" fill="#d62728"/>
+<circle cx="96.0" cy="257.6" r="2.6" fill="#d62728"/>
+<circle cx="127.9" cy="255.8" r="2.6" fill="#d62728"/>
+<circle cx="159.9" cy="251.0" r="2.6" fill="#d62728"/>
+<circle cx="191.8" cy="196.2" r="2.6" fill="#d62728"/>
+<line x1="64" y1="111" x2="78" y2="111" stroke="#d62728" stroke-width="2"/>
+<text x="82" y="114.5" font-size="9.5" fill="#222">VC-based</text>
+<path d="M64.0,258.4 L96.0,257.8 L127.9,257.0 L159.9,255.7 L191.8,252.9 L223.8,251.9 L255.8,250.0 L287.7,245.5 L319.7,242.4 L351.7,221.3 L383.6,84.0" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="64.0" cy="258.4" r="2.6" fill="#2ca02c"/>
+<circle cx="96.0" cy="257.8" r="2.6" fill="#2ca02c"/>
+<circle cx="127.9" cy="257.0" r="2.6" fill="#2ca02c"/>
+<circle cx="159.9" cy="255.7" r="2.6" fill="#2ca02c"/>
+<circle cx="191.8" cy="252.9" r="2.6" fill="#2ca02c"/>
+<circle cx="223.8" cy="251.9" r="2.6" fill="#2ca02c"/>
+<circle cx="255.8" cy="250.0" r="2.6" fill="#2ca02c"/>
+<circle cx="287.7" cy="245.5" r="2.6" fill="#2ca02c"/>
+<circle cx="319.7" cy="242.4" r="2.6" fill="#2ca02c"/>
+<circle cx="351.7" cy="221.3" r="2.6" fill="#2ca02c"/>
+<circle cx="383.6" cy="84.0" r="2.6" fill="#2ca02c"/>
+<line x1="64" y1="124" x2="78" y2="124" stroke="#2ca02c" stroke-width="2"/>
+<text x="82" y="127.5" font-size="9.5" fill="#222">composable</text>
+<path d="M64.0,259.0 L96.0,258.7 L127.9,257.4 L159.9,255.9 L191.8,252.3 L223.8,249.7 L255.8,242.7 L287.7,161.3" fill="none" stroke="#9467bd" stroke-width="2"/>
+<circle cx="64.0" cy="259.0" r="2.6" fill="#9467bd"/>
+<circle cx="96.0" cy="258.7" r="2.6" fill="#9467bd"/>
+<circle cx="127.9" cy="257.4" r="2.6" fill="#9467bd"/>
+<circle cx="159.9" cy="255.9" r="2.6" fill="#9467bd"/>
+<circle cx="191.8" cy="252.3" r="2.6" fill="#9467bd"/>
+<circle cx="223.8" cy="249.7" r="2.6" fill="#9467bd"/>
+<circle cx="255.8" cy="242.7" r="2.6" fill="#9467bd"/>
+<circle cx="287.7" cy="161.3" r="2.6" fill="#9467bd"/>
+<line x1="64" y1="137" x2="78" y2="137" stroke="#9467bd" stroke-width="2"/>
+<text x="82" y="140.5" font-size="9.5" fill="#222">segbased</text>
+<path d="M64.0,260.0 L96.0,259.8 L127.9,258.4 L159.9,257.4 L191.8,254.5 L223.8,252.7 L255.8,247.5 L287.7,240.0 L319.7,164.3" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<circle cx="64.0" cy="260.0" r="2.6" fill="#ff7f0e"/>
+<circle cx="96.0" cy="259.8" r="2.6" fill="#ff7f0e"/>
+<circle cx="127.9" cy="258.4" r="2.6" fill="#ff7f0e"/>
+<circle cx="159.9" cy="257.4" r="2.6" fill="#ff7f0e"/>
+<circle cx="191.8" cy="254.5" r="2.6" fill="#ff7f0e"/>
+<circle cx="223.8" cy="252.7" r="2.6" fill="#ff7f0e"/>
+<circle cx="255.8" cy="247.5" r="2.6" fill="#ff7f0e"/>
+<circle cx="287.7" cy="240.0" r="2.6" fill="#ff7f0e"/>
+<circle cx="319.7" cy="164.3" r="2.6" fill="#ff7f0e"/>
+<line x1="64" y1="150" x2="78" y2="150" stroke="#ff7f0e" stroke-width="2"/>
+<text x="82" y="153.5" font-size="9.5" fill="#222">shortest_path</text>
+<path d="M64.0,259.7 L96.0,259.3 L127.9,257.8 L159.9,255.6 L191.8,251.4 L223.8,243.5 L255.8,171.6" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="64.0" cy="259.7" r="2.6" fill="#1f77b4"/>
+<circle cx="96.0" cy="259.3" r="2.6" fill="#1f77b4"/>
+<circle cx="127.9" cy="257.8" r="2.6" fill="#1f77b4"/>
+<circle cx="159.9" cy="255.6" r="2.6" fill="#1f77b4"/>
+<circle cx="191.8" cy="251.4" r="2.6" fill="#1f77b4"/>
+<circle cx="223.8" cy="243.5" r="2.6" fill="#1f77b4"/>
+<circle cx="255.8" cy="171.6" r="2.6" fill="#1f77b4"/>
+<line x1="64" y1="163" x2="78" y2="163" stroke="#1f77b4" stroke-width="2"/>
+<text x="82" y="166.5" font-size="9.5" fill="#222">updown</text>
+<text x="648.0" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Fig. 5(b): Bit Complement (4x4x4, 4VCx4, pkt=8)</text>
+<rect x="476" y="84" width="344" height="208" fill="#fafafa" stroke="#ccc"/>
+<line x1="476" y1="292.0" x2="820" y2="292.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="470" y="295.5" text-anchor="end" font-size="9.5" fill="#555">0</text>
+<line x1="476" y1="240.0" x2="820" y2="240.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="470" y="243.5" text-anchor="end" font-size="9.5" fill="#555">50</text>
+<line x1="476" y1="188.0" x2="820" y2="188.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="470" y="191.5" text-anchor="end" font-size="9.5" fill="#555">100</text>
+<line x1="476" y1="136.0" x2="820" y2="136.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="470" y="139.5" text-anchor="end" font-size="9.5" fill="#555">150</text>
+<line x1="476" y1="84.0" x2="820" y2="84.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="470" y="87.5" text-anchor="end" font-size="9.5" fill="#555">200</text>
+<line x1="476.0" y1="84" x2="476.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="476.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0000</text>
+<line x1="562.0" y1="84" x2="562.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="562.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0042</text>
+<line x1="648.0" y1="84" x2="648.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="648.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0084</text>
+<line x1="734.0" y1="84" x2="734.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="734.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0126</text>
+<line x1="820.0" y1="84" x2="820.0" y2="292" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="820.0" y="306" text-anchor="middle" font-size="9.5" fill="#555">0.0168</text>
+<text x="648.0" y="324" text-anchor="middle" font-size="10.5" fill="#333">Injection Rate (pkts/cycle/node)</text>
+<path d="M486.2,253.0 L517.0,250.6 L557.9,240.6" fill="none" stroke="#111111" stroke-width="2"/>
+<circle cx="486.2" cy="253.0" r="2.6" fill="#111111"/>
+<circle cx="517.0" cy="250.6" r="2.6" fill="#111111"/>
+<circle cx="557.9" cy="240.6" r="2.6" fill="#111111"/>
+<line x1="484" y1="98" x2="498" y2="98" stroke="#111111" stroke-width="2"/>
+<text x="502" y="101.5" font-size="9.5" fill="#222">Nue</text>
+<path d="M486.2,251.4 L517.0,250.0 L557.9,244.5 L598.9,221.2" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="486.2" cy="251.4" r="2.6" fill="#d62728"/>
+<circle cx="517.0" cy="250.0" r="2.6" fill="#d62728"/>
+<circle cx="557.9" cy="244.5" r="2.6" fill="#d62728"/>
+<circle cx="598.9" cy="221.2" r="2.6" fill="#d62728"/>
+<line x1="484" y1="111" x2="498" y2="111" stroke="#d62728" stroke-width="2"/>
+<text x="502" y="114.5" font-size="9.5" fill="#222">VC-based</text>
+<path d="M486.2,250.7 L517.0,249.9 L557.9,248.2 L598.9,244.8 L639.8,240.8 L680.8,231.3 L721.7,188.7" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="486.2" cy="250.7" r="2.6" fill="#2ca02c"/>
+<circle cx="517.0" cy="249.9" r="2.6" fill="#2ca02c"/>
+<circle cx="557.9" cy="248.2" r="2.6" fill="#2ca02c"/>
+<circle cx="598.9" cy="244.8" r="2.6" fill="#2ca02c"/>
+<circle cx="639.8" cy="240.8" r="2.6" fill="#2ca02c"/>
+<circle cx="680.8" cy="231.3" r="2.6" fill="#2ca02c"/>
+<circle cx="721.7" cy="188.7" r="2.6" fill="#2ca02c"/>
+<line x1="484" y1="124" x2="498" y2="124" stroke="#2ca02c" stroke-width="2"/>
+<text x="502" y="127.5" font-size="9.5" fill="#222">composable</text>
+<path d="M486.2,252.4 L517.0,250.6 L557.9,244.1" fill="none" stroke="#9467bd" stroke-width="2"/>
+<circle cx="486.2" cy="252.4" r="2.6" fill="#9467bd"/>
+<circle cx="517.0" cy="250.6" r="2.6" fill="#9467bd"/>
+<circle cx="557.9" cy="244.1" r="2.6" fill="#9467bd"/>
+<line x1="484" y1="137" x2="498" y2="137" stroke="#9467bd" stroke-width="2"/>
+<text x="502" y="140.5" font-size="9.5" fill="#222">segbased</text>
+<path d="M486.2,252.8 L517.0,251.3 L557.9,245.8 L598.9,221.9" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<circle cx="486.2" cy="252.8" r="2.6" fill="#ff7f0e"/>
+<circle cx="517.0" cy="251.3" r="2.6" fill="#ff7f0e"/>
+<circle cx="557.9" cy="245.8" r="2.6" fill="#ff7f0e"/>
+<circle cx="598.9" cy="221.9" r="2.6" fill="#ff7f0e"/>
+<line x1="484" y1="150" x2="498" y2="150" stroke="#ff7f0e" stroke-width="2"/>
+<text x="502" y="153.5" font-size="9.5" fill="#222">shortest_path</text>
+<path d="M486.2,252.9 L517.0,249.7 L557.9,234.0" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="486.2" cy="252.9" r="2.6" fill="#1f77b4"/>
+<circle cx="517.0" cy="249.7" r="2.6" fill="#1f77b4"/>
+<circle cx="557.9" cy="234.0" r="2.6" fill="#1f77b4"/>
+<line x1="484" y1="163" x2="498" y2="163" stroke="#1f77b4" stroke-width="2"/>
+<text x="502" y="166.5" font-size="9.5" fill="#222">updown</text>
+</svg>

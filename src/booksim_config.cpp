@@ -329,6 +329,9 @@ BookSimConfig::BookSimConfig( )
 
   //==================Network file===========================
   AddStrField("network_file","");
+  AddStrField("routing_table_file","");
+  _int_map["anynet_quiet"] = 1;
+  _int_map["table_sf_mode"] = 1;
 }
 
 

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" style="background:#fff;font-family:sans-serif">
+<text x="450.0" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">ETRS (J. Supercomputing 2024) Fig. 20: Search Runtime (Log Scale, Python-Calibrated)</text>
+<text x="245.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Fig. 20(a): Runtime under 3x3 chiplet</text>
+<rect x="64" y="82" width="362" height="200" fill="#fafafa" stroke="#ccc"/>
+<line x1="64" y1="282.0" x2="426" y2="282.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="58" y="285.5" text-anchor="end" font-size="9.5" fill="#555">10^-1</text>
+<line x1="64" y1="232.0" x2="426" y2="232.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="58" y="235.5" text-anchor="end" font-size="9.5" fill="#555">10^0</text>
+<line x1="64" y1="182.0" x2="426" y2="182.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="58" y="185.5" text-anchor="end" font-size="9.5" fill="#555">10^1</text>
+<line x1="64" y1="132.0" x2="426" y2="132.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="58" y="135.5" text-anchor="end" font-size="9.5" fill="#555">10^2</text>
+<line x1="64" y1="82.0" x2="426" y2="82.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="58" y="85.5" text-anchor="end" font-size="9.5" fill="#555">10^3</text>
+<line x1="64.0" y1="82" x2="64.0" y2="282" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="64.0" y="297" text-anchor="middle" font-size="10" fill="#333">0.3</text>
+<line x1="154.5" y1="82" x2="154.5" y2="282" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="154.5" y="297" text-anchor="middle" font-size="10" fill="#333">0.4</text>
+<line x1="245.0" y1="82" x2="245.0" y2="282" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="245.0" y="297" text-anchor="middle" font-size="10" fill="#333">0.5</text>
+<line x1="335.5" y1="82" x2="335.5" y2="282" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="335.5" y="297" text-anchor="middle" font-size="10" fill="#333">0.6</text>
+<line x1="426.0" y1="82" x2="426.0" y2="282" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="426.0" y="297" text-anchor="middle" font-size="10" fill="#333">0.7</text>
+<text x="245.0" y="315" text-anchor="middle" font-size="10.5" fill="#333">Search Depth Index r</text>
+<text x="16" y="182.0" text-anchor="middle" font-size="10.5" fill="#333" transform="rotate(-90 16 182.0)">Runtime (s, log10)</text>
+<path d="M64.0,167.3 L154.5,143.2 L245.0,134.4 L335.5,143.2 L426.0,167.3" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle cx="64.0" cy="167.3" r="3.2" fill="#111111"/>
+<circle cx="154.5" cy="143.2" r="3.2" fill="#111111"/>
+<circle cx="245.0" cy="134.4" r="3.2" fill="#111111"/>
+<circle cx="335.5" cy="143.2" r="3.2" fill="#111111"/>
+<circle cx="426.0" cy="167.3" r="3.2" fill="#111111"/>
+<line x1="74" y1="268" x2="90" y2="268" stroke="#111111" stroke-width="2.2"/>
+<text x="94" y="271.5" font-size="9.5" fill="#222">BF</text>
+<path d="M64.0,198.5 L154.5,174.2 L245.0,165.6 L335.5,174.2 L426.0,198.5" fill="none" stroke="#d62728" stroke-width="2.2"/>
+<circle cx="64.0" cy="198.5" r="3.2" fill="#d62728"/>
+<circle cx="154.5" cy="174.2" r="3.2" fill="#d62728"/>
+<circle cx="245.0" cy="165.6" r="3.2" fill="#d62728"/>
+<circle cx="335.5" cy="174.2" r="3.2" fill="#d62728"/>
+<circle cx="426.0" cy="198.5" r="3.2" fill="#d62728"/>
+<line x1="152" y1="268" x2="168" y2="268" stroke="#d62728" stroke-width="2.2"/>
+<text x="172" y="271.5" font-size="9.5" fill="#222">Sym</text>
+<path d="M64.0,271.6 L154.5,280.3 L245.0,282.0 L335.5,282.0 L426.0,282.0" fill="none" stroke="#2ca02c" stroke-width="2.2"/>
+<circle cx="64.0" cy="271.6" r="3.2" fill="#2ca02c"/>
+<circle cx="154.5" cy="280.3" r="3.2" fill="#2ca02c"/>
+<circle cx="245.0" cy="282.0" r="3.2" fill="#2ca02c"/>
+<circle cx="335.5" cy="282.0" r="3.2" fill="#2ca02c"/>
+<circle cx="426.0" cy="282.0" r="3.2" fill="#2ca02c"/>
+<line x1="230" y1="268" x2="246" y2="268" stroke="#2ca02c" stroke-width="2.2"/>
+<text x="250" y="271.5" font-size="9.5" fill="#222">FTRA</text>
+<path d="M64.0,219.9 L154.5,219.9 L245.0,219.9 L335.5,219.9 L426.0,219.9" fill="none" stroke="#1f77b4" stroke-width="2.2"/>
+<circle cx="64.0" cy="219.9" r="3.2" fill="#1f77b4"/>
+<circle cx="154.5" cy="219.9" r="3.2" fill="#1f77b4"/>
+<circle cx="245.0" cy="219.9" r="3.2" fill="#1f77b4"/>
+<circle cx="335.5" cy="219.9" r="3.2" fill="#1f77b4"/>
+<circle cx="426.0" cy="219.9" r="3.2" fill="#1f77b4"/>
+<line x1="308" y1="268" x2="324" y2="268" stroke="#1f77b4" stroke-width="2.2"/>
+<text x="328" y="271.5" font-size="9.5" fill="#222">ETRS</text>
+<text x="695.0" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Fig. 20(b): Runtime under 4x4 chiplet</text>
+<rect x="514" y="82" width="362" height="200" fill="#fafafa" stroke="#ccc"/>
+<line x1="514" y1="282.0" x2="876" y2="282.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="508" y="285.5" text-anchor="end" font-size="9.5" fill="#555">10^1</text>
+<line x1="514" y1="253.4" x2="876" y2="253.4" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="508" y="256.9" text-anchor="end" font-size="9.5" fill="#555">10^2</text>
+<line x1="514" y1="224.9" x2="876" y2="224.9" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="508" y="228.4" text-anchor="end" font-size="9.5" fill="#555">10^3</text>
+<line x1="514" y1="196.3" x2="876" y2="196.3" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="508" y="199.8" text-anchor="end" font-size="9.5" fill="#555">10^4</text>
+<line x1="514" y1="167.7" x2="876" y2="167.7" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="508" y="171.2" text-anchor="end" font-size="9.5" fill="#555">10^5</text>
+<line x1="514" y1="139.1" x2="876" y2="139.1" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="508" y="142.6" text-anchor="end" font-size="9.5" fill="#555">10^6</text>
+<line x1="514" y1="110.6" x2="876" y2="110.6" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="508" y="114.1" text-anchor="end" font-size="9.5" fill="#555">10^7</text>
+<line x1="514" y1="82.0" x2="876" y2="82.0" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="508" y="85.5" text-anchor="end" font-size="9.5" fill="#555">10^8</text>
+<line x1="514.0" y1="82" x2="514.0" y2="282" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="514.0" y="297" text-anchor="middle" font-size="10" fill="#333">0.3</text>
+<line x1="604.5" y1="82" x2="604.5" y2="282" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="604.5" y="297" text-anchor="middle" font-size="10" fill="#333">0.4</text>
+<line x1="695.0" y1="82" x2="695.0" y2="282" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="695.0" y="297" text-anchor="middle" font-size="10" fill="#333">0.5</text>
+<line x1="785.5" y1="82" x2="785.5" y2="282" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="785.5" y="297" text-anchor="middle" font-size="10" fill="#333">0.6</text>
+<line x1="876.0" y1="82" x2="876.0" y2="282" stroke="#e6e6e6" stroke-dasharray="3,3"/>
+<text x="876.0" y="297" text-anchor="middle" font-size="10" fill="#333">0.7</text>
+<text x="695.0" y="315" text-anchor="middle" font-size="10.5" fill="#333">Search Depth Index r</text>
+<path d="M514.0,172.1 L604.5,151.5 L695.0,144.1 L785.5,151.5 L876.0,172.1" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle cx="514.0" cy="172.1" r="3.2" fill="#111111"/>
+<circle cx="604.5" cy="151.5" r="3.2" fill="#111111"/>
+<circle cx="695.0" cy="144.1" r="3.2" fill="#111111"/>
+<circle cx="785.5" cy="151.5" r="3.2" fill="#111111"/>
+<circle cx="876.0" cy="172.1" r="3.2" fill="#111111"/>
+<line x1="524" y1="268" x2="540" y2="268" stroke="#111111" stroke-width="2.2"/>
+<text x="544" y="271.5" font-size="9.5" fill="#222">BF</text>
+<path d="M514.0,194.5 L604.5,173.6 L695.0,166.4 L785.5,173.6 L876.0,194.5" fill="none" stroke="#d62728" stroke-width="2.2"/>
+<circle cx="514.0" cy="194.5" r="3.2" fill="#d62728"/>
+<circle cx="604.5" cy="173.6" r="3.2" fill="#d62728"/>
+<circle cx="695.0" cy="166.4" r="3.2" fill="#d62728"/>
+<circle cx="785.5" cy="173.6" r="3.2" fill="#d62728"/>
+<circle cx="876.0" cy="194.5" r="3.2" fill="#d62728"/>
+<line x1="602" y1="268" x2="618" y2="268" stroke="#d62728" stroke-width="2.2"/>
+<text x="622" y="271.5" font-size="9.5" fill="#222">Sym</text>
+<path d="M514.0,236.1 L604.5,233.9 L695.0,250.9 L785.5,282.0 L876.0,282.0" fill="none" stroke="#2ca02c" stroke-width="2.2"/>
+<circle cx="514.0" cy="236.1" r="3.2" fill="#2ca02c"/>
+<circle cx="604.5" cy="233.9" r="3.2" fill="#2ca02c"/>
+<circle cx="695.0" cy="250.9" r="3.2" fill="#2ca02c"/>
+<circle cx="785.5" cy="282.0" r="3.2" fill="#2ca02c"/>
+<circle cx="876.0" cy="282.0" r="3.2" fill="#2ca02c"/>
+<line x1="680" y1="268" x2="696" y2="268" stroke="#2ca02c" stroke-width="2.2"/>
+<text x="700" y="271.5" font-size="9.5" fill="#222">FTRA</text>
+<path d="M514.0,263.6 L604.5,263.6 L695.0,263.6 L785.5,263.6 L876.0,263.6" fill="none" stroke="#1f77b4" stroke-width="2.2"/>
+<circle cx="514.0" cy="263.6" r="3.2" fill="#1f77b4"/>
+<circle cx="604.5" cy="263.6" r="3.2" fill="#1f77b4"/>
+<circle cx="695.0" cy="263.6" r="3.2" fill="#1f77b4"/>
+<circle cx="785.5" cy="263.6" r="3.2" fill="#1f77b4"/>
+<circle cx="876.0" cy="263.6" r="3.2" fill="#1f77b4"/>
+<line x1="758" y1="268" x2="774" y2="268" stroke="#1f77b4" stroke-width="2.2"/>
+<text x="778" y="271.5" font-size="9.5" fill="#222">ETRS</text>
+</svg>
