@@ -80,6 +80,10 @@ void Flit::Reset()
   intm =-1;
   ph = -1;
   data = 0;
+  misroutes = 0;
+  in_recovery_lane = false;
+  redirects = 0;
+  orig_vc = -1;
 }  
 
 Flit * Flit::New() {

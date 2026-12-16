@@ -314,6 +314,25 @@ BookSimConfig::BookSimConfig( )
 
   //==================Network file===========================
   AddStrField("network_file","");
+
+  //==================Deadlock Recovery & Chiplet===========
+  AddStrField("recovery_scheme", "none");
+  _int_map["recovery_timeout"] = 128;
+  _int_map["disha_max_misroutes"] = 0;
+  _int_map["swap_duty_cycle"] = 1;
+  _int_map["swap_max_pkt_size"] = 5;
+  _int_map["drain_epoch"] = 64000;
+  _int_map["drain_predrain_window"] = 5;
+  _int_map["link_faults"] = 0;
+  _int_map["fault_seed"] = 0;
+  AddStrField("chiplet_topo", "active_interposer_4x4");
+  _int_map["nop_latency"] = 6;
+  _int_map["nop_bw_scale"] = 1;
+  _int_map["ipdr_packet_packing"] = 0;
+  _int_map["sb_time_slice"] = 16;
+  _int_map["sb_vnets"] = 1;
+  _int_map["dump_recovery_stats"] = 1;
+  _int_map["allow_deadlock_continue"] = 0;
 }
 
 

@@ -43,6 +43,7 @@
 #include "globals.hpp"
 
 typedef Channel<Credit> CreditChannel;
+class RecoveryManager;
 
 
 class Network : public TimedModule {
@@ -65,6 +66,8 @@ protected:
   vector<CreditChannel *> _chan_cred;
 
   deque<TimedModule *> _timed_modules;
+
+  RecoveryManager *_recovery_mgr;
 
   virtual void _ComputeSize( const Configuration &config ) = 0;
   virtual void _BuildNet( const Configuration &config ) = 0;
@@ -112,6 +115,11 @@ public:
   const vector<Router *> & GetRouters(){return _routers;}
   Router * GetRouter(int index) {return _routers[index];}
   int NumRouters() const {return _size;}
+
+  void InitRecoveryManager(const Configuration &config);
+  RecoveryManager *GetRecoveryManager() const { return _recovery_mgr; }
+  void OnFlitEjected(const Flit *f, int node);
+  void PrintRecoveryStats(ostream &os = cout) const;
 };
 
 #endif 

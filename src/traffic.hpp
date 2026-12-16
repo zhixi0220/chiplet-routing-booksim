@@ -82,6 +82,12 @@ public:
   virtual int dest(int source);
 };
 
+class BitRotTrafficPattern : public BitPermutationTrafficPattern {
+public:
+  BitRotTrafficPattern(int nodes);
+  virtual int dest(int source);
+};
+
 class DigitPermutationTrafficPattern : public PermutationTrafficPattern {
 protected:
   int _k;
@@ -119,6 +125,14 @@ protected:
 class UniformRandomTrafficPattern : public RandomTrafficPattern {
 public:
   UniformRandomTrafficPattern(int nodes);
+  virtual int dest(int source);
+};
+
+class MatrixTrafficPattern : public RandomTrafficPattern {
+private:
+  vector<vector<pair<double, int> > > _cdf;
+public:
+  MatrixTrafficPattern(int nodes, const string &filename);
   virtual int dest(int source);
 };
 

@@ -46,6 +46,7 @@
 #include "allocator.hpp"
 #include "switch_monitor.hpp"
 #include "buffer_monitor.hpp"
+#include "recovery_manager.hpp"
 
 IQRouter::IQRouter( Configuration const & config, Module *parent, 
 		    string const & name, int id, int inputs, int outputs )
@@ -171,6 +172,14 @@ IQRouter::IQRouter( Configuration const & config, Module *parent,
   _bufferMonitor = new BufferMonitor(inputs, _classes);
   _switchMonitor = new SwitchMonitor(inputs, outputs, _classes);
 
+  _recovery_mgr = NULL;
+  _hidden_recovery_vc = -1;
+  _vc_wait_cycles.assign(_inputs, vector<int>(_vcs, 0));
+  _vc_last_head_pid.assign(_inputs, vector<int>(_vcs, -1));
+  _out_port_inactive_cycles.assign(_outputs, 0);
+  _port_frozen_until.assign(_outputs, -1);
+  _vc_frozen.assign(_inputs, vector<bool>(_vcs, false));
+
 #ifdef TRACK_FLOWS
   for(int c = 0; c < _classes; ++c) {
     _stored_flits[c].resize(_inputs, 0);
@@ -225,6 +234,9 @@ void IQRouter::ReadInputs( )
 
 void IQRouter::_InternalStep( )
 {
+  if (_recovery_mgr) {
+    _UpdateRecoveryTimers();
+  }
   if(!_active) {
     return;
   }
@@ -629,6 +641,27 @@ void IQRouter::_VCAllocEvaluate( )
 	assert((out_vc >= 0) && (out_vc < _vcs));
 
 	int in_priority = iset->pri;
+	if (_recovery_mgr) {
+	  // Skip frozen ports/VCs or DRAIN pre-drain on Escape VC
+	  if (GetSimTime() < _port_frozen_until[out_port] || _vc_frozen[input][vc]) {
+	    continue;
+	  }
+	  if (vc == 0 && _recovery_mgr->IsDRAINPreDrain(GetSimTime())) {
+	    continue;
+	  }
+	  // Hide reserved recovery VC from normal packets
+	  if (_hidden_recovery_vc >= 0 && out_vc == _hidden_recovery_vc && !f->in_recovery_lane) {
+	    continue;
+	  }
+	  // Enforce IPDR VN separation during s_recovery
+	  if (!_recovery_mgr->CheckIPDRVCAllowed(_id, vc, out_vc, f)) {
+	    continue;
+	  }
+	}
+	int eff_out_priority = out_priority;
+	if (_recovery_mgr && f->in_recovery_lane) {
+	  eff_out_priority += 10000;
+	}
 	if(_vc_prioritize_empty && !dest_buf->IsEmptyFor(out_vc)) {
 	  assert(in_priority >= 0);
 	  in_priority += numeric_limits<int>::min();
@@ -681,7 +714,7 @@ void IQRouter::_VCAllocEvaluate( )
 	    int const input_and_vc
 	      = _vc_shuffle_requests ? (vc*_inputs + input) : (input*_vcs + vc);
 	    _vc_allocator->AddRequest(input_and_vc, out_port*_vcs + out_vc, 
-				      0, in_priority, out_priority);
+				      0, in_priority, eff_out_priority);
 	  }
 	}
       }
@@ -1248,6 +1281,14 @@ bool IQRouter::_SWAllocAddReq(int input, int vc, int output)
     
     Allocator * allocator = _sw_allocator;
     int prio = cur_buf->GetPriority(vc);
+    if (_recovery_mgr) {
+      if (GetSimTime() < _port_frozen_until[output] || _vc_frozen[input][vc]) {
+        return false;
+      }
+      if (f->in_recovery_lane) {
+        prio += 10000;
+      }
+    }
     
     if(_speculative && (cur_buf->GetState(vc) == VC::vc_alloc)) {
       if(_spec_sw_allocator) {
@@ -2257,6 +2298,11 @@ void IQRouter::_SendFlits( )
 	cout << "Outport " << output << endl << "Stop Mark" << endl;
       }
       _output_channels[output]->Send( f );
+      if (output >= 0 && output < (int)_out_port_inactive_cycles.size()) {
+        _out_port_inactive_cycles[output] = 0;
+      }
+    } else if (_recovery_mgr && output >= 0 && output < (int)_out_port_inactive_cycles.size()) {
+      ++_out_port_inactive_cycles[output];
     }
   }
 }
@@ -2382,4 +2428,295 @@ void IQRouter::_UpdateNOQ(int input, int vc, Flit const * f) {
 		 << " (NOQ)." << endl;
     }
   }
+}
+
+// ---------------------------------------------------------------------------
+// Deadlock Recovery Helper Methods
+// ---------------------------------------------------------------------------
+
+void IQRouter::_UpdateRecoveryTimers()
+{
+  for (int i = 0; i < _inputs; ++i) {
+    for (int v = 0; v < _vcs; ++v) {
+      if (_buf[i]->Empty(v)) {
+        _vc_wait_cycles[i][v] = 0;
+        _vc_last_head_pid[i][v] = -1;
+      } else {
+        Flit *f = _buf[i]->FrontFlit(v);
+        if (f && f->head) {
+          if (f->pid == _vc_last_head_pid[i][v]) {
+            ++_vc_wait_cycles[i][v];
+          } else {
+            _vc_last_head_pid[i][v] = f->pid;
+            _vc_wait_cycles[i][v] = 1;
+          }
+        } else {
+          _vc_wait_cycles[i][v] = 0;
+          _vc_last_head_pid[i][v] = -1;
+        }
+      }
+    }
+  }
+}
+
+void IQRouter::_PurgeVCFromPipelines(int input, int vc)
+{
+  // Remove any pending entries for (input, vc) from _route_vcs, _vc_alloc_vcs,
+  // _sw_alloc_vcs, _sw_hold_vcs
+  for (deque<pair<int, pair<int, int> > >::iterator it = _route_vcs.begin();
+       it != _route_vcs.end(); ) {
+    if (it->second.first == input && it->second.second == vc) {
+      it = _route_vcs.erase(it);
+    } else {
+      ++it;
+    }
+  }
+  for (deque<pair<int, pair<pair<int, int>, int> > >::iterator it = _vc_alloc_vcs.begin();
+       it != _vc_alloc_vcs.end(); ) {
+    if (it->second.first.first == input && it->second.first.second == vc) {
+      it = _vc_alloc_vcs.erase(it);
+    } else {
+      ++it;
+    }
+  }
+  for (deque<pair<int, pair<pair<int, int>, int> > >::iterator it = _sw_alloc_vcs.begin();
+       it != _sw_alloc_vcs.end(); ) {
+    if (it->second.first.first == input && it->second.first.second == vc) {
+      it = _sw_alloc_vcs.erase(it);
+    } else {
+      ++it;
+    }
+  }
+  for (deque<pair<int, pair<pair<int, int>, int> > >::iterator it = _sw_hold_vcs.begin();
+       it != _sw_hold_vcs.end(); ) {
+    if (it->second.first.first == input && it->second.first.second == vc) {
+      it = _sw_hold_vcs.erase(it);
+    } else {
+      ++it;
+    }
+  }
+}
+
+int IQRouter::GetVCWaitCycles(int input, int vc) const
+{
+  if (input < 0 || input >= _inputs || vc < 0 || vc >= _vcs) return 0;
+  return _vc_wait_cycles[input][vc];
+}
+
+int IQRouter::GetOutPortInactiveCycles(int output) const
+{
+  if (output < 0 || output >= _outputs) return 0;
+  return _out_port_inactive_cycles[output];
+}
+
+bool IQRouter::HasPacketWaitingForOutPort(int output) const
+{
+  for (int i = 0; i < _inputs; ++i) {
+    for (int v = 0; v < _vcs; ++v) {
+      if (_buf[i]->Empty(v)) continue;
+      if (GetRequestedOutPort(i, v) == output) return true;
+    }
+  }
+  return false;
+}
+
+bool IQRouter::AllVCsOccupied(int input) const
+{
+  if (input < 0 || input >= _inputs) return false;
+  int limit = (_hidden_recovery_vc >= 0) ? _hidden_recovery_vc : _vcs;
+  for (int v = 0; v < limit; ++v) {
+    if (_buf[input]->Empty(v)) return false;
+  }
+  return true;
+}
+
+Flit *IQRouter::PeekFrontFlit(int input, int vc) const
+{
+  if (input < 0 || input >= _inputs || vc < 0 || vc >= _vcs) return NULL;
+  return _buf[input]->FrontFlit(vc);
+}
+
+int IQRouter::GetRequestedOutPort(int input, int vc) const
+{
+  if (input < 0 || input >= _inputs || vc < 0 || vc >= _vcs) return -1;
+  if (_buf[input]->Empty(vc)) return -1;
+  VC::eVCState st = _buf[input]->GetState(vc);
+  if (st == VC::active) {
+    return _buf[input]->GetOutputPort(vc);
+  }
+  const OutputSet *rs = _buf[input]->GetRouteSet(vc);
+  if (rs) {
+    const set<OutputSet::sSetElement> &sl = rs->GetSet();
+    if (!sl.empty()) {
+      return sl.begin()->output_port;
+    }
+  }
+  return -1;
+}
+
+bool IQRouter::HasAlternativeFreeOutput(int input, int vc) const
+{
+  if (input < 0 || input >= _inputs || vc < 0 || vc >= _vcs) return false;
+  const OutputSet *rs = _buf[input]->GetRouteSet(vc);
+  if (!rs) return false;
+  const set<OutputSet::sSetElement> &sl = rs->GetSet();
+  for (set<OutputSet::sSetElement>::const_iterator it = sl.begin(); it != sl.end(); ++it) {
+    int op = it->output_port;
+    for (int ovc = it->vc_start; ovc <= it->vc_end; ++ovc) {
+      if (_next_buf[op]->IsAvailableFor(ovc) && !_next_buf[op]->IsFullFor(ovc)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+bool IQRouter::CanExtractWholePacket(int input, int vc) const
+{
+  if (input < 0 || input >= _inputs || vc < 0 || vc >= _vcs) return false;
+  if (_buf[input]->Empty(vc)) return false;
+  // Must have a complete packet (head at front, tail in buffer)
+  if (!_buf[input]->HasCompletePacket(vc)) return false;
+  // Must not be in active state with an already-allocated downstream VC (could leak downstream TakeBuffer!)
+  VC::eVCState st = _buf[input]->GetState(vc);
+  if (st == VC::active) return false;
+  // Must not be held by switch or in crossbar
+  for (size_t i = 0; i < _crossbar_flits.size(); ++i) {
+    if (_crossbar_flits[i].second.second.first == input &&
+        _crossbar_flits[i].second.first->vc == vc) {
+      return false;
+    }
+  }
+  if (_hold_switch_for_packet) {
+    int exp_in = input * _input_speedup + vc % _input_speedup;
+    if (_switch_hold_in[exp_in] >= 0) return false;
+  }
+  // Ensure no pending VC-alloc grant already written for this (input, vc)
+  for (size_t i = 0; i < _vc_alloc_vcs.size(); ++i) {
+    if (_vc_alloc_vcs[i].second.first.first == input &&
+        _vc_alloc_vcs[i].second.first.second == vc &&
+        _vc_alloc_vcs[i].second.second >= 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
+int IQRouter::FrontPacketSize(int input, int vc) const
+{
+  if (input < 0 || input >= _inputs || vc < 0 || vc >= _vcs) return 0;
+  return _buf[input]->FrontPacketSize(vc);
+}
+
+vector<Flit *> IQRouter::ExtractWholePacket(int input, int vc)
+{
+  vector<Flit *> flits;
+  int sz = _buf[input]->FrontPacketSize(vc);
+  if (sz <= 0) return flits;
+  _PurgeVCFromPipelines(input, vc);
+  for (int i = 0; i < sz; ++i) {
+    Flit *f = _buf[input]->RemoveFlit(vc);
+    assert(f);
+    flits.push_back(f);
+  }
+  if (_buf[input]->Empty(vc)) {
+    _buf[input]->SetState(vc, VC::idle);
+  }
+  _vc_wait_cycles[input][vc] = 0;
+  _vc_last_head_pid[input][vc] = -1;
+  return flits;
+}
+
+void IQRouter::InjectWholePacket(int input, int vc, const vector<Flit *> &flits)
+{
+  assert(!flits.empty());
+  _PurgeVCFromPipelines(input, vc);
+  _buf[input]->ResetPacketTracking(vc, flits.front()->pid);
+  for (size_t i = 0; i < flits.size(); ++i) {
+    Flit *f = flits[i];
+    f->vc = vc;
+    f->hops++;
+    _buf[input]->AddFlit(vc, f);
+  }
+  if (_routing_delay > 0) {
+    _buf[input]->SetState(vc, VC::routing);
+    _route_vcs.push_back(make_pair(-1, make_pair(input, vc)));
+  } else {
+    _buf[input]->Route(vc, _rf, this, flits.front(), input);
+    _buf[input]->SetState(vc, VC::vc_alloc);
+    if (_vc_allocator) {
+      _vc_alloc_vcs.push_back(make_pair(-1, make_pair(make_pair(input, vc), -1)));
+    }
+    if (_speculative) {
+      _sw_alloc_vcs.push_back(make_pair(-1, make_pair(make_pair(input, vc), -1)));
+    }
+  }
+  _vc_wait_cycles[input][vc] = 0;
+  _vc_last_head_pid[input][vc] = flits.front()->pid;
+  _active = true;
+}
+
+void IQRouter::ForceRerouteVC(int input, int vc)
+{
+  if (input < 0 || input >= _inputs || vc < 0 || vc >= _vcs) return;
+  if (_buf[input]->Empty(vc)) return;
+  if (_buf[input]->GetState(vc) == VC::active) return;
+  _PurgeVCFromPipelines(input, vc);
+  if (_routing_delay > 0) {
+    _buf[input]->SetState(vc, VC::routing);
+    _route_vcs.push_back(make_pair(-1, make_pair(input, vc)));
+  } else {
+    Flit *f = _buf[input]->FrontFlit(vc);
+    _buf[input]->Route(vc, _rf, this, f, input);
+    _buf[input]->SetState(vc, VC::vc_alloc);
+    if (_vc_allocator) {
+      _vc_alloc_vcs.push_back(make_pair(-1, make_pair(make_pair(input, vc), -1)));
+    }
+    if (_speculative) {
+      _sw_alloc_vcs.push_back(make_pair(-1, make_pair(make_pair(input, vc), -1)));
+    }
+  }
+  _vc_wait_cycles[input][vc] = 0;
+  _active = true;
+}
+
+void IQRouter::ForceDrainPort(int input, int vc, int out_port)
+{
+  if (input < 0 || input >= _inputs || vc < 0 || vc >= _vcs) return;
+  if (_buf[input]->Empty(vc)) return;
+  if (_buf[input]->GetState(vc) == VC::active) return;
+  Flit *f = _buf[input]->FrontFlit(vc);
+  if (!f) return;
+  _PurgeVCFromPipelines(input, vc);
+  _buf[input]->SetDirectRoute(vc, out_port, 0, 0, 100);
+  _buf[input]->SetState(vc, VC::vc_alloc);
+  if (_vc_allocator) {
+    _vc_alloc_vcs.push_back(make_pair(-1, make_pair(make_pair(input, vc), -1)));
+  }
+  if (_speculative) {
+    _sw_alloc_vcs.push_back(make_pair(-1, make_pair(make_pair(input, vc), -1)));
+  }
+  _vc_wait_cycles[input][vc] = 0;
+  _active = true;
+}
+
+void IQRouter::FreezePort(int output, int until_cycle)
+{
+  if (output < 0 || output >= _outputs) return;
+  if (until_cycle > _port_frozen_until[output]) {
+    _port_frozen_until[output] = until_cycle;
+  }
+  _active = true;
+}
+
+int IQRouter::GetNextBufAvailable(int output, int vc) const
+{
+  if (output < 0 || output >= _outputs || vc < 0 || vc >= _vcs) return 0;
+  return _next_buf[output]->AvailableFor(vc);
+}
+
+bool IQRouter::IsNextBufAvailable(int output, int vc) const
+{
+  if (output < 0 || output >= _outputs || vc < 0 || vc >= _vcs) return false;
+  return _next_buf[output]->IsAvailableFor(vc);
 }

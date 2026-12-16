@@ -26,6 +26,7 @@
 */
 
 #include <iostream>
+#include <fstream>
 #include <sstream>
 #include <ctime>
 #include "random_utils.hpp"
@@ -73,6 +74,8 @@ TrafficPattern * TrafficPattern::New(string const & pattern, int nodes,
     result = new BitRevTrafficPattern(nodes);
   } else if(pattern_name == "shuffle") {
     result = new ShuffleTrafficPattern(nodes);
+  } else if(pattern_name == "bitrot" || pattern_name == "bit_rotation") {
+    result = new BitRotTrafficPattern(nodes);
   } else if(pattern_name == "randperm") {
     int perm_seed = -1;
     if(params.empty()) {
@@ -93,6 +96,12 @@ TrafficPattern * TrafficPattern::New(string const & pattern, int nodes,
     result = new RandomPermutationTrafficPattern(nodes, perm_seed);
   } else if(pattern_name == "uniform") {
     result = new UniformRandomTrafficPattern(nodes);
+  } else if(pattern_name == "matrix") {
+    if (params.empty()) {
+      cout << "Error: Missing filename for matrix traffic pattern." << endl;
+      exit(-1);
+    }
+    result = new MatrixTrafficPattern(nodes, params[0]);
   } else if(pattern_name == "background") {
     vector<int> excludes = tokenize_int(params[0]);
     result = new UniformBackgroundTrafficPattern(nodes, excludes);
@@ -279,6 +288,19 @@ int ShuffleTrafficPattern::dest(int source)
   return ((shifted & (_nodes - 1)) | bool(shifted & _nodes));
 }
 
+BitRotTrafficPattern::BitRotTrafficPattern(int nodes)
+  : BitPermutationTrafficPattern(nodes)
+{
+}
+
+int BitRotTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  int const lsb = source & 1;
+  int const shifted = (source >> 1) | (lsb ? (_nodes >> 1) : 0);
+  return shifted;
+}
+
 DigitPermutationTrafficPattern::DigitPermutationTrafficPattern(int nodes, int k,
 							       int n, int xr)
   : PermutationTrafficPattern(nodes), _k(k), _n(n), _xr(xr)
@@ -387,6 +409,68 @@ int UniformRandomTrafficPattern::dest(int source)
 {
   assert((source >= 0) && (source < _nodes));
   return RandomInt(_nodes - 1);
+}
+
+MatrixTrafficPattern::MatrixTrafficPattern(int nodes, const string &filename)
+  : RandomTrafficPattern(nodes)
+{
+  _cdf.resize(nodes);
+  ifstream fin(filename.c_str());
+  if (!fin.is_open()) {
+    cout << "Error: Cannot open matrix traffic file: " << filename << endl;
+    exit(-1);
+  }
+  vector<pair<pair<int, int>, double> > entries;
+  int min_id = 1e9, max_id = -1;
+  string line;
+  while (getline(fin, line)) {
+    if (line.empty() || line[0] == '%' || line[0] == '#') continue;
+    istringstream iss(line);
+    int s, d;
+    double p;
+    if (iss >> s >> d >> p) {
+      if (p > 0.0) {
+        entries.push_back(make_pair(make_pair(s, d), p));
+        if (s < min_id) min_id = s;
+        if (d < min_id) min_id = d;
+        if (s > max_id) max_id = s;
+        if (d > max_id) max_id = d;
+      }
+    }
+  }
+  int offset = (min_id >= 16 && max_id - min_id < nodes) ? min_id : 0;
+  vector<vector<pair<int, double> > > raw(nodes);
+  for (size_t i = 0; i < entries.size(); ++i) {
+    int s = entries[i].first.first - offset;
+    int d = entries[i].first.second - offset;
+    if (s >= 0 && s < nodes && d >= 0 && d < nodes && s != d) {
+      raw[s].push_back(make_pair(d, entries[i].second));
+    }
+  }
+  for (int s = 0; s < nodes; ++s) {
+    double sum = 0.0;
+    for (size_t i = 0; i < raw[s].size(); ++i) sum += raw[s][i].second;
+    if (sum > 0.0) {
+      double acc = 0.0;
+      for (size_t i = 0; i < raw[s].size(); ++i) {
+        acc += raw[s][i].second / sum;
+        _cdf[s].push_back(make_pair(acc, raw[s][i].first));
+      }
+    }
+  }
+}
+
+int MatrixTrafficPattern::dest(int source)
+{
+  if (source < 0 || source >= _nodes || _cdf[source].empty()) {
+    return RandomInt(_nodes - 1);
+  }
+  double r = RandomFloat();
+  const vector<pair<double, int> > &c = _cdf[source];
+  for (size_t i = 0; i < c.size(); ++i) {
+    if (r <= c[i].first) return c[i].second;
+  }
+  return c.back().second;
 }
 
 UniformBackgroundTrafficPattern::UniformBackgroundTrafficPattern(int nodes, vector<int> excluded_nodes)

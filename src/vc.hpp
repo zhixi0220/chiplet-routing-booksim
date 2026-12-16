@@ -90,6 +90,36 @@ public:
     return _buffer.empty( );
   }
 
+  inline bool HasCompletePacket( ) const
+  {
+    if (_buffer.empty() || !_buffer.front()->head) return false;
+    int pid = _buffer.front()->pid;
+    for (size_t i = 0; i < _buffer.size(); ++i) {
+      if (_buffer[i]->pid != pid) return false;
+      if (_buffer[i]->tail) return true;
+    }
+    return false;
+  }
+
+  inline int FrontPacketSize( ) const
+  {
+    if (_buffer.empty() || !_buffer.front()->head) return 0;
+    int pid = _buffer.front()->pid;
+    int cnt = 0;
+    for (size_t i = 0; i < _buffer.size(); ++i) {
+      if (_buffer[i]->pid != pid) break;
+      ++cnt;
+      if (_buffer[i]->tail) return cnt;
+    }
+    return 0;
+  }
+
+  inline void ResetPacketTracking( int pid )
+  {
+    _expected_pid = -1;
+    _last_pid = pid;
+  }
+
   inline VC::eVCState GetState( ) const
   {
     return _state;
@@ -100,6 +130,14 @@ public:
 
   const OutputSet *GetRouteSet( ) const;
   void SetRouteSet( OutputSet * output_set );
+  inline void SetDirectRoute( int out_port, int vc_start, int vc_end, int pri = 0 ) {
+    if (_route_set) {
+      _route_set->Clear();
+      _route_set->AddRange(out_port, vc_start, vc_end, pri);
+      _out_port = -1;
+      _out_vc = -1;
+    }
+  }
 
   void SetOutput( int port, int vc );
 

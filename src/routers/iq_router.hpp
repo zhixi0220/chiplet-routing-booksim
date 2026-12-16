@@ -47,6 +47,7 @@ class BufferState;
 class Allocator;
 class SwitchMonitor;
 class BufferMonitor;
+class RecoveryManager;
 
 class IQRouter : public Router {
 
@@ -147,6 +148,18 @@ class IQRouter : public Router {
 
   SwitchMonitor * _switchMonitor ;
   BufferMonitor * _bufferMonitor ;
+
+  // Deadlock recovery hooks
+  RecoveryManager * _recovery_mgr;
+  int _hidden_recovery_vc;
+  vector<vector<int> > _vc_wait_cycles;
+  vector<vector<int> > _vc_last_head_pid;
+  vector<int> _out_port_inactive_cycles;
+  vector<int> _port_frozen_until;
+  vector<vector<bool> > _vc_frozen;
+
+  void _UpdateRecoveryTimers();
+  void _PurgeVCFromPipelines(int input, int vc);
   
 public:
 
@@ -178,6 +191,27 @@ public:
   SwitchMonitor const * const GetSwitchMonitor() const {return _switchMonitor;}
   BufferMonitor const * const GetBufferMonitor() const {return _bufferMonitor;}
 
+  // RecoveryManager interface
+  void SetRecoveryManager(RecoveryManager *mgr) { _recovery_mgr = mgr; }
+  void SetHiddenRecoveryVC(int vc) { _hidden_recovery_vc = vc; }
+  int GetHiddenRecoveryVC() const { return _hidden_recovery_vc; }
+  int GetVCWaitCycles(int input, int vc) const;
+  int GetOutPortInactiveCycles(int output) const;
+  bool HasPacketWaitingForOutPort(int output) const;
+  bool AllVCsOccupied(int input) const;
+  Flit *PeekFrontFlit(int input, int vc) const;
+  int GetRequestedOutPort(int input, int vc) const;
+  bool HasAlternativeFreeOutput(int input, int vc) const;
+  bool CanExtractWholePacket(int input, int vc) const;
+  int FrontPacketSize(int input, int vc) const;
+  vector<Flit *> ExtractWholePacket(int input, int vc);
+  void InjectWholePacket(int input, int vc, const vector<Flit *> &flits);
+  void ForceRerouteVC(int input, int vc);
+  void ForceDrainPort(int input, int vc, int out_port);
+  void FreezePort(int output, int until_cycle);
+  BufferState *GetNextBufferState(int output) { return _next_buf[output]; }
+  int GetNextBufAvailable(int output, int vc) const;
+  bool IsNextBufAvailable(int output, int vc) const;
 };
 
 #endif

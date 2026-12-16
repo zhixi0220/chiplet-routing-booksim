@@ -191,6 +191,9 @@ public:
 
   void TakeBuffer( int vc = 0, int tag = 0 );
 
+  // Recovery helpers: maintain exact occupancy/in-use accounting during atomic packet swaps/shifts
+  void AdjustOccupancyForRecovery( int vc, int delta, int new_pid, bool mark_occupied );
+
   inline bool IsFull() const {
     assert(_occupancy <= _size);
     return (_occupancy == _size);

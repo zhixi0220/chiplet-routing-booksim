@@ -663,6 +663,23 @@ void BufferState::TakeBuffer( int vc, int tag )
   _buffer_policy->TakeBuffer(vc);
 }
 
+void BufferState::AdjustOccupancyForRecovery( int vc, int delta, int new_pid, bool mark_occupied )
+{
+  assert( ( vc >= 0 ) && ( vc < _vcs ) );
+  _occupancy += delta;
+  _vc_occupancy[vc] += delta;
+  assert(_occupancy >= 0 && _occupancy <= _size);
+  assert(_vc_occupancy[vc] >= 0);
+  if (mark_occupied) {
+    if (_in_use_by[vc] < 0) _in_use_by[vc] = 0;
+    _tail_sent[vc] = true;
+    _last_pid[vc] = new_pid;
+  } else if (_vc_occupancy[vc] == 0) {
+    _in_use_by[vc] = -1;
+    _tail_sent[vc] = true;
+  }
+}
+
 void BufferState::Display( ostream & os ) const
 {
   os << FullName() << " :" << endl;

@@ -355,6 +355,7 @@ TrafficManager::TrafficManager( const Configuration &config, const vector<Networ
 
     _print_csv_results = config.GetInt( "print_csv_results" );
     _deadlock_warn_timeout = config.GetInt( "deadlock_warn_timeout" );
+  _allow_deadlock_continue = (config.GetInt( "allow_deadlock_continue" ) != 0);
 
     string watch_file = config.GetStr( "watch_file" );
     if((watch_file != "") && (watch_file != "-")) {
@@ -968,6 +969,7 @@ void TrafficManager::_Step( )
         for ( int n = 0; n < _nodes; ++n ) {
             Flit * const f = _net[subnet]->ReadFlit( n );
             if ( f ) {
+                _net[subnet]->OnFlitEjected(f, n);
                 if(f->watch) {
                     *gWatchOut << GetSimTime() << " | "
                                << "node" << n << " | "
@@ -1642,7 +1644,18 @@ bool TrafficManager::Run( )
             _injection_process[c]->reset();
         }
 
-        if ( !_SingleSim( ) ) {
+        bool sim_ok = _SingleSim( );
+        if ( !sim_ok ) {
+            int tot_sent_p = 0, tot_acc_p = 0;
+            for (int c = 0; c < _classes; ++c) {
+                for (int n = 0; n < _nodes; ++n) {
+                    tot_sent_p += _sent_packets[c][n];
+                    tot_acc_p += _accepted_packets[c][n];
+                }
+            }
+            double ratio = (tot_sent_p > 0) ? ((double)tot_acc_p / (double)tot_sent_p) : 0.0;
+            cout << "DELIVERY_RATIO = " << ratio << " (" << tot_acc_p << "/" << tot_sent_p << ")" << endl;
+            if (!_net.empty() && _net[0]) _net[0]->PrintRecoveryStats(cout);
             cout << "Simulation unstable, ending ..." << endl;
             return false;
         }
@@ -1657,7 +1670,7 @@ bool TrafficManager::Run( )
             packets_left |= !_total_in_flight_flits[c].empty();
         }
 
-        while( packets_left ) { 
+        while( packets_left && (!_allow_deadlock_continue || empty_steps < 2000) ) { 
             _Step( ); 
 
             ++empty_steps;
@@ -1672,9 +1685,20 @@ bool TrafficManager::Run( )
             }
         }
         //wait until all the credits are drained as well
-        while(Credit::OutStanding()!=0){
+        int cred_steps = 0;
+        while(Credit::OutStanding()!=0 && (!_allow_deadlock_continue || cred_steps < 1000)){
             _Step();
+            ++cred_steps;
         }
+        int tot_sent_p = 0, tot_acc_p = 0;
+        for (int c = 0; c < _classes; ++c) {
+            for (int n = 0; n < _nodes; ++n) {
+                tot_sent_p += _sent_packets[c][n];
+                tot_acc_p += _accepted_packets[c][n];
+            }
+        }
+        double ratio = (tot_sent_p > 0) ? ((double)tot_acc_p / (double)tot_sent_p) : 1.0;
+        cout << "DELIVERY_RATIO = " << ratio << " (" << tot_acc_p << "/" << tot_sent_p << ")" << endl;
         _empty_network = false;
 
         //for the love of god don't ever say "Time taken" anywhere else
@@ -2169,6 +2193,9 @@ void TrafficManager::DisplayOverallStats( ostream & os ) const {
            << " (" << _total_sims << " samples)" << endl;
 #endif
     
+    }
+    if (!_net.empty() && _net[0]) {
+        _net[0]->PrintRecoveryStats(os);
     }
   
 }

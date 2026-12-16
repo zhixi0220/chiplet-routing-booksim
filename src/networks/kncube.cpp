@@ -37,6 +37,7 @@
 #include <ctime>
 #include <cassert>
 #include "kncube.hpp"
+#include "recovery_routing.hpp"
 #include "random_utils.hpp"
 #include "misc_utils.hpp"
  //#include "iq_router.hpp"
@@ -165,6 +166,12 @@ void KNCube::_BuildNet( const Configuration &config )
     _routers[node]->AddOutputChannel( _eject[node], _eject_cred[node] );
     _inject[node]->SetLatency( 1 );
     _eject[node]->SetLatency( 1 );
+  }
+
+  if ( _mesh && _n == 2 ) {
+    int lf = config.GetInt("link_faults");
+    int fs = config.GetInt("fault_seed");
+    BuildFaultyMeshTables( this, _k, lf, fs );
   }
 }
 

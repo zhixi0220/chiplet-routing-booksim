@@ -76,6 +76,26 @@ public:
     return _vc[vc]->Empty( );
   }
 
+  inline bool HasCompletePacket( int vc ) const
+  {
+    return _vc[vc]->HasCompletePacket();
+  }
+
+  inline int FrontPacketSize( int vc ) const
+  {
+    return _vc[vc]->FrontPacketSize();
+  }
+
+  inline void ResetPacketTracking( int vc, int pid )
+  {
+    _vc[vc]->ResetPacketTracking(pid);
+  }
+
+  inline int GetNumVCs( ) const
+  {
+    return (int)_vc.size();
+  }
+
   inline bool Full( ) const
   {
     return _occupancy >= _size;
@@ -99,6 +119,11 @@ public:
   inline void SetRouteSet( int vc, OutputSet * output_set )
   {
     _vc[vc]->SetRouteSet(output_set);
+  }
+
+  inline void SetDirectRoute( int vc, int out_port, int vc_start, int vc_end, int pri = 0 )
+  {
+    _vc[vc]->SetDirectRoute(out_port, vc_start, vc_end, pri);
   }
 
   inline void SetOutput( int vc, int out_port, int out_vc )

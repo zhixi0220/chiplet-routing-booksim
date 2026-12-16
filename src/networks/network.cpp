@@ -47,6 +47,8 @@
 #include "fattree.hpp"
 #include "anynet.hpp"
 #include "dragonfly.hpp"
+#include "chiplet_recovery.hpp"
+#include "recovery_manager.hpp"
 
 
 Network::Network( const Configuration &config, const string & name ) :
@@ -56,10 +58,12 @@ Network::Network( const Configuration &config, const string & name ) :
   _nodes    = -1; 
   _channels = -1;
   _classes  = config.GetInt("classes");
+  _recovery_mgr = NULL;
 }
 
 Network::~Network( )
 {
+  if ( _recovery_mgr ) delete _recovery_mgr;
   for ( int r = 0; r < _size; ++r ) {
     if ( _routers[r] ) delete _routers[r];
   }
@@ -111,6 +115,9 @@ Network * Network::New(const Configuration & config, const string & name)
   } else if ( topo == "dragonflynew"){
     DragonFlyNew::RegisterRoutingFunctions() ;
     n = new DragonFlyNew(config, name);
+  } else if ( topo == "chiplet_recovery"){
+    ChipletRecoveryNet::RegisterRoutingFunctions() ;
+    n = new ChipletRecoveryNet(config, name);
   } else {
     cerr << "Unknown topology: " << topo << endl;
   }
@@ -120,6 +127,9 @@ Network * Network::New(const Configuration & config, const string & name)
    */
   if ( n && ( config.GetInt( "link_failures" ) > 0 ) ) {
     n->InsertRandomFaults( config );
+  }
+  if ( n ) {
+    n->InitRecoveryManager( config );
   }
   return n;
 }
@@ -194,6 +204,72 @@ void Network::Evaluate( )
       iter != _timed_modules.end();
       ++iter) {
     (*iter)->Evaluate( );
+  }
+  if (_recovery_mgr) {
+    _recovery_mgr->Evaluate();
+  }
+}
+
+void Network::InitRecoveryManager(const Configuration &config)
+{
+  string rs = config.GetStr("recovery_scheme");
+  if (rs == "none" || rs.empty()) {
+    _recovery_mgr = NULL;
+    return;
+  }
+  _recovery_mgr = new RecoveryManager(this, config);
+  _recovery_mgr->Init();
+
+  // If this is a ChipletRecoveryNet, populate chiplet metadata, port types, and faults
+  ChipletRecoveryNet *cnet = dynamic_cast<ChipletRecoveryNet *>(this);
+  if (cnet) {
+    for (int r = 0; r < _size; ++r) {
+      const ChipletRecoveryNet::RouterInfo &ri = cnet->GetRouterInfo(r);
+      RecoveryManager::ChipletMeta meta;
+      meta.router_chiplet_id = ri.chiplet_id;
+      meta.is_interposer = ri.is_interposer;
+      meta.is_boundary = ri.is_boundary;
+      meta.is_root = ri.is_root;
+      meta.root_chiplet_id = ri.root_chiplet_id;
+      meta.x = ri.x;
+      meta.y = ri.y;
+      _recovery_mgr->SetChipletMeta(r, meta);
+      for (int p = 0; p < ri.num_ports; ++p) {
+        if (ri.port_is_vup[p] || ri.port_is_vdown[p] || ri.port_is_d2d[p]) {
+          _recovery_mgr->MarkPortType(r, p, ri.port_is_vup[p], ri.port_is_vdown[p], ri.port_is_d2d[p]);
+        }
+        if (ri.port_faulty[p]) {
+          _recovery_mgr->MarkLinkFaulty(r, p);
+        }
+      }
+    }
+  } else {
+    // Propagate any faulty output channels (e.g. faulty mesh)
+    for (int r = 0; r < _size; ++r) {
+      for (int p = 0; p < _routers[r]->NumOutputs(); ++p) {
+        if (_routers[r]->IsFaultyOutput(p)) {
+          _recovery_mgr->MarkLinkFaulty(r, p);
+        }
+      }
+    }
+    if (_recovery_mgr->GetScheme() == RecoveryManager::DRAIN) {
+      // Rebuild drain cycle after faults are marked
+      _recovery_mgr->Init();
+    }
+  }
+}
+
+void Network::OnFlitEjected(const Flit *f, int node)
+{
+  if (_recovery_mgr) {
+    _recovery_mgr->OnFlitEjected(f, node);
+  }
+}
+
+void Network::PrintRecoveryStats(ostream &os) const
+{
+  if (_recovery_mgr) {
+    _recovery_mgr->PrintStats(os);
   }
 }
 

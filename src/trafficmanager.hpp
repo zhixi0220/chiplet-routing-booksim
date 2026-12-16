@@ -130,6 +130,7 @@ protected:
 
   int _deadlock_timer;
   int _deadlock_warn_timeout;
+  bool _allow_deadlock_continue;
 
   // ============ request & replies ==========================
 

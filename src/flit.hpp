@@ -77,6 +77,12 @@ public:
   // phase in multi-phase algorithms
   mutable int ph;
 
+  // Deadlock recovery metadata
+  mutable int misroutes;
+  mutable bool in_recovery_lane;
+  mutable int redirects;
+  mutable int orig_vc;
+
   // Fields for arbitrary data
   void* data ;
 
