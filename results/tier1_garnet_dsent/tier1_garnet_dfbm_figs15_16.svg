@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="400" viewBox="0 0 980 400">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222;} .title{font-size:15px;font-weight:bold;} .sub{font-size:12px;font-weight:bold;} .lbl{font-size:10px;} .tick{font-size:9px;fill:#444;}</style>
+<text x="490.0" y="24" text-anchor="middle" class="title">Native gem5 Garnet 3.0 (2-cycle VCT): DFBM Fig. 15 (CVN-DB Capacity) &amp; Fig. 16 (Shared vs Dedicated)</text>
+<rect x="70" y="65" width="405" height="275" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text x="272.5" y="57" text-anchor="middle" class="sub">Fig. 15(a) CVN-DB Capacity Sensitivity (2 VCs/VN)</text>
+<line x1="70" y1="340.0" x2="475" y2="340.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="343.0" text-anchor="end" class="tick">0</text>
+<line x1="70" y1="271.2" x2="475" y2="271.2" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="274.2" text-anchor="end" class="tick">40</text>
+<line x1="70" y1="202.5" x2="475" y2="202.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="205.5" text-anchor="end" class="tick">80</text>
+<line x1="70" y1="133.8" x2="475" y2="133.8" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="136.8" text-anchor="end" class="tick">120</text>
+<line x1="70" y1="65.0" x2="475" y2="65.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="68.0" text-anchor="end" class="tick">160</text>
+<line x1="70.0" y1="65" x2="70.0" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+<text x="70.0" y="353" text-anchor="middle" class="tick">0.00</text>
+<line x1="171.2" y1="65" x2="171.2" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+<text x="171.2" y="353" text-anchor="middle" class="tick">0.07</text>
+<line x1="272.5" y1="65" x2="272.5" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+<text x="272.5" y="353" text-anchor="middle" class="tick">0.13</text>
+<line x1="373.8" y1="65" x2="373.8" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+<text x="373.8" y="353" text-anchor="middle" class="tick">0.20</text>
+<line x1="475.0" y1="65" x2="475.0" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+<text x="475.0" y="353" text-anchor="middle" class="tick">0.27</text>
+<text x="272.5" y="368" text-anchor="middle" class="lbl">Injection Rate (flits/node/cycle)</text>
+<text x="34" y="202.5" text-anchor="middle" class="lbl" transform="rotate(-90 34 202.5)">Avg Packet Latency (cycles)</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="140.1,295.9 210.3,293.6 280.4,287.5 333.0,128.2"/>
+<circle cx="140.1" cy="295.9" r="2.6" fill="#d62728"/>
+<circle cx="210.3" cy="293.6" r="2.6" fill="#d62728"/>
+<circle cx="280.4" cy="287.5" r="2.6" fill="#d62728"/>
+<circle cx="333.0" cy="128.2" r="2.6" fill="#d62728"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="140.1,295.9 210.3,293.6 280.4,287.3 333.0,165.3"/>
+<circle cx="140.1" cy="295.9" r="2.6" fill="#ff7f0e"/>
+<circle cx="210.3" cy="293.6" r="2.6" fill="#ff7f0e"/>
+<circle cx="280.4" cy="287.3" r="2.6" fill="#ff7f0e"/>
+<circle cx="333.0" cy="165.3" r="2.6" fill="#ff7f0e"/>
+<polyline fill="none" stroke="#bcbd22" stroke-width="2" points="140.1,295.9 210.3,293.6 280.4,287.4 333.0,163.5"/>
+<circle cx="140.1" cy="295.9" r="2.6" fill="#bcbd22"/>
+<circle cx="210.3" cy="293.6" r="2.6" fill="#bcbd22"/>
+<circle cx="280.4" cy="287.4" r="2.6" fill="#bcbd22"/>
+<circle cx="333.0" cy="163.5" r="2.6" fill="#bcbd22"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="140.1,295.9 210.3,293.6 280.4,287.3 333.0,185.0"/>
+<circle cx="140.1" cy="295.9" r="2.6" fill="#2ca02c"/>
+<circle cx="210.3" cy="293.6" r="2.6" fill="#2ca02c"/>
+<circle cx="280.4" cy="287.3" r="2.6" fill="#2ca02c"/>
+<circle cx="333.0" cy="185.0" r="2.6" fill="#2ca02c"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="140.1,295.9 210.3,293.6 280.4,287.3 333.0,177.4"/>
+<circle cx="140.1" cy="295.9" r="2.6" fill="#1f77b4"/>
+<circle cx="210.3" cy="293.6" r="2.6" fill="#1f77b4"/>
+<circle cx="280.4" cy="287.3" r="2.6" fill="#1f77b4"/>
+<circle cx="333.0" cy="177.4" r="2.6" fill="#1f77b4"/>
+<polyline fill="none" stroke="#333333" stroke-width="2" stroke-dasharray="4,2" points="140.1,295.9 210.3,293.6 280.4,287.3 333.0,169.4"/>
+<circle cx="140.1" cy="295.9" r="2.6" fill="#333333"/>
+<circle cx="210.3" cy="293.6" r="2.6" fill="#333333"/>
+<circle cx="280.4" cy="287.3" r="2.6" fill="#333333"/>
+<circle cx="333.0" cy="169.4" r="2.6" fill="#333333"/>
+<line x1="78" y1="76" x2="94" y2="76" stroke="#d62728" stroke-width="2"/>
+<text x="98" y="79" class="tick">CVN-DB=2</text>
+<line x1="78" y1="89" x2="94" y2="89" stroke="#ff7f0e" stroke-width="2"/>
+<text x="98" y="92" class="tick">CVN-DB=4</text>
+<line x1="78" y1="102" x2="94" y2="102" stroke="#bcbd22" stroke-width="2"/>
+<text x="98" y="105" class="tick">CVN-DB=6</text>
+<line x1="78" y1="115" x2="94" y2="115" stroke="#2ca02c" stroke-width="2"/>
+<text x="98" y="118" class="tick">CVN-DB=8</text>
+<line x1="78" y1="128" x2="94" y2="128" stroke="#1f77b4" stroke-width="2"/>
+<text x="98" y="131" class="tick">CVN-DB=12</text>
+<line x1="78" y1="141" x2="94" y2="141" stroke="#333333" stroke-width="2" stroke-dasharray="4,2"/>
+<text x="98" y="144" class="tick">CVN-DB=Infinite</text>
+<rect x="540" y="65" width="405" height="275" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text x="742.5" y="57" text-anchor="middle" class="sub">Fig. 16 Shared CVN-DB vs Per-VN Dedicated Buffer</text>
+<line x1="540" y1="340.0" x2="945" y2="340.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="343.0" text-anchor="end" class="tick">0</text>
+<line x1="540" y1="271.2" x2="945" y2="271.2" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="274.2" text-anchor="end" class="tick">40</text>
+<line x1="540" y1="202.5" x2="945" y2="202.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="205.5" text-anchor="end" class="tick">80</text>
+<line x1="540" y1="133.8" x2="945" y2="133.8" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="136.8" text-anchor="end" class="tick">120</text>
+<line x1="540" y1="65.0" x2="945" y2="65.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="68.0" text-anchor="end" class="tick">160</text>
+<line x1="540.0" y1="65" x2="540.0" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+<text x="540.0" y="353" text-anchor="middle" class="tick">0.00</text>
+<line x1="641.2" y1="65" x2="641.2" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+<text x="641.2" y="353" text-anchor="middle" class="tick">0.07</text>
+<line x1="742.5" y1="65" x2="742.5" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+<text x="742.5" y="353" text-anchor="middle" class="tick">0.13</text>
+<line x1="843.8" y1="65" x2="843.8" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+<text x="843.8" y="353" text-anchor="middle" class="tick">0.20</text>
+<line x1="945.0" y1="65" x2="945.0" y2="340" stroke="#e5e5e5" stroke-width="1"/>
+<text x="945.0" y="353" text-anchor="middle" class="tick">0.27</text>
+<text x="742.5" y="368" text-anchor="middle" class="lbl">Injection Rate (flits/node/cycle)</text>
+<text x="504" y="202.5" text-anchor="middle" class="lbl" transform="rotate(-90 504 202.5)">Avg Packet Latency (cycles)</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="575.1,296.5 645.2,295.0 715.3,291.7 785.5,261.7"/>
+<circle cx="575.1" cy="296.5" r="2.6" fill="#d62728"/>
+<circle cx="645.2" cy="295.0" r="2.6" fill="#d62728"/>
+<circle cx="715.3" cy="291.7" r="2.6" fill="#d62728"/>
+<circle cx="785.5" cy="261.7" r="2.6" fill="#d62728"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" stroke-dasharray="5,3" points="575.1,296.5 645.2,295.0 715.3,291.7 785.5,261.1"/>
+<circle cx="575.1" cy="296.5" r="2.6" fill="#ff7f0e"/>
+<circle cx="645.2" cy="295.0" r="2.6" fill="#ff7f0e"/>
+<circle cx="715.3" cy="291.7" r="2.6" fill="#ff7f0e"/>
+<circle cx="785.5" cy="261.1" r="2.6" fill="#ff7f0e"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="575.1,296.5 645.2,295.1 715.3,292.6 785.5,286.2 855.6,146.7"/>
+<circle cx="575.1" cy="296.5" r="2.6" fill="#1f77b4"/>
+<circle cx="645.2" cy="295.1" r="2.6" fill="#1f77b4"/>
+<circle cx="715.3" cy="292.6" r="2.6" fill="#1f77b4"/>
+<circle cx="785.5" cy="286.2" r="2.6" fill="#1f77b4"/>
+<circle cx="855.6" cy="146.7" r="2.6" fill="#1f77b4"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" stroke-dasharray="5,3" points="575.1,296.5 645.2,295.1 715.3,292.6 785.5,286.3 855.6,146.2"/>
+<circle cx="575.1" cy="296.5" r="2.6" fill="#2ca02c"/>
+<circle cx="645.2" cy="295.1" r="2.6" fill="#2ca02c"/>
+<circle cx="715.3" cy="292.6" r="2.6" fill="#2ca02c"/>
+<circle cx="785.5" cy="286.3" r="2.6" fill="#2ca02c"/>
+<circle cx="855.6" cy="146.2" r="2.6" fill="#2ca02c"/>
+<line x1="548" y1="76" x2="564" y2="76" stroke="#d62728" stroke-width="2"/>
+<text x="568" y="79" class="tick">2VCs-Share</text>
+<line x1="548" y1="89" x2="564" y2="89" stroke="#ff7f0e" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="568" y="92" class="tick">2VCs-Dedicated</text>
+<line x1="548" y1="102" x2="564" y2="102" stroke="#1f77b4" stroke-width="2"/>
+<text x="568" y="105" class="tick">4VCs-Share</text>
+<line x1="548" y1="115" x2="564" y2="115" stroke="#2ca02c" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="568" y="118" class="tick">4VCs-Dedicated</text>
+</svg>

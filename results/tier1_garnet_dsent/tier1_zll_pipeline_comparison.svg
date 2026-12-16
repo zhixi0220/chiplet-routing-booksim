@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222;} .title{font-size:15px;font-weight:bold;} .sub{font-size:12px;font-weight:bold;} .lbl{font-size:10px;} .tick{font-size:9px;fill:#444;}</style>
+<text x="480.0" y="24" text-anchor="middle" class="title">Tier 1 Verification: Zero-Load Latency — BookSim 2.0 (4-stage) vs gem5 Garnet 3.0 (2-cyc &amp; 1-cyc VCT)</text>
+<rect x="65" y="62" width="405" height="290" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text x="267.5" y="54" text-anchor="middle" class="sub">Uniform 16 VLs (DFBM Fig. 10)</text>
+<rect x="65" y="236.0" width="405" height="31.6" fill="#d62728" fill-opacity="0.10"/>
+<text x="466" y="247.0" text-anchor="end" class="tick" fill="#a01010">DFBM Paper Range (16-22 cyc)</text>
+<line x1="65" y1="352.0" x2="470" y2="352.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="59" y="355.0" text-anchor="end" class="tick">0</text>
+<line x1="65" y1="279.5" x2="470" y2="279.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="59" y="282.5" text-anchor="end" class="tick">14</text>
+<line x1="65" y1="207.0" x2="470" y2="207.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="59" y="210.0" text-anchor="end" class="tick">28</text>
+<line x1="65" y1="134.5" x2="470" y2="134.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="59" y="137.5" text-anchor="end" class="tick">41</text>
+<line x1="65" y1="62.0" x2="470" y2="62.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="59" y="65.0" text-anchor="end" class="tick">55</text>
+<text x="27" y="207.0" text-anchor="middle" class="lbl" transform="rotate(-90 27 207.0)">Zero-Load Packet Latency (cycles)</text>
+<rect x="102.8" y="213.1" width="24.2" height="138.9" fill="#1f77b4" fill-opacity="0.88"/>
+<text x="114.9" y="210.1" text-anchor="middle" style="font-size:8px;">26.4</text>
+<rect x="128.5" y="250.9" width="24.2" height="101.1" fill="#2ca02c" fill-opacity="0.88"/>
+<text x="140.5" y="247.9" text-anchor="middle" style="font-size:8px;">19.2</text>
+<text x="115.6" y="366" text-anchor="middle" class="tick">MTR</text>
+<rect x="204.1" y="216.4" width="24.2" height="135.6" fill="#1f77b4" fill-opacity="0.88"/>
+<text x="216.1" y="213.4" text-anchor="middle" style="font-size:8px;">25.7</text>
+<rect x="229.7" y="253.6" width="24.2" height="98.4" fill="#2ca02c" fill-opacity="0.88"/>
+<text x="241.8" y="250.6" text-anchor="middle" style="font-size:8px;">18.7</text>
+<text x="216.9" y="366" text-anchor="middle" class="tick">DeFT</text>
+<rect x="305.3" y="198.6" width="24.2" height="153.4" fill="#1f77b4" fill-opacity="0.88"/>
+<text x="317.4" y="195.6" text-anchor="middle" style="font-size:8px;">29.1</text>
+<rect x="330.9" y="234.9" width="24.2" height="117.1" fill="#2ca02c" fill-opacity="0.88"/>
+<text x="343.0" y="231.9" text-anchor="middle" style="font-size:8px;">22.2</text>
+<text x="318.1" y="366" text-anchor="middle" class="tick">RC</text>
+<rect x="406.5" y="218.4" width="24.2" height="133.6" fill="#1f77b4" fill-opacity="0.88"/>
+<text x="418.6" y="215.4" text-anchor="middle" style="font-size:8px;">25.3</text>
+<rect x="432.2" y="254.7" width="24.2" height="97.3" fill="#2ca02c" fill-opacity="0.88"/>
+<text x="444.3" y="251.7" text-anchor="middle" style="font-size:8px;">18.4</text>
+<text x="419.4" y="366" text-anchor="middle" class="tick">DFBM</text>
+<rect x="73" y="66" width="10" height="8" fill="#7f7f7f" fill-opacity="0.88"/>
+<text x="86" y="74" class="tick">BookSim 4-stage</text>
+<rect x="183" y="66" width="10" height="8" fill="#1f77b4" fill-opacity="0.88"/>
+<text x="196" y="74" class="tick">Garnet 2-cyc</text>
+<rect x="293" y="66" width="10" height="8" fill="#2ca02c" fill-opacity="0.88"/>
+<text x="306" y="74" class="tick">Garnet 1-cyc</text>
+<rect x="525" y="62" width="405" height="290" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text x="727.5" y="54" text-anchor="middle" class="sub">Non-Uniform 12 VLs (DFBM Fig. 11)</text>
+<rect x="525" y="236.0" width="405" height="31.6" fill="#d62728" fill-opacity="0.10"/>
+<text x="926" y="247.0" text-anchor="end" class="tick" fill="#a01010">DFBM Paper Range (16-22 cyc)</text>
+<line x1="525" y1="352.0" x2="930" y2="352.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="519" y="355.0" text-anchor="end" class="tick">0</text>
+<line x1="525" y1="279.5" x2="930" y2="279.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="519" y="282.5" text-anchor="end" class="tick">14</text>
+<line x1="525" y1="207.0" x2="930" y2="207.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="519" y="210.0" text-anchor="end" class="tick">28</text>
+<line x1="525" y1="134.5" x2="930" y2="134.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="519" y="137.5" text-anchor="end" class="tick">41</text>
+<line x1="525" y1="62.0" x2="930" y2="62.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="519" y="65.0" text-anchor="end" class="tick">55</text>
+<text x="487" y="207.0" text-anchor="middle" class="lbl" transform="rotate(-90 487 207.0)">Zero-Load Packet Latency (cycles)</text>
+<rect x="562.8" y="176.7" width="24.2" height="175.3" fill="#1f77b4" fill-opacity="0.88"/>
+<text x="574.9" y="173.7" text-anchor="middle" style="font-size:8px;">33.3</text>
+<rect x="588.4" y="226.6" width="24.2" height="125.4" fill="#2ca02c" fill-opacity="0.88"/>
+<text x="600.5" y="223.6" text-anchor="middle" style="font-size:8px;">23.8</text>
+<text x="575.6" y="366" text-anchor="middle" class="tick">MTR</text>
+<rect x="664.0" y="185.7" width="24.2" height="166.3" fill="#1f77b4" fill-opacity="0.88"/>
+<text x="676.1" y="182.7" text-anchor="middle" style="font-size:8px;">31.5</text>
+<rect x="689.7" y="232.8" width="24.2" height="119.2" fill="#2ca02c" fill-opacity="0.88"/>
+<text x="701.8" y="229.8" text-anchor="middle" style="font-size:8px;">22.6</text>
+<text x="676.9" y="366" text-anchor="middle" class="tick">DeFT</text>
+<rect x="765.3" y="161.4" width="24.2" height="190.6" fill="#1f77b4" fill-opacity="0.88"/>
+<text x="777.4" y="158.4" text-anchor="middle" style="font-size:8px;">36.1</text>
+<rect x="790.9" y="206.7" width="24.2" height="145.3" fill="#2ca02c" fill-opacity="0.88"/>
+<text x="803.0" y="203.7" text-anchor="middle" style="font-size:8px;">27.6</text>
+<text x="778.1" y="366" text-anchor="middle" class="tick">RC</text>
+<rect x="866.5" y="190.3" width="24.2" height="161.7" fill="#1f77b4" fill-opacity="0.88"/>
+<text x="878.6" y="187.3" text-anchor="middle" style="font-size:8px;">30.7</text>
+<rect x="892.2" y="235.5" width="24.2" height="116.5" fill="#2ca02c" fill-opacity="0.88"/>
+<text x="904.3" y="232.5" text-anchor="middle" style="font-size:8px;">22.1</text>
+<text x="879.4" y="366" text-anchor="middle" class="tick">DFBM</text>
+<rect x="533" y="66" width="10" height="8" fill="#7f7f7f" fill-opacity="0.88"/>
+<text x="546" y="74" class="tick">BookSim 4-stage</text>
+<rect x="643" y="66" width="10" height="8" fill="#1f77b4" fill-opacity="0.88"/>
+<text x="656" y="74" class="tick">Garnet 2-cyc</text>
+<rect x="753" y="66" width="10" height="8" fill="#2ca02c" fill-opacity="0.88"/>
+<text x="766" y="74" class="tick">Garnet 1-cyc</text>
+</svg>

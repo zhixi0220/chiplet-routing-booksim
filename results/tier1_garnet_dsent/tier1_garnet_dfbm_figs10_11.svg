@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="720" viewBox="0 0 980 720">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222;} .title{font-size:15px;font-weight:bold;} .sub{font-size:12px;font-weight:bold;} .lbl{font-size:10px;} .tick{font-size:9px;fill:#444;}</style>
+<text x="490.0" y="24" text-anchor="middle" class="title">Native gem5 Garnet 3.0 (2-cycle VCT): DFBM Figs. 10 (Uniform 16 VL) &amp; 11 (Non-Uniform 12 VL)</text>
+<rect x="70" y="65" width="405" height="255" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text x="272.5" y="57" text-anchor="middle" class="sub">Fig. 10(a) Uniform 16 VL — Uniform (2 VCs/VN)</text>
+<line x1="70" y1="320.0" x2="475" y2="320.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="323.0" text-anchor="end" class="tick">0</text>
+<line x1="70" y1="256.2" x2="475" y2="256.2" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="259.2" text-anchor="end" class="tick">45</text>
+<line x1="70" y1="192.5" x2="475" y2="192.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="195.5" text-anchor="end" class="tick">90</text>
+<line x1="70" y1="128.8" x2="475" y2="128.8" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="131.8" text-anchor="end" class="tick">135</text>
+<line x1="70" y1="65.0" x2="475" y2="65.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="68.0" text-anchor="end" class="tick">180</text>
+<line x1="70.0" y1="65" x2="70.0" y2="320" stroke="#e5e5e5" stroke-width="1"/>
+<text x="70.0" y="333" text-anchor="middle" class="tick">0.00</text>
+<line x1="171.2" y1="65" x2="171.2" y2="320" stroke="#e5e5e5" stroke-width="1"/>
+<text x="171.2" y="333" text-anchor="middle" class="tick">0.07</text>
+<line x1="272.5" y1="65" x2="272.5" y2="320" stroke="#e5e5e5" stroke-width="1"/>
+<text x="272.5" y="333" text-anchor="middle" class="tick">0.13</text>
+<line x1="373.8" y1="65" x2="373.8" y2="320" stroke="#e5e5e5" stroke-width="1"/>
+<text x="373.8" y="333" text-anchor="middle" class="tick">0.20</text>
+<line x1="475.0" y1="65" x2="475.0" y2="320" stroke="#e5e5e5" stroke-width="1"/>
+<text x="475.0" y="333" text-anchor="middle" class="tick">0.27</text>
+<text x="272.5" y="348" text-anchor="middle" class="lbl">Injection Rate (flits/node/cycle)</text>
+<text x="34" y="192.5" text-anchor="middle" class="lbl" transform="rotate(-90 34 192.5)">Avg Packet Latency (cycles)</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="105.1,282.7 140.1,281.3 175.2,271.5 210.3,273.8 245.3,276.3 280.4,269.6 333.0,266.1 385.6,201.5 455.7,150.8"/>
+<circle cx="105.1" cy="282.7" r="2.6" fill="#1f77b4"/>
+<circle cx="140.1" cy="281.3" r="2.6" fill="#1f77b4"/>
+<circle cx="175.2" cy="271.5" r="2.6" fill="#1f77b4"/>
+<circle cx="210.3" cy="273.8" r="2.6" fill="#1f77b4"/>
+<circle cx="245.3" cy="276.3" r="2.6" fill="#1f77b4"/>
+<circle cx="280.4" cy="269.6" r="2.6" fill="#1f77b4"/>
+<circle cx="333.0" cy="266.1" r="2.6" fill="#1f77b4"/>
+<circle cx="385.6" cy="201.5" r="2.6" fill="#1f77b4"/>
+<circle cx="455.7" cy="150.8" r="2.6" fill="#1f77b4"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="105.1,283.6 140.1,282.3 175.2,279.7 210.3,272.2 245.3,135.1"/>
+<circle cx="105.1" cy="283.6" r="2.6" fill="#ff7f0e"/>
+<circle cx="140.1" cy="282.3" r="2.6" fill="#ff7f0e"/>
+<circle cx="175.2" cy="279.7" r="2.6" fill="#ff7f0e"/>
+<circle cx="210.3" cy="272.2" r="2.6" fill="#ff7f0e"/>
+<circle cx="245.3" cy="135.1" r="2.6" fill="#ff7f0e"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="105.1,278.8 140.1,278.2 175.2,277.3 210.3,276.1 245.3,274.4 280.4,270.9 333.0,190.2"/>
+<circle cx="105.1" cy="278.8" r="2.6" fill="#2ca02c"/>
+<circle cx="140.1" cy="278.2" r="2.6" fill="#2ca02c"/>
+<circle cx="175.2" cy="277.3" r="2.6" fill="#2ca02c"/>
+<circle cx="210.3" cy="276.1" r="2.6" fill="#2ca02c"/>
+<circle cx="245.3" cy="274.4" r="2.6" fill="#2ca02c"/>
+<circle cx="280.4" cy="270.9" r="2.6" fill="#2ca02c"/>
+<circle cx="333.0" cy="190.2" r="2.6" fill="#2ca02c"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="105.1,284.1 140.1,283.6 175.2,282.9 210.3,281.8 245.3,280.2 280.4,276.5 333.0,192.2"/>
+<circle cx="105.1" cy="284.1" r="2.6" fill="#d62728"/>
+<circle cx="140.1" cy="283.6" r="2.6" fill="#d62728"/>
+<circle cx="175.2" cy="282.9" r="2.6" fill="#d62728"/>
+<circle cx="210.3" cy="281.8" r="2.6" fill="#d62728"/>
+<circle cx="245.3" cy="280.2" r="2.6" fill="#d62728"/>
+<circle cx="280.4" cy="276.5" r="2.6" fill="#d62728"/>
+<circle cx="333.0" cy="192.2" r="2.6" fill="#d62728"/>
+<line x1="78" y1="76" x2="94" y2="76" stroke="#1f77b4" stroke-width="2"/>
+<text x="98" y="79" class="tick">MTR</text>
+<line x1="78" y1="89" x2="94" y2="89" stroke="#ff7f0e" stroke-width="2"/>
+<text x="98" y="92" class="tick">DeFT</text>
+<line x1="78" y1="102" x2="94" y2="102" stroke="#2ca02c" stroke-width="2"/>
+<text x="98" y="105" class="tick">RC</text>
+<line x1="78" y1="115" x2="94" y2="115" stroke="#d62728" stroke-width="2"/>
+<text x="98" y="118" class="tick">DFBM</text>
+<rect x="540" y="65" width="405" height="255" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text x="742.5" y="57" text-anchor="middle" class="sub">Fig. 10(b) Uniform 16 VL — Uniform (4 VCs/VN)</text>
+<line x1="540" y1="320.0" x2="945" y2="320.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="323.0" text-anchor="end" class="tick">0</text>
+<line x1="540" y1="256.2" x2="945" y2="256.2" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="259.2" text-anchor="end" class="tick">45</text>
+<line x1="540" y1="192.5" x2="945" y2="192.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="195.5" text-anchor="end" class="tick">90</text>
+<line x1="540" y1="128.8" x2="945" y2="128.8" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="131.8" text-anchor="end" class="tick">135</text>
+<line x1="540" y1="65.0" x2="945" y2="65.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="68.0" text-anchor="end" class="tick">180</text>
+<line x1="540.0" y1="65" x2="540.0" y2="320" stroke="#e5e5e5" stroke-width="1"/>
+<text x="540.0" y="333" text-anchor="middle" class="tick">0.00</text>
+<line x1="641.2" y1="65" x2="641.2" y2="320" stroke="#e5e5e5" stroke-width="1"/>
+<text x="641.2" y="333" text-anchor="middle" class="tick">0.07</text>
+<line x1="742.5" y1="65" x2="742.5" y2="320" stroke="#e5e5e5" stroke-width="1"/>
+<text x="742.5" y="333" text-anchor="middle" class="tick">0.13</text>
+<line x1="843.8" y1="65" x2="843.8" y2="320" stroke="#e5e5e5" stroke-width="1"/>
+<text x="843.8" y="333" text-anchor="middle" class="tick">0.20</text>
+<line x1="945.0" y1="65" x2="945.0" y2="320" stroke="#e5e5e5" stroke-width="1"/>
+<text x="945.0" y="333" text-anchor="middle" class="tick">0.27</text>
+<text x="742.5" y="348" text-anchor="middle" class="lbl">Injection Rate (flits/node/cycle)</text>
+<text x="504" y="192.5" text-anchor="middle" class="lbl" transform="rotate(-90 504 192.5)">Avg Packet Latency (cycles)</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="575.1,282.7 610.1,281.4 645.2,277.6 680.3,94.9 715.3,249.8 750.4,251.4 803.0,230.4 855.6,198.9 925.7,74.1"/>
+<circle cx="575.1" cy="282.7" r="2.6" fill="#1f77b4"/>
+<circle cx="610.1" cy="281.4" r="2.6" fill="#1f77b4"/>
+<circle cx="645.2" cy="277.6" r="2.6" fill="#1f77b4"/>
+<circle cx="680.3" cy="94.9" r="2.6" fill="#1f77b4"/>
+<circle cx="715.3" cy="249.8" r="2.6" fill="#1f77b4"/>
+<circle cx="750.4" cy="251.4" r="2.6" fill="#1f77b4"/>
+<circle cx="803.0" cy="230.4" r="2.6" fill="#1f77b4"/>
+<circle cx="855.6" cy="198.9" r="2.6" fill="#1f77b4"/>
+<circle cx="925.7" cy="74.1" r="2.6" fill="#1f77b4"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="575.1,284.1 610.1,283.7 645.2,283.0 680.3,282.0 715.3,280.6 750.4,277.6 803.0,191.2"/>
+<circle cx="575.1" cy="284.1" r="2.6" fill="#ff7f0e"/>
+<circle cx="610.1" cy="283.7" r="2.6" fill="#ff7f0e"/>
+<circle cx="645.2" cy="283.0" r="2.6" fill="#ff7f0e"/>
+<circle cx="680.3" cy="282.0" r="2.6" fill="#ff7f0e"/>
+<circle cx="715.3" cy="280.6" r="2.6" fill="#ff7f0e"/>
+<circle cx="750.4" cy="277.6" r="2.6" fill="#ff7f0e"/>
+<circle cx="803.0" cy="191.2" r="2.6" fill="#ff7f0e"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="575.1,278.8 610.1,278.2 645.2,277.3 680.3,276.2 715.3,274.7 750.4,272.4 803.0,265.9 855.6,140.8"/>
+<circle cx="575.1" cy="278.8" r="2.6" fill="#2ca02c"/>
+<circle cx="610.1" cy="278.2" r="2.6" fill="#2ca02c"/>
+<circle cx="645.2" cy="277.3" r="2.6" fill="#2ca02c"/>
+<circle cx="680.3" cy="276.2" r="2.6" fill="#2ca02c"/>
+<circle cx="715.3" cy="274.7" r="2.6" fill="#2ca02c"/>
+<circle cx="750.4" cy="272.4" r="2.6" fill="#2ca02c"/>
+<circle cx="803.0" cy="265.9" r="2.6" fill="#2ca02c"/>
+<circle cx="855.6" cy="140.8" r="2.6" fill="#2ca02c"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="575.1,284.1 610.1,283.7 645.2,283.0 680.3,282.1 715.3,280.9 750.4,279.0 803.0,272.9 855.6,160.7"/>
+<circle cx="575.1" cy="284.1" r="2.6" fill="#d62728"/>
+<circle cx="610.1" cy="283.7" r="2.6" fill="#d62728"/>
+<circle cx="645.2" cy="283.0" r="2.6" fill="#d62728"/>
+<circle cx="680.3" cy="282.1" r="2.6" fill="#d62728"/>
+<circle cx="715.3" cy="280.9" r="2.6" fill="#d62728"/>
+<circle cx="750.4" cy="279.0" r="2.6" fill="#d62728"/>
+<circle cx="803.0" cy="272.9" r="2.6" fill="#d62728"/>
+<circle cx="855.6" cy="160.7" r="2.6" fill="#d62728"/>
+<line x1="548" y1="76" x2="564" y2="76" stroke="#1f77b4" stroke-width="2"/>
+<text x="568" y="79" class="tick">MTR</text>
+<line x1="548" y1="89" x2="564" y2="89" stroke="#ff7f0e" stroke-width="2"/>
+<text x="568" y="92" class="tick">DeFT</text>
+<line x1="548" y1="102" x2="564" y2="102" stroke="#2ca02c" stroke-width="2"/>
+<text x="568" y="105" class="tick">RC</text>
+<line x1="548" y1="115" x2="564" y2="115" stroke="#d62728" stroke-width="2"/>
+<text x="568" y="118" class="tick">DFBM</text>
+<rect x="70" y="395" width="405" height="255" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text x="272.5" y="387" text-anchor="middle" class="sub">Fig. 11(a) Non-Uniform 12 VL — Uniform (2 VCs/VN)</text>
+<line x1="70" y1="650.0" x2="475" y2="650.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="653.0" text-anchor="end" class="tick">0</text>
+<line x1="70" y1="586.2" x2="475" y2="586.2" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="589.2" text-anchor="end" class="tick">45</text>
+<line x1="70" y1="522.5" x2="475" y2="522.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="525.5" text-anchor="end" class="tick">90</text>
+<line x1="70" y1="458.8" x2="475" y2="458.8" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="461.8" text-anchor="end" class="tick">135</text>
+<line x1="70" y1="395.0" x2="475" y2="395.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="64" y="398.0" text-anchor="end" class="tick">180</text>
+<line x1="70.0" y1="395" x2="70.0" y2="650" stroke="#e5e5e5" stroke-width="1"/>
+<text x="70.0" y="663" text-anchor="middle" class="tick">0.00</text>
+<line x1="171.2" y1="395" x2="171.2" y2="650" stroke="#e5e5e5" stroke-width="1"/>
+<text x="171.2" y="663" text-anchor="middle" class="tick">0.06</text>
+<line x1="272.5" y1="395" x2="272.5" y2="650" stroke="#e5e5e5" stroke-width="1"/>
+<text x="272.5" y="663" text-anchor="middle" class="tick">0.11</text>
+<line x1="373.8" y1="395" x2="373.8" y2="650" stroke="#e5e5e5" stroke-width="1"/>
+<text x="373.8" y="663" text-anchor="middle" class="tick">0.17</text>
+<line x1="475.0" y1="395" x2="475.0" y2="650" stroke="#e5e5e5" stroke-width="1"/>
+<text x="475.0" y="663" text-anchor="middle" class="tick">0.22</text>
+<text x="272.5" y="678" text-anchor="middle" class="lbl">Injection Rate (flits/node/cycle)</text>
+<text x="34" y="522.5" text-anchor="middle" class="lbl" transform="rotate(-90 34 522.5)">Avg Packet Latency (cycles)</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="112.9,603.0 155.7,602.0 198.6,600.2 241.4,575.4 284.3,592.5 327.1,600.6 391.4,601.3 455.7,600.9"/>
+<circle cx="112.9" cy="603.0" r="2.6" fill="#1f77b4"/>
+<circle cx="155.7" cy="602.0" r="2.6" fill="#1f77b4"/>
+<circle cx="198.6" cy="600.2" r="2.6" fill="#1f77b4"/>
+<circle cx="241.4" cy="575.4" r="2.6" fill="#1f77b4"/>
+<circle cx="284.3" cy="592.5" r="2.6" fill="#1f77b4"/>
+<circle cx="327.1" cy="600.6" r="2.6" fill="#1f77b4"/>
+<circle cx="391.4" cy="601.3" r="2.6" fill="#1f77b4"/>
+<circle cx="455.7" cy="600.9" r="2.6" fill="#1f77b4"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="112.9,605.3 155.7,598.2 198.6,423.4 241.4,404.5"/>
+<circle cx="112.9" cy="605.3" r="2.6" fill="#ff7f0e"/>
+<circle cx="155.7" cy="598.2" r="2.6" fill="#ff7f0e"/>
+<circle cx="198.6" cy="423.4" r="2.6" fill="#ff7f0e"/>
+<circle cx="241.4" cy="404.5" r="2.6" fill="#ff7f0e"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="112.9,598.8 155.7,596.9 198.6,592.4 241.4,474.0 284.3,417.7 327.1,401.3 391.4,395.0"/>
+<circle cx="112.9" cy="598.8" r="2.6" fill="#2ca02c"/>
+<circle cx="155.7" cy="596.9" r="2.6" fill="#2ca02c"/>
+<circle cx="198.6" cy="592.4" r="2.6" fill="#2ca02c"/>
+<circle cx="241.4" cy="474.0" r="2.6" fill="#2ca02c"/>
+<circle cx="284.3" cy="417.7" r="2.6" fill="#2ca02c"/>
+<circle cx="327.1" cy="401.3" r="2.6" fill="#2ca02c"/>
+<circle cx="391.4" cy="395.0" r="2.6" fill="#2ca02c"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="112.9,606.6 155.7,604.7 198.6,599.5 241.4,495.8 284.3,420.3 327.1,409.3 391.4,395.0"/>
+<circle cx="112.9" cy="606.6" r="2.6" fill="#d62728"/>
+<circle cx="155.7" cy="604.7" r="2.6" fill="#d62728"/>
+<circle cx="198.6" cy="599.5" r="2.6" fill="#d62728"/>
+<circle cx="241.4" cy="495.8" r="2.6" fill="#d62728"/>
+<circle cx="284.3" cy="420.3" r="2.6" fill="#d62728"/>
+<circle cx="327.1" cy="409.3" r="2.6" fill="#d62728"/>
+<circle cx="391.4" cy="395.0" r="2.6" fill="#d62728"/>
+<line x1="78" y1="406" x2="94" y2="406" stroke="#1f77b4" stroke-width="2"/>
+<text x="98" y="409" class="tick">MTR</text>
+<line x1="78" y1="419" x2="94" y2="419" stroke="#ff7f0e" stroke-width="2"/>
+<text x="98" y="422" class="tick">DeFT</text>
+<line x1="78" y1="432" x2="94" y2="432" stroke="#2ca02c" stroke-width="2"/>
+<text x="98" y="435" class="tick">RC</text>
+<line x1="78" y1="445" x2="94" y2="445" stroke="#d62728" stroke-width="2"/>
+<text x="98" y="448" class="tick">DFBM</text>
+<rect x="540" y="395" width="405" height="255" fill="#fafafa" stroke="#ccc" stroke-width="1"/>
+<text x="742.5" y="387" text-anchor="middle" class="sub">Fig. 11(c) Non-Uniform 12 VL — Shuffle (2 VCs/VN)</text>
+<line x1="540" y1="650.0" x2="945" y2="650.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="653.0" text-anchor="end" class="tick">0</text>
+<line x1="540" y1="586.2" x2="945" y2="586.2" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="589.2" text-anchor="end" class="tick">45</text>
+<line x1="540" y1="522.5" x2="945" y2="522.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="525.5" text-anchor="end" class="tick">90</text>
+<line x1="540" y1="458.8" x2="945" y2="458.8" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="461.8" text-anchor="end" class="tick">135</text>
+<line x1="540" y1="395.0" x2="945" y2="395.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="534" y="398.0" text-anchor="end" class="tick">180</text>
+<line x1="540.0" y1="395" x2="540.0" y2="650" stroke="#e5e5e5" stroke-width="1"/>
+<text x="540.0" y="663" text-anchor="middle" class="tick">0.00</text>
+<line x1="641.2" y1="395" x2="641.2" y2="650" stroke="#e5e5e5" stroke-width="1"/>
+<text x="641.2" y="663" text-anchor="middle" class="tick">0.06</text>
+<line x1="742.5" y1="395" x2="742.5" y2="650" stroke="#e5e5e5" stroke-width="1"/>
+<text x="742.5" y="663" text-anchor="middle" class="tick">0.11</text>
+<line x1="843.8" y1="395" x2="843.8" y2="650" stroke="#e5e5e5" stroke-width="1"/>
+<text x="843.8" y="663" text-anchor="middle" class="tick">0.17</text>
+<line x1="945.0" y1="395" x2="945.0" y2="650" stroke="#e5e5e5" stroke-width="1"/>
+<text x="945.0" y="663" text-anchor="middle" class="tick">0.22</text>
+<text x="742.5" y="678" text-anchor="middle" class="lbl">Injection Rate (flits/node/cycle)</text>
+<text x="504" y="522.5" text-anchor="middle" class="lbl" transform="rotate(-90 504 522.5)">Avg Packet Latency (cycles)</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="625.7,602.2 668.6,600.6 711.4,596.7 754.3,543.7 925.7,395.0"/>
+<circle cx="625.7" cy="602.2" r="2.6" fill="#1f77b4"/>
+<circle cx="668.6" cy="600.6" r="2.6" fill="#1f77b4"/>
+<circle cx="711.4" cy="596.7" r="2.6" fill="#1f77b4"/>
+<circle cx="754.3" cy="543.7" r="2.6" fill="#1f77b4"/>
+<circle cx="925.7" cy="395.0" r="2.6" fill="#1f77b4"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="582.9,604.6 625.7,597.9 711.4,414.2"/>
+<circle cx="582.9" cy="604.6" r="2.6" fill="#ff7f0e"/>
+<circle cx="625.7" cy="597.9" r="2.6" fill="#ff7f0e"/>
+<circle cx="711.4" cy="414.2" r="2.6" fill="#ff7f0e"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="625.7,595.3 711.4,439.9 797.1,405.0 861.4,396.6"/>
+<circle cx="625.7" cy="595.3" r="2.6" fill="#2ca02c"/>
+<circle cx="711.4" cy="439.9" r="2.6" fill="#2ca02c"/>
+<circle cx="797.1" cy="405.0" r="2.6" fill="#2ca02c"/>
+<circle cx="861.4" cy="396.6" r="2.6" fill="#2ca02c"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="582.9,605.7 668.6,589.2 711.4,437.6 797.1,414.1 861.4,416.9"/>
+<circle cx="582.9" cy="605.7" r="2.6" fill="#d62728"/>
+<circle cx="668.6" cy="589.2" r="2.6" fill="#d62728"/>
+<circle cx="711.4" cy="437.6" r="2.6" fill="#d62728"/>
+<circle cx="797.1" cy="414.1" r="2.6" fill="#d62728"/>
+<circle cx="861.4" cy="416.9" r="2.6" fill="#d62728"/>
+<line x1="548" y1="406" x2="564" y2="406" stroke="#1f77b4" stroke-width="2"/>
+<text x="568" y="409" class="tick">MTR</text>
+<line x1="548" y1="419" x2="564" y2="419" stroke="#ff7f0e" stroke-width="2"/>
+<text x="568" y="422" class="tick">DeFT</text>
+<line x1="548" y1="432" x2="564" y2="432" stroke="#2ca02c" stroke-width="2"/>
+<text x="568" y="435" class="tick">RC</text>
+<line x1="548" y1="445" x2="564" y2="445" stroke="#d62728" stroke-width="2"/>
+<text x="568" y="448" class="tick">DFBM</text>
+</svg>
