@@ -1,0 +1,64 @@
+diff --git a/src/ConfigurationManager.cpp b/src/ConfigurationManager.cpp
+index b3902ed..8244635 100644
+--- a/src/ConfigurationManager.cpp
++++ b/src/ConfigurationManager.cpp
+@@ -506,6 +506,12 @@ void checkConfiguration()
+ 		    exit(1);
+ 		}
+ 	}
++	else if (GlobalParams::topology==TOPOLOGY_MULTI_MESH) {
++		if (GlobalParams::hotspots[i].first < 0) {
++		    cerr << "Error: hotspot node " << GlobalParams::hotspots[i].first << " is invalid (out of range)" << endl;
++		    exit(1);
++		}
++	}
+ 	else {
+ 		if (GlobalParams::hotspots[i].first >= GlobalParams::n_delta_tiles){
+ 		    cerr << "Error: hotspot node " << GlobalParams::hotspots[i].first << " is invalid (out of range)" << endl;
+diff --git a/src/MeshNoC.cpp b/src/MeshNoC.cpp
+index 4bb5b82..f578509 100644
+--- a/src/MeshNoC.cpp
++++ b/src/MeshNoC.cpp
+@@ -66,7 +66,8 @@ void MeshNoC::buildMesh()
+                 // Check for traffic table availability
+    		if (GlobalParams::traffic_distribution == TRAFFIC_TABLE_BASED) {
+                     t[tile_id]->pe->traffic_table = &gttable; // Needed to choose destination
+-                    t[tile_id]->pe->never_transmit = (gttable.occurrencesAsSource(t[tile_id]->pe->local_id) == 0);
++                    int tbl_id = (GlobalParams::topology == TOPOLOGY_MULTI_MESH) ? t[tile_id]->pe->global_id : t[tile_id]->pe->local_id;
++                    t[tile_id]->pe->never_transmit = (gttable.occurrencesAsSource(tbl_id) == 0);
+                 }
+                 else {
+                     t[tile_id]->pe->never_transmit = false;
+diff --git a/src/ProcessingElement.cpp b/src/ProcessingElement.cpp
+index 87c5368..251108a 100644
+--- a/src/ProcessingElement.cpp
++++ b/src/ProcessingElement.cpp
+@@ -257,8 +257,9 @@ bool ProcessingElement::canShot(Packet & packet)
+ 
+ 	bool use_pir = (transmittedAtPreviousCycle == false);
+ 	vector < pair < int, double > > dst_prob;
++	int tbl_src = (GlobalParams::topology == TOPOLOGY_MULTI_MESH) ? global_id : local_id;
+ 	double threshold =
+-	    traffic_table->getCumulativePirPor(local_id, (int) now, use_pir, dst_prob);
++	    traffic_table->getCumulativePirPor(tbl_src, (int) now, use_pir, dst_prob);
+ 
+ 	double prob = (double) rand() / RAND_MAX;
+ 	shot = (prob < threshold);
+@@ -266,7 +267,7 @@ bool ProcessingElement::canShot(Packet & packet)
+ 	    for (unsigned int i = 0; i < dst_prob.size(); i++) {
+ 		if (prob < dst_prob[i].second) {
+                     int vc = randInt(0, tile.getNoC().n_virtual_channels-1);
+-		    packet.make(local_id, dst_prob[i].first, vc, now, getRandomSize());
++		    packet.make(tbl_src, dst_prob[i].first, vc, now, getRandomSize());
+ 		    break;
+ 		}
+ 	    }
+@@ -433,7 +434,7 @@ Packet ProcessingElement::trafficRandom()
+ 	for (size_t i = 0; i < GlobalParams::hotspots.size(); i++) {
+ 
+ 	    if (rnd >= range_start && rnd < range_start + GlobalParams::hotspots[i].second) {
+-		if (local_id != GlobalParams::hotspots[i].first ) {
++		if (p.src_id != GlobalParams::hotspots[i].first ) {
+ 		    p.dst_id = GlobalParams::hotspots[i].first;
+ 		}
+ 		break;
