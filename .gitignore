@@ -17,3 +17,8 @@ scripts/etrs_solver
 scripts/lash_pat_builder
 results/etrs/
 results/mtr_complete/
+external/
+.venv/
+*.tra.bz2
+*.trace
+*.noxim.tbl

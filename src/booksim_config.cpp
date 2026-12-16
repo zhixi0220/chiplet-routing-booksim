@@ -352,6 +352,11 @@ BookSimConfig::BookSimConfig( )
   _int_map["report_vc_util"] = 0;
   _int_map["report_tail_latency"] = 0;
   _int_map["report_hop_energy"] = 0;
+
+  AddStrField("trace_file", "");
+  _float_map["trace_scale"] = 1.0;
+  _int_map["trace_warmup_packets"] = 2000;
+  _int_map["trace_max_cycles"] = 2500000;
 }
 
 

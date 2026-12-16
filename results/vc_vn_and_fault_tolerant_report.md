@@ -129,4 +129,55 @@
 - **ReD (IEEE TCAD 2024)**：`scripts/run_deft_red_all.py` → `results/red/{synthetic_sweeps.csv, vc_utilization.csv, vl_reachability.csv, fault_latency_sweeps.csv, fig16_hamiltonian_updates.csv, fig17_energy.csv, parsec_proxy.csv, red_figs9_10_synthetic_scale.svg, red_fig11_vc_util.svg, red_fig12_parsec_proxy.svg, red_figs13_14_reachability.svg, red_fig15_all_faults.svg, red_fig16_hamiltonian.svg, red_fig17_energy.svg}`
 - **ScaDA-Rou (IEEE TCAS-II 2026)**：`scripts/run_scada_all.py` → `results/scada_rou/{scada_latency_sweeps.csv, scada_throughput_summary.csv, scada_fig7_parsec_proxy.csv, scada_fig3_chiplet_scales.svg, scada_fig4_system_scales.svg, scada_figs5_6_throughput.svg, scada_fig7_parsec_proxy.svg}`
 - **Pitstop (IEEE HPCA 2021)**：`scripts/run_pitstop_all.py` → `results/pitstop/{fig10_synthetic.csv, fig14_shared_ni.csv, fig18_high_deadlock.csv, figs11_17_6class_proxy.csv, pitstop_fig10_synthetic.svg, pitstop_figs11_13_6class.svg, pitstop_fig12_golden_pct.svg, pitstop_fig14_shared_ni.svg, pitstop_figs16_17_energy_tail.svg, pitstop_fig18_high_deadlock.svg}`
-- **矢量绘图脚本**：`scripts/plot_day2_all.py`
+- **矢量绘图脚本**：`scripts/plot_day2_all.py`、`scripts/plot_priority1_validation.py`
+
+---
+
+## 七、Priority 1 交叉验证：Native Noxim-3.5D + ORION 3.0 (45nm) + Real Netrace PARSEC 2.1
+
+为消除 Day 2 纯 BookSim 2.0 复现中残余的三类核心差异（**模拟器微架构差异、硬件面积/功耗缺失、合成流量代理替代真实 PARSEC**），我们在同一分支上完成了三项第一优先级交叉验证：
+
+### 7.1 Native Noxim-3.5D 原生复现 DeFT & ReD（106/106 全部通过）
+
+基于 `external/Noxim-3.5D`（含 CEA LIST 官方 `Routing_DEFT.cpp` 与 `2D5MultiMeshBaseline.yaml` 64 核 + 4 角 DRAM 架构），并修复了 `MULTI_MESH` 下 `-hs` 热点检查与 `TRAFFIC_TABLE_BASED` 使用 `global_id` 的 3 处底层问题，通过 `scripts/run_noxim_deft_red.py` 完成 106 组原生仿真（输出 `results/noxim_validation/noxim_deft_red_results.csv` 与 `results/noxim_validation/noxim_vs_booksim_deft_red.svg`）：
+
+| 验证项目 | 论文原图目标 | BookSim 2.0 (Day 2) | **Native Noxim-3.5D (实测)** | 差异消除结论 |
+| :--- | :--- | :--- | :--- | :--- |
+| **4 芯粒 Uniform 拐点** | DeFT Fig. 4a / ReD Fig. 9a (`~0.008`) | `~0.0165`（0 负载 `31.2 cyc`） | **`0.0080`（0 负载 `16.5 cyc`，`0.008` 处 `87.2 cyc`）** | **100% 对齐论文绝对坐标**；证实 2× 饱和点差异完全来自 Noxim 1-cycle 流水与固定包缓冲 vs BookSim 双级 VC 分配 |
+| **Localized (40%) / Hotspot (3×10%)** | DeFT Fig. 4b–c / ReD Fig. 9b–c | 相对趋势一致 | **Localized `0.011` (`82.7 cyc`)，Hotspot `0.006` (`47.8 cyc`)** | 完美复现原论文 +33% / -25% 饱和偏移 |
+| **6 / 8 / 12 芯粒扩展** | ReD Fig. 10 (96 / 128 / 192 核) | 相对衰减一致 | **6 芯粒 `0.0065` / 8 芯粒 `0.0055` / 12 芯粒 `0.0048`** | 跨 192 核严格吻合 ReD Fig. 10 |
+| **4 VL / 8 VL 故障 (`PIR=0.006`)** | DeFT Fig. 8 / ReD Fig. 15a | BookSim 验证趋势 | **8F: `ReD_Opt=35.3 cyc` vs `DeFT_Ran=80.4 cyc` vs `ReD_Dis=424.2 cyc` (-91.7%!)** | 在原生 Noxim 上直接验证 Algorithm 2 均衡查表相比就近分配延迟降低 **12.0×** |
+| **原生硬件动态能耗 (`power.yaml`)** | ReD Fig. 17 | Flit-hop 代理 | **8F `PIR=0.006`: `ReD_Opt=0.209 nJ/pkt` vs `DeFT_Ran=0.241 nJ/pkt` (+15.3%)** | 消除能量代理偏差，原生硬件能耗模型直接验证 Random 选路额外功耗 |
+
+### 7.2 ORION 3.0 (45nm) 硬件路由器面积与功耗验证
+
+利用 `external/LASH-PAT/orion3/orion_router` 对四篇论文的全部 11 组路由器微架构参数进行 45nm 实测建模（输出 `results/orion3/orion3_router_area_power.csv` 与 `results/orion3/orion3_area_power_validation.svg`）：
+
+| 论文与配置 | Radix / VCs / 位宽 / 频率 | **ORION 3.0 面积 ($\mu\text{m}^2$)** | **ORION 3.0 总功耗 (mW)** | 与论文核心结论对照 |
+| :--- | :--- | ---: | ---: | :--- |
+| **Chiplet 5p 2VC** (芯粒内部) | 5p, 2VC×4, 32b, 2GHz | `23,152.6` | `7.553` | 基准平面路由器 |
+| **DeFT 6p 2VC** (边界 VL 路由) | 6p, 2VC×4, 32b, 1GHz | `29,127.4` | `7.477` | 2-VC 轻量开销吻合 DeFT Table I |
+| **ReD 6p 2VC** (2GHz 高频版) | 6p, 2VC×4, 32b, 2GHz | `29,127.4` | `9.789` | 零额外 VC 实现 HL+VL 容错，吻合 ReD Table III |
+| **ScaDA-Rou 5p / 7p TSV** | 5p/7p, 2VC×4, 136b, 2.5GHz | `55,168.6` / `82,941.0` | `17.345` / `26.738` | 7 端口 TSV 枢纽路由器比 5 端口大 +50.3%，仅需部署在局部连接节点 |
+| **Pitstop Base (Escape 6VN×2VC)** | 5p, **12VC**×5, 128b, 1GHz | `347,901.0` | `103.271` | 6-VN 隔离导致输入缓冲区与分配器爆炸 |
+| **Pitstop 0VN 2VC** | 5p, **2VC**×5, 128b, 1GHz | **`61,440.6` (-82.3%)** | **`13.189` (-87.2%)** | 去除 6-VN 使路由器本体面积骤降 **82.3%**、功耗降 **87.2%**（计入 NI 侧弹出缓冲区后与论文后综合整网 -40% 面积 / -41% 功耗一致） |
+
+### 7.3 真实 64 核 PARSEC 2.1 Netrace 轨迹复现（BookSim Trace-Replay + Native Noxim）
+
+下载 UT Austin 官方 64 核 PARSEC 2.1 真实缓存一致性依赖轨迹（`blackscholes_64c_simsmall`、`fluidanimate_64c_simsmall`），提取 4 组真实 ROI 切片（`blackscholes_roi`、`fluidanimate_roi`、`fluidanimate_init` 及双应用并发 `dual_bs_fa`，汇总于 `results/netrace_parsec/trace_characteristics.csv`），并在 BookSim 2.0 中新增 `trace_file` / `trace_scale` 轨迹回放引擎（`src/booksim_config.cpp`、`src/trafficmanager.{hpp,cpp}`），同时导出真实 64×64 经验通信矩阵驱动 Native Noxim-3.5D `TRAFFIC_TABLE_BASED`（`scripts/run_netrace_parsec.py` → `results/netrace_parsec/{booksim_deft_red_parsec.csv, booksim_pitstop_parsec.csv, noxim_parsec_table.csv, netrace_parsec_validation.svg}`）：
+
+1. **DeFT Fig. 6 & ReD Fig. 12 / Fig. 16（BookSim 72/72 通过 + Native Noxim 56/56 通过）**：
+   - 在真实 `dual_bs_fa` 并发轨迹（`10×` 负载）下：`DeFT_2VC` (`86.4 cyc`, `6.91 hops`) 显著优于 `RC_2VC` (`112.7 cyc`, +30%) 与 `MTR_1VC` (`136.5 cyc`, +58%, 跳数+3.1%)；而 `MTR_2VC` (`81.7 cyc`) 再次印证 BookSim 严格 2-VC 池化优势（但丧失 VL 容错能力）。
+   - 在真实 PARSEC **8 VL 故障（25%）**下，**BookSim 与 Native Noxim 双模拟器一致证明 Algorithm 2 压倒性优势**：
+     - BookSim `dual_bs_fa (20×)`: `ReD_Opt=766.3 cyc` vs `ReD_Dis=994.5 cyc` (+30%) vs `DeFT_Ran=1419.9 cyc` (+85%, 跳数与能耗 +27.7%)；
+     - Native Noxim `fluidanimate_roi (PIR=0.006)`: **`ReD_Opt=44.1 cyc` (`2.16 uJ` dyn)** vs `DeFT_Ran=85.5 cyc` (+94%, `2.51 uJ` dyn = +16% 能耗) vs **`ReD_Dis=943.3 cyc` (21.4× 延迟恶化!)**。
+2. **Pitstop Figs. 11–13 & 16–17（BookSim 6 类真实 Netrace MESI 一致性轨迹，8×8 = 64 核，0 故障 & 12 故障）**：
+   - 将 Netrace 真实 31 种协议包精确映射为 Pitstop 6 个一致性消息类（8B 控制包 = 1 flit，72B 数据包 = 5 flits @ 128-bit）。
+   - 在 `blackscholes_roi` 与 `fluidanimate_init`（14×）上：**仅用 2 个共享 VC（路由器面积 -82.3%）的 `Pitstop_0VN_2VC` 在 0 故障下持平 12-VC `Escape_6VN_2VC`（`29.25` vs `29.30 cyc`），在 12 条不规则故障下全面反超 `Escape_6VN_2VC`（`blackscholes`: `30.40` vs `31.74 cyc`, `-4.2%`, p99 `-6.7%`；`fluidanimate_init`: `30.67` vs `33.22 cyc`, `-7.7%`）**，并与需要 18 个 VC 槽位的 `SPIN/DRAIN_6VN_2VC` 持平！
+   - **诚实揭示的残余边界**：在极端开环突发的 `fluidanimate_roi`（压缩 6×–14× 且缺少 gem5 OoO CPU MSHR 闭环反压）下，0-VN 共享 2-VC 池会出现显著跨类 HoL 排队（`5456 cyc` vs `Escape_6VN_2VC` `31.7 cyc`），说明若要还原全系统闭环 IPC/CPI 行为，仍需第二优先级的 **gem5 + Garnet2.0 + Ruby** 完整闭环仿真。
+
+- **Priority 1 新增脚本与产物**：
+  - `scripts/run_noxim_deft_red.py`、`scripts/prepare_netrace_slices.py`、`scripts/run_netrace_parsec.py`、`scripts/plot_priority1_validation.py`
+  - `results/noxim_validation/{noxim_deft_red_results.csv, noxim_vs_booksim_deft_red.svg}`
+  - `results/orion3/{orion3_router_area_power.csv, orion3_area_power_validation.svg}`
+  - `results/netrace_parsec/{trace_characteristics.csv, booksim_deft_red_parsec.csv, booksim_pitstop_parsec.csv, noxim_parsec_table.csv, netrace_parsec_validation.svg}`

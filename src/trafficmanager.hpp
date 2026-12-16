@@ -264,12 +264,30 @@ protected:
   ostream * _max_credits_out;
 #endif
 
+  // ============ Trace replay ============
+  struct TraceEvent {
+    long long cycle;
+    int src;
+    int dst;
+    int flits;
+    int cl;
+  };
+  string _trace_file;
+  double _trace_scale;
+  int _trace_warmup_packets;
+  int _trace_max_cycles;
+  vector<TraceEvent> _trace_events;
+  size_t _trace_idx;
+
   // ============ Internal methods ============ 
 protected:
 
   virtual void _RetireFlit( Flit *f, int dest );
 
   void _Inject();
+  void _InjectTrace();
+  void _GenerateTracePacket( int source, int dest, int size, int cl, int time, bool record );
+  bool _TraceSim();
   void _Step( );
 
   bool _PacketsOutstanding( ) const;

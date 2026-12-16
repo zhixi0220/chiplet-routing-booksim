@@ -588,7 +588,27 @@ TrafficManager::TrafficManager( const Configuration &config, const vector<Networ
     _slowest_flit.resize(_classes, -1);
     _slowest_packet.resize(_classes, -1);
 
- 
+    _trace_file = config.GetStr("trace_file");
+    _trace_scale = config.GetFloat("trace_scale");
+    if (_trace_scale <= 0.0) _trace_scale = 1.0;
+    _trace_warmup_packets = config.GetInt("trace_warmup_packets");
+    _trace_max_cycles = config.GetInt("trace_max_cycles");
+    _trace_idx = 0;
+    if (!_trace_file.empty()) {
+        ifstream tf(_trace_file.c_str());
+        if (!tf.is_open()) {
+            Error("Unable to open trace_file: " + _trace_file);
+        }
+        TraceEvent ev;
+        while (tf >> ev.cycle >> ev.src >> ev.dst >> ev.flits >> ev.cl) {
+            if (ev.src >= 0 && ev.src < _nodes && ev.dst >= 0 && ev.dst < _nodes && ev.src != ev.dst && ev.flits > 0) {
+                _trace_events.push_back(ev);
+            }
+        }
+        tf.close();
+        cout << "Loaded " << _trace_events.size() << " trace events from " << _trace_file
+             << " (scale=" << _trace_scale << ", warmup=" << _trace_warmup_packets << ")" << endl;
+    }
 
 }
 
@@ -928,6 +948,118 @@ void TrafficManager::_GeneratePacket( int source, int stype,
     }
 }
 
+void TrafficManager::_GenerateTracePacket( int source, int dest, int size, int cl, int time, bool record )
+{
+    int pid = _cur_pid++;
+    assert(_cur_pid);
+    bool watch = gWatchOut && (_packets_to_watch.count(pid) > 0);
+    int subnetwork = RandomInt(_subnets - 1);
+
+    for ( int i = 0; i < size; ++i ) {
+        Flit * f  = Flit::New();
+        f->id     = _cur_id++;
+        assert(_cur_id);
+        f->pid    = pid;
+        f->watch  = watch | (gWatchOut && (_flits_to_watch.count(f->id) > 0));
+        f->subnetwork = subnetwork;
+        f->src    = source;
+        f->ctime  = time;
+        f->record = record;
+        f->cl     = cl;
+
+        _total_in_flight_flits[f->cl].insert(make_pair(f->id, f));
+        if ( record ) {
+            _measured_in_flight_flits[f->cl].insert(make_pair(f->id, f));
+        }
+
+        f->type = Flit::ANY_TYPE;
+        if ( i == 0 ) {
+            f->head = true;
+            f->dest = dest;
+        } else {
+            f->head = false;
+            f->dest = -1;
+        }
+        switch ( _pri_type ) {
+        case class_based:
+            f->pri = _class_priority[cl];
+            break;
+        case age_based:
+            f->pri = numeric_limits<int>::max() - time;
+            break;
+        default:
+            f->pri = 0;
+        }
+        f->tail = ( i == ( size - 1 ) );
+        f->vc = -1;
+        _partial_packets[source][cl].push_back( f );
+    }
+}
+
+void TrafficManager::_InjectTrace()
+{
+    while ( _trace_idx < _trace_events.size() ) {
+        const TraceEvent & ev = _trace_events[_trace_idx];
+        long long sched = (long long)(ev.cycle / _trace_scale);
+        if ( sched > (long long)_time ) {
+            break;
+        }
+        int cl = (ev.cl >= 0 && ev.cl < _classes) ? ev.cl : (abs(ev.cl) % _classes);
+        bool record = ((int)_trace_idx >= _trace_warmup_packets) && _measure_stats[cl];
+        _GenerateTracePacket( ev.src, ev.dst, ev.flits, cl, _time, record );
+        ++_trace_idx;
+    }
+}
+
+bool TrafficManager::_TraceSim()
+{
+    _trace_idx = 0;
+    _sim_state = running;
+    _reset_time = 0;
+    _ClearStats();
+
+    while ( _time < _trace_max_cycles ) {
+        _Step();
+        if ( _trace_idx >= _trace_events.size() ) {
+            bool rem = false;
+            for ( int c = 0; c < _classes; ++c ) {
+                if ( !_total_in_flight_flits[c].empty() ) {
+                    rem = true;
+                    break;
+                }
+            }
+            if ( !rem ) {
+                for ( int n = 0; n < _nodes && !rem; ++n ) {
+                    for ( int c = 0; c < _classes; ++c ) {
+                        if ( !_partial_packets[n][c].empty() ) {
+                            rem = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if ( !rem ) {
+                break;
+            }
+        }
+    }
+
+    bool finished = (_trace_idx >= _trace_events.size());
+    for ( int c = 0; c < _classes; ++c ) {
+        if ( !_total_in_flight_flits[c].empty() ) finished = false;
+    }
+    if ( !finished ) {
+        cout << "Trace replay hit trace_max_cycles=" << _trace_max_cycles
+             << " (injected " << _trace_idx << "/" << _trace_events.size() << ")." << endl;
+    } else {
+        cout << "Trace replay completed cleanly: " << _trace_events.size()
+             << " packets in " << _time << " cycles." << endl;
+    }
+    _sim_state = draining;
+    _drain_time = _time;
+    return finished;
+}
+
 void TrafficManager::_Inject(){
 
     for ( int input = 0; input < _nodes; ++input ) {
@@ -1014,7 +1146,11 @@ void TrafficManager::_Step( )
     }
   
     if ( !_empty_network ) {
-        _Inject();
+        if ( !_trace_file.empty() ) {
+            _InjectTrace();
+        } else {
+            _Inject();
+        }
     }
 
     for(int subnet = 0; subnet < _subnets; ++subnet) {
@@ -1661,7 +1797,8 @@ bool TrafficManager::Run( )
             _injection_process[c]->reset();
         }
 
-        if ( !_SingleSim( ) ) {
+        bool sim_ok = !_trace_file.empty() ? _TraceSim( ) : _SingleSim( );
+        if ( !sim_ok ) {
             cout << "Simulation unstable, ending ..." << endl;
             return false;
         }

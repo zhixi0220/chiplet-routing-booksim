@@ -1,0 +1,5 @@
+benchmark,packets,span_cycles,avg_pir_per_node,inter_chiplet_pct,data_pkt_pct,unique_pairs,cl0_req,cl1_fwd,cl2_cresp,cl3_dresp,cl4_wreq,cl5_wb
+blackscholes_roi,50000,2072808,0.000377,56.0,46.91,2313,19847,437,6263,13769,0,9684
+fluidanimate_roi,50000,4895533,0.00016,76.3,45.63,4032,22760,1379,3048,20166,0,2647
+fluidanimate_init,50000,2326639,0.000336,83.74,43.65,1503,20865,2045,5265,16052,0,5773
+dual_bs_fa,50000,1183052,0.00066,71.98,48.11,4030,21750,478,3716,18242,0,5814
